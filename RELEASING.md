@@ -49,11 +49,14 @@ npm scans every new version before it can be installed, which usually takes abou
 npm view @james-tanuwidjaja/vue3-components version
 ```
 
-Then create the GitHub release, with the changelog section as its notes:
+Then create the GitHub release from the tag:
 
-```bash
-gh release create v<version> --title v<version> --notes "<the version's section from CHANGELOG.md>"
-```
+1. On GitHub, open **Releases → Tags → `v<version>` → Create release from tag**.
+2. Set the title to `v<version>` and click **Generate release notes** for the list of merged pull requests.
+3. Paste the version's section from `CHANGELOG.md` above the generated list, so the release says what changed for users.
+4. Keep **Latest** selected and publish.
+
+Creating the release doesn't push a new tag, so it doesn't start the release workflow again.
 
 Pushing to `main` also redeploys the docs site, so its header shows the new version.
 
@@ -71,7 +74,7 @@ Pushing to `main` also redeploys the docs site, so its header shows the new vers
 
 ## One-time setup
 
-Steps 1 to 3 are done for this repository; steps 4 and 5 go with the first release through the workflow.
+All five steps are done for this repository; 0.9.1 was the first release through the workflow.
 
 1. An npm account with two-factor authentication (a security key; npm no longer accepts new authenticator apps).
 2. The free npm organization `james-tanuwidjaja`, which owns the `@james-tanuwidjaja` scope.
@@ -83,5 +86,5 @@ Steps 1 to 3 are done for this repository; steps 4 and 5 go with the first relea
    - Environment name: empty
    - Allowed actions: **npm publish** ticked
 
-   A new trusted publisher must publish successfully within 2 days, or it expires and has to be deleted and created again. Set it up when the next release is ready to tag.
-5. Once a release has gone out through the workflow, set **Publishing access** in the same settings to "Require two-factor authentication and disallow tokens".
+   A new trusted publisher must publish successfully within 2 days, or it expires and has to be deleted and created again. If you ever create it again, do it when a release is ready to tag.
+5. Once a release has gone out through the workflow, set **Publishing access** in the same settings to "Require two-factor authentication and disallow bypass 2fa tokens".
