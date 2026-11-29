@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://james-tanuwidjaja.github.io/vue3-components-library/
+    about: Installation, theming, API tables and live examples for every component.
+  - name: Questions and help
+    url: https://github.com/james-tanuwidjaja/vue3-components-library/discussions/categories/q-a
+    about: Ask how to install or use the library in Discussions → Q&A.
+  - name: Ideas and bigger plans
+    url: https://github.com/james-tanuwidjaja/vue3-components-library/discussions/categories/ideas
+    about: Larger features, new component families and anything to discuss first.
+  - name: Report a security problem
+    url: https://github.com/james-tanuwidjaja/vue3-components-library/security/advisories/new
+    about: Please report security problems privately here, not in a public issue.

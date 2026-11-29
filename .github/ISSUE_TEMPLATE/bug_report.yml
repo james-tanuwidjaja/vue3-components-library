@@ -1,0 +1,126 @@
+name: Bug report
+description: A component, the plugin or the styles don't work as they should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search the existing issues first; it may already be reported.
+        For questions and help, use Discussions → Q&A instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      description: The version of `@james-tanuwidjaja/vue3-components` you use (`npm ls @james-tanuwidjaja/vue3-components`).
+      placeholder: "0.7.0"
+    validations:
+      required: true
+
+  - type: input
+    id: vue
+    attributes:
+      label: Vue version
+      description: "`npm ls vue`"
+      placeholder: "3.5.13"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: "Chrome 131 on Windows 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Build setup
+      options:
+        - Vite
+        - Nuxt
+        - Other (say which below)
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - JtButton
+        - JtTextField
+        - JtTextarea
+        - JtNumberField
+        - JtMoneyField
+        - JtSelect
+        - JtCheckbox
+        - JtSwitch
+        - JtRadioGroup
+        - JtDatePicker
+        - JtDateTimePicker
+        - JtDataTable
+        - JtSmartTable
+        - JtDialog or JtDialogProvider
+        - JtTooltip
+        - JtSkeleton
+        - JtForm or validation
+        - JtLayout, JtHeader, JtSidebar or JtFooter
+        - The createJt() plugin or its options
+        - Theming, tokens or the stylesheet
+        - Types or composables
+        - The docs site
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include any error or warning from the browser console, word for word.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: |
+        A link to a small project (StackBlitz, CodeSandbox or a GitHub repo), or the smallest component code that shows the bug, including the props you pass and any `createJt()` options.
+      placeholder: |
+        <template>
+          <JtSelect v-model="value" :items="items" />
+        </template>
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this isn't a duplicate.
+          required: true
+        - label: I checked the component's page on the docs site.
+          required: true
+        - label: I'm on the latest version, or I said above which version I use.
+          required: true
