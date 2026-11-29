@@ -4,10 +4,11 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
-## Unreleased
+## [0.9.1] - 2026-11-29
 
 ### Changed
 - Requires `@floating-ui/vue` 2.0.1 or newer and `date-fns` 4.4.0 or newer, the versions the library is now built and tested with.
+- Published from GitHub Actions with [npm provenance](https://docs.npmjs.com/generating-provenance-statements), so you can check that the package was built from this repository (`npm audit signatures`).
 
 ## [0.9.0] - 2026-11-29
 

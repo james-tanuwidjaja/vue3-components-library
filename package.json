@@ -1,6 +1,6 @@
 {
   "name": "@james-tanuwidjaja/vue3-components",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Vue 3 components for forms, tabs, data tables and app layouts, with built-in validation, a createJt() plugin and precompiled, themeable CSS.",
   "type": "module",
   "license": "MIT",
