@@ -1,0 +1,74 @@
+name: Release to npm
+
+# Pushing a version tag (v0.9.1, v0.10.0, ...) checks the code and publishes that version to npm.
+# npm trusts this workflow through OIDC (trusted publishing), so no npm token is stored in the repo.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+# One release at a time; never cancel a publish that has started.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets npm verify that this workflow is the one allowed to publish
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # full history, to check that the tag is on main
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false # release builds never reuse a cache
+
+      - name: Check the tag matches package.json and is on main
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match the version in package.json ($expected)."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points to a commit that isn't on main."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Typecheck docs
+        run: npm run typecheck:docs
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Test
+        run: npm test
+
+      - name: Build docs
+        run: npm run docs:build
+        env:
+          DOCS_BASE: /vue3-components-library/
+
+      # prepublishOnly in package.json builds the library right before npm packs it.
+      - name: Publish to npm
+        run: npm publish
