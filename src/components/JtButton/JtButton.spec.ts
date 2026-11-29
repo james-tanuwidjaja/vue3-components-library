@@ -33,4 +33,10 @@ describe('JtButton', () => {
     expect(wrapper.classes()).toContain('jt-btn--outlined');
     expect(wrapper.classes()).toContain('jt-btn--lg');
   });
+
+  it('applies the tonal variant with any color', () => {
+    const wrapper = mount(JtButton, { props: { variant: 'tonal', color: 'secondary' } });
+    expect(wrapper.classes()).toContain('jt-btn--tonal');
+    expect(wrapper.classes()).toContain('jt-btn--secondary');
+  });
 });

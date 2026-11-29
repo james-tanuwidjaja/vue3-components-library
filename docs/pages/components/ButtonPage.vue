@@ -40,9 +40,10 @@ import ColorsSrc from '../../examples/button/Colors.vue?raw';
 const apiProps: ApiRow[] = [
   {
     name: 'variant',
-    type: "'filled' | 'outlined' | 'text'",
+    type: "'filled' | 'tonal' | 'outlined' | 'text'",
     default: "'filled'",
-    description: 'Visual style.',
+    description:
+      'Visual style. Tonal is a soft tinted fill; with the secondary color it suits quiet actions such as Cancel.',
   },
   {
     name: 'color',

@@ -35,18 +35,11 @@
 import DocPage from '../components/DocPage.vue';
 import DocCode from '../components/DocCode.vue';
 
+import { SETUP_CODE } from './installation.constant';
+
 const installCode = `npm install @james-tanuwidjaja/vue3-components`;
 
-const setupCode = `// main.ts
-import { createApp } from 'vue';
-import App from './App.vue';
-
-import { createJt } from '@james-tanuwidjaja/vue3-components';
-import '@james-tanuwidjaja/vue3-components/styles';
-
-const jt = createJt();
-
-createApp(App).use(jt).mount('#app');`;
+const setupCode = SETUP_CODE;
 
 const stylesCode = `import '@james-tanuwidjaja/vue3-components/styles';`;
 

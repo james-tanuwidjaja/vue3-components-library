@@ -32,6 +32,31 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: '0.8.0',
+    date: '2026-11-29',
+    groups: [
+      {
+        label: 'Added',
+        items: [
+          '<strong><code>JtButton</code> <code>variant="tonal"</code></strong> — a soft tinted fill in any color. With <code>color="secondary"</code> it gives a neutral button for quiet actions such as Cancel.',
+          '<strong>Radius tokens</strong> <code>--radius-jt-sm</code>, <code>--radius-jt-lg</code> and <code>--radius-jt-full</code>, derived from the base radius. A base of <code>0</code> gives square corners everywhere.',
+          '<strong>Elevation and motion tokens</strong> — <code>--jt-shadow-sm</code>, <code>--jt-shadow-popover</code>, <code>--jt-shadow-dialog</code>, <code>--jt-overlay</code>, <code>--jt-duration</code> and <code>--jt-ease</code>.',
+        ],
+      },
+      {
+        label: 'Changed',
+        items: [
+          '<strong>New look for every component</strong> — pill-shaped buttons, white fields with a soft border and a focus ring (disabled fields turn flat gray), rounder dialogs, menus and tables, a neutral sidebar, lighter borders and gentle shadows and transitions. Names are unchanged, but the default appearance is different.',
+          '<strong>New default colors</strong> — primary is now <code>#0a6cff</code>, with softer grays and retuned semantic colors. Colors set through <code>createJt()</code> or <code>--jt-*</code> variables still win.',
+          '<strong>Default radius is now <code>0.75rem</code></strong> (was <code>0.5rem</code>). Pass <code>radius: \'0.5rem\'</code> to <code>createJt()</code> to keep the old corners.',
+          '<strong>Controls are 40px tall</strong> at the default size (32px small, 48px large), so fields line up with buttons.',
+          'Animations respect the user\'s reduced-motion setting.',
+          '<strong><code>JtSmartTable</code> edit rows</strong> show a validation error as a red border, with the message as a tooltip, so the row keeps its height.',
+        ],
+      },
+    ],
+  },
+  {
     version: '0.7.0',
     date: '2026-06-14',
     groups: [

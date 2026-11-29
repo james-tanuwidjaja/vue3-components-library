@@ -12,12 +12,14 @@ body {
 
 body {
   font-family:
-    'Inter',
     system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
+    'Helvetica Neue',
     sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background: var(--color-jt-surface);
   color: var(--color-jt-on-surface);
 }
@@ -26,7 +28,8 @@ body {
   height: 100%;
 }
 
-a {
+/* Menu links are left out so the sidebar keeps the library's own text colors. */
+a:not(.jt-menu__link) {
   color: var(--color-jt-primary);
   text-decoration: none;
 }
@@ -65,13 +68,13 @@ a.jt-menu__link:hover {
   height: 2rem;
   border: none;
   background: transparent;
-  border-radius: var(--radius-jt);
+  border-radius: var(--radius-jt-full);
   color: var(--color-jt-on-surface);
   cursor: pointer;
   font-size: 1rem;
 }
 .doc-icon-btn:hover {
-  background: var(--color-jt-surface-muted);
+  background: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
   text-decoration: none;
 }
 
@@ -167,7 +170,7 @@ a.jt-menu__link:hover {
 }
 .doc-example__preview {
   border: 1px solid var(--color-jt-border);
-  border-radius: var(--radius-jt);
+  border-radius: var(--radius-jt-lg);
   padding: 1.5rem;
   background: var(--color-jt-surface);
 }
@@ -183,7 +186,7 @@ a.jt-menu__link:hover {
 .doc-code {
   position: relative;
   border: 1px solid #30363d;
-  border-radius: var(--radius-jt);
+  border-radius: var(--radius-jt-lg);
   overflow: hidden;
   margin: 1rem 0;
 }
@@ -264,7 +267,7 @@ a.jt-menu__link:hover {
 }
 .doc-feature {
   border: 1px solid var(--color-jt-border);
-  border-radius: var(--radius-jt);
+  border-radius: var(--radius-jt-lg);
   padding: 1.25rem;
 }
 .doc-feature h3 {
