@@ -7,7 +7,7 @@
   "author": "James Tanuwidjaja",
   "repository": {
     "type": "git",
-    "url": "https://github.com/james-tanuwidjaja/vue3-components-library.git"
+    "url": "git+https://github.com/james-tanuwidjaja/vue3-components-library.git"
   },
   "homepage": "https://james-tanuwidjaja.github.io/vue3-components-library/",
   "bugs": {
@@ -56,7 +56,8 @@
     "test:watch": "vitest",
     "docs:dev": "vite --config vite.docs.config.ts",
     "docs:build": "vite build --config vite.docs.config.ts",
-    "docs:preview": "vite preview --config vite.docs.config.ts"
+    "docs:preview": "vite preview --config vite.docs.config.ts",
+    "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
