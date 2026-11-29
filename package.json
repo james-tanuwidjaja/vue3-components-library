@@ -9,7 +9,10 @@
     "type": "git",
     "url": "https://github.com/james-tanuwidjaja/vue3-components-library.git"
   },
-  "homepage": "https://github.com/james-tanuwidjaja/vue3-components-library#readme",
+  "homepage": "https://james-tanuwidjaja.github.io/vue3-components-library/",
+  "bugs": {
+    "url": "https://github.com/james-tanuwidjaja/vue3-components-library/issues"
+  },
   "keywords": [
     "vue",
     "vue3",
@@ -36,6 +39,9 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "dev": "vite --config vite.docs.config.ts",
