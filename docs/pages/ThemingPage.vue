@@ -28,6 +28,7 @@
     <div class="doc-example__preview doc-row">
       <input type="color" :value="primary" @input="apply" />
       <JtButton>Primary</JtButton>
+      <JtButton variant="tonal">Tonal</JtButton>
       <JtButton variant="outlined">Outlined</JtButton>
       <JtButton variant="text">Text</JtButton>
     </div>
@@ -52,6 +53,29 @@
     </div>
 
     <DocApiTable title="Color tokens" :rows="tokens" />
+
+    <h2>Radius</h2>
+    <p>
+      One base radius drives every corner. Set it with
+      <code>radius</code>
+      in
+      <code>createJt()</code>
+      (or the
+      <code>--jt-radius</code>
+      variable) and the smaller, larger and pill steps follow. Set it to
+      <code>0</code>
+      for square corners everywhere, pill buttons included.
+    </p>
+    <DocApiTable title="Radius tokens" :rows="radiusTokens" />
+
+    <h2>Elevation and motion</h2>
+    <p>
+      Shadows, the dialog backdrop and animation timing are CSS variables on
+      <code>:root</code>
+      ; override them there or on any container. Animations are turned off when the user prefers
+      reduced motion.
+    </p>
+    <DocApiTable title="Elevation and motion tokens" :rows="effectTokens" />
   </DocPage>
 </template>
 
@@ -65,7 +89,7 @@ import DocCode from '../components/DocCode.vue';
 import DocApiTable from '../components/DocApiTable.vue';
 import type { ApiRow } from '../types';
 
-const primary = ref('#2563eb');
+const primary = ref('#0a6cff');
 
 function apply(event: Event): void {
   const value = (event.target as HTMLInputElement).value;
@@ -78,7 +102,7 @@ const configCode = `createJt({
   theme: {
     defaultTheme: 'light',
     colors: { primary: '#16a34a', error: '#dc2626' },
-    radius: '0.75rem',
+    radius: '1rem',
   },
 });`;
 
@@ -91,28 +115,103 @@ document.documentElement.classList.toggle('jt-theme-dark');`;
 const runtimeCode = `document.documentElement.style.setProperty('--jt-primary', '#9333ea');`;
 
 const swatches = [
-  { name: 'primary', value: '#2563eb' },
-  { name: 'secondary', value: '#6b7280' },
-  { name: 'success', value: '#16a34a' },
-  { name: 'danger', value: '#dc2626' },
-  { name: 'warning', value: '#d97706' },
-  { name: 'info', value: '#0891b2' },
+  { name: 'primary', value: '#0a6cff' },
+  { name: 'secondary', value: '#71717a' },
+  { name: 'success', value: '#15843f' },
+  { name: 'danger', value: '#dc2f32' },
+  { name: 'warning', value: '#d4760a' },
+  { name: 'info', value: '#0a7ea8' },
 ];
 
 const tokens: ApiRow[] = [
-  { name: 'primary', type: 'color', default: '#2563eb', description: 'Brand / primary color.' },
-  { name: 'primaryHover', type: 'color', default: '#1d4ed8', description: 'Primary hover state.' },
+  { name: 'primary', type: 'color', default: '#0a6cff', description: 'Brand / primary color.' },
+  { name: 'primaryHover', type: 'color', default: '#0058e0', description: 'Primary hover state.' },
   { name: 'onPrimary', type: 'color', default: '#ffffff', description: 'Text on primary.' },
   { name: 'surface', type: 'color', default: '#ffffff', description: 'Surface / background.' },
-  { name: 'surfaceMuted', type: 'color', default: '#f3f4f6', description: 'Muted surface.' },
-  { name: 'onSurface', type: 'color', default: '#1f2937', description: 'Text on surface.' },
-  { name: 'border', type: 'color', default: '#d1d5db', description: 'Border color.' },
-  { name: 'muted', type: 'color', default: '#6b7280', description: 'Muted text.' },
-  { name: 'error', type: 'color', default: '#dc2626', description: 'Validation error color.' },
-  { name: 'success / successHover / onSuccess', type: 'color', default: '#16a34a / #15803d / #fff', description: 'Success semantic color.' },
-  { name: 'warning / warningHover / onWarning', type: 'color', default: '#d97706 / #b45309 / #fff', description: 'Warning semantic color.' },
-  { name: 'danger / dangerHover / onDanger', type: 'color', default: '#dc2626 / #b91c1c / #fff', description: 'Danger UI intent (separate from validation error).' },
-  { name: 'info / infoHover / onInfo', type: 'color', default: '#0891b2 / #0e7490 / #fff', description: 'Info semantic color.' },
-  { name: 'secondary / secondaryHover / onSecondary', type: 'color', default: '#6b7280 / #4b5563 / #fff', description: 'Secondary / neutral color.' },
+  { name: 'surfaceMuted', type: 'color', default: '#f4f4f5', description: 'Muted surface.' },
+  { name: 'onSurface', type: 'color', default: '#18181b', description: 'Text on surface.' },
+  { name: 'border', type: 'color', default: '#e4e4e7', description: 'Border color.' },
+  { name: 'muted', type: 'color', default: '#71717a', description: 'Muted text.' },
+  { name: 'error', type: 'color', default: '#dc2f32', description: 'Validation error color.' },
+  {
+    name: 'success / successHover / onSuccess',
+    type: 'color',
+    default: '#15843f / #106b32 / #fff',
+    description: 'Success semantic color.',
+  },
+  {
+    name: 'warning / warningHover / onWarning',
+    type: 'color',
+    default: '#d4760a / #b5620a / #fff',
+    description: 'Warning semantic color.',
+  },
+  {
+    name: 'danger / dangerHover / onDanger',
+    type: 'color',
+    default: '#dc2f32 / #c0262a / #fff',
+    description: 'Danger UI intent (separate from validation error).',
+  },
+  {
+    name: 'info / infoHover / onInfo',
+    type: 'color',
+    default: '#0a7ea8 / #08698c / #fff',
+    description: 'Info semantic color.',
+  },
+  {
+    name: 'secondary / secondaryHover / onSecondary',
+    type: 'color',
+    default: '#71717a / #52525b / #fff',
+    description: 'Secondary / neutral color.',
+  },
+];
+
+const radiusTokens: ApiRow[] = [
+  {
+    name: '--radius-jt',
+    type: 'length',
+    default: '0.75rem',
+    description: 'Base radius (from --jt-radius): fields, menu items, select options.',
+  },
+  {
+    name: '--radius-jt-sm',
+    type: 'length',
+    default: 'base × 0.5',
+    description: 'Checkboxes and small inputs.',
+  },
+  {
+    name: '--radius-jt-lg',
+    type: 'length',
+    default: 'base × 1.5',
+    description: 'Dialogs, popovers and the table frame.',
+  },
+  {
+    name: '--radius-jt-full',
+    type: 'length',
+    default: 'base × 1000',
+    description: 'Pills: buttons, chips, pagination and calendar days.',
+  },
+];
+
+const effectTokens: ApiRow[] = [
+  { name: '--jt-shadow-sm', type: 'shadow', description: 'Subtle lift, used by tooltips.' },
+  {
+    name: '--jt-shadow-popover',
+    type: 'shadow',
+    description: 'Select and date panels, rail sidebar.',
+  },
+  { name: '--jt-shadow-dialog', type: 'shadow', description: 'Dialogs.' },
+  { name: '--jt-overlay', type: 'color', description: 'Dialog backdrop.' },
+  {
+    name: '--jt-duration',
+    type: 'time',
+    default: '180ms',
+    description: 'Transition length; 0ms when reduced motion is preferred.',
+  },
+  {
+    name: '--jt-ease',
+    type: 'easing',
+    default: 'cubic-bezier(0.2, 0, 0, 1)',
+    description: 'Transition curve.',
+  },
 ];
 </script>

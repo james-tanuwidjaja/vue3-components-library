@@ -39,6 +39,6 @@ withDefaults(
     /** Height of the skeleton placeholder. */
     skeletonHeight?: string;
   }>(),
-  { skeletonHeight: '2.375rem' },
+  { skeletonHeight: '2.5rem' },
 );
 </script>

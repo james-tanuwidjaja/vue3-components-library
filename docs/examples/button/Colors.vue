@@ -9,6 +9,14 @@
       <JtButton color="info">Info</JtButton>
     </div>
     <div class="doc-row">
+      <JtButton variant="tonal">Primary</JtButton>
+      <JtButton variant="tonal" color="secondary">Secondary</JtButton>
+      <JtButton variant="tonal" color="success">Success</JtButton>
+      <JtButton variant="tonal" color="danger">Danger</JtButton>
+      <JtButton variant="tonal" color="warning">Warning</JtButton>
+      <JtButton variant="tonal" color="info">Info</JtButton>
+    </div>
+    <div class="doc-row">
       <JtButton variant="outlined">Primary</JtButton>
       <JtButton variant="outlined" color="secondary">Secondary</JtButton>
       <JtButton variant="outlined" color="success">Success</JtButton>

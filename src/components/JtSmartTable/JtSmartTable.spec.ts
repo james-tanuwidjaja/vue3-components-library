@@ -39,6 +39,10 @@ describe('JtSmartTable', () => {
     await findButtonByText(wrapper, 'Save')!.trigger('click');
     expect(wrapper.emitted('add')).toBeFalsy();
     expect(wrapper.text()).toContain('Name required');
+    // In the row the error is a red border with the message as a tooltip, not a line of text.
+    const nameField = wrapper.find('.jt-table__edit-field');
+    expect(nameField.attributes('title')).toBe('Name required');
+    expect(nameField.find('.jt-field__control--error').exists()).toBe(true);
 
     // Fill the first edit cell (name) and save.
     await wrapper.find('tbody tr input').setValue('Dave');

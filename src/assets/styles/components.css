@@ -44,13 +44,27 @@
     }
   }
 
+  /* Shared entrance animations for floating panels and dialogs. */
+  @keyframes jt-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes jt-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.98);
+    }
+  }
+
   /* ---------------------------------------------------------------- */
   /* Field primitives (shared by text/number/money/date/select)       */
   /* ---------------------------------------------------------------- */
   .jt-field {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.375rem;
     width: 100%;
   }
 
@@ -65,46 +79,75 @@
     margin-inline-start: 0.125rem;
   }
 
+  /*
+   * White with a border at rest and a ring on focus. Disabled turns into a flat gray fill
+   * with muted text, so it never looks like an editable field.
+   */
   .jt-field__control {
+    --_field-bg: var(--color-jt-surface);
+    --_field-border: color-mix(in srgb, var(--color-jt-border) 92%, var(--color-jt-on-surface));
+    --_field-border-hover: color-mix(
+      in srgb,
+      var(--color-jt-border) 75%,
+      var(--color-jt-on-surface)
+    );
     display: flex;
     align-items: center;
     gap: 0.5rem;
     width: 100%;
-    border: 1px solid var(--color-jt-border);
+    border: 1px solid var(--_field-border);
     border-radius: var(--radius-jt);
-    background-color: var(--color-jt-surface);
+    background-color: var(--_field-bg);
     color: var(--color-jt-on-surface);
     transition:
-      border-color 0.15s ease,
-      box-shadow 0.15s ease;
+      background-color var(--jt-duration) var(--jt-ease),
+      border-color var(--jt-duration) var(--jt-ease),
+      box-shadow var(--jt-duration) var(--jt-ease);
   }
 
-  .jt-field__control:focus-within {
+  .jt-field__control:hover:not(.jt-field__control--disabled) {
+    border-color: var(--_field-border-hover);
+  }
+
+  .jt-field__control:focus-within,
+  .jt-field__control:focus-within:hover {
+    background-color: var(--color-jt-surface);
     border-color: var(--color-jt-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-jt-primary) 25%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-jt-primary) 18%, transparent);
   }
 
   .jt-field__control--error {
-    border-color: var(--color-jt-error);
+    --_field-border: color-mix(in srgb, var(--color-jt-error) 60%, transparent);
+    --_field-border-hover: var(--color-jt-error);
   }
 
-  .jt-field__control--error:focus-within {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-jt-error) 25%, transparent);
+  .jt-field__control--error:focus-within,
+  .jt-field__control--error:focus-within:hover {
+    border-color: var(--color-jt-error);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-jt-error) 18%, transparent);
   }
 
   .jt-field__control--disabled {
-    opacity: 0.6;
+    --_field-bg: var(--color-jt-surface-muted);
+    --_field-border: var(--color-jt-surface-muted);
+    color: var(--color-jt-muted);
     cursor: not-allowed;
-    background-color: var(--color-jt-surface-muted);
   }
 
-  /* Density (set globally via createJt defaults or per-field) */
+  .jt-field__control--disabled .jt-field__input,
+  .jt-field__control--disabled .jt-field__trigger-value {
+    cursor: not-allowed;
+  }
+
+  /* Density (set globally via createJt defaults or per-field). Heights match JtButton. */
   .jt-field__control--comfortable {
-    padding: 0.5rem 0.75rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
   }
 
   .jt-field__control--compact {
-    padding: 0.25rem 0.5rem;
+    min-height: 2rem;
+    padding: 0 0.625rem;
   }
 
   .jt-field__input {
@@ -125,6 +168,7 @@
   textarea.jt-field__input {
     resize: vertical;
     min-height: 4.5rem;
+    padding-block: 0.5rem;
   }
 
   .jt-field__message {
@@ -142,47 +186,64 @@
   /* Button                                                           */
   /* ---------------------------------------------------------------- */
   .jt-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: var(--radius-jt);
-    font-weight: 500;
-    line-height: 1.25;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease,
-      border-color 0.15s ease,
-      opacity 0.15s ease;
-    user-select: none;
-    /* Internal color vars — default to primary; color modifier classes override these. */
+    /*
+     * Internal color vars: default to primary; color modifier classes override the first
+     * four and the tints below follow automatically.
+     */
     --_btn-bg: var(--color-jt-primary);
     --_btn-bg-hover: var(--color-jt-primary-hover);
     --_btn-fg: var(--color-jt-on-primary);
     --_btn-accent: var(--color-jt-primary);
-    --_btn-accent-bg: color-mix(in srgb, var(--color-jt-primary) 10%, transparent);
-    --_btn-ring: color-mix(in srgb, var(--color-jt-primary) 35%, transparent);
+    --_btn-accent-bg: color-mix(in srgb, var(--_btn-accent) 10%, transparent);
+    --_btn-ring: color-mix(in srgb, var(--_btn-accent) 28%, transparent);
+    --_btn-tonal-bg: color-mix(in srgb, var(--_btn-accent) 12%, transparent);
+    --_btn-tonal-bg-hover: color-mix(in srgb, var(--_btn-accent) 18%, transparent);
+    --_btn-tonal-fg: var(--_btn-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-jt-full);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--jt-duration) var(--jt-ease),
+      color var(--jt-duration) var(--jt-ease),
+      border-color var(--jt-duration) var(--jt-ease),
+      box-shadow var(--jt-duration) var(--jt-ease),
+      opacity var(--jt-duration) var(--jt-ease),
+      transform var(--jt-duration) var(--jt-ease);
+    user-select: none;
   }
 
   .jt-btn:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px var(--_btn-ring);
+    box-shadow: 0 0 0 4px var(--_btn-ring);
+  }
+
+  .jt-btn:active:not(:disabled) {
+    transform: scale(0.98);
   }
 
   .jt-btn--md {
-    padding: 0.5rem 1rem;
+    min-height: 2.5rem;
+    padding: 0 1.125rem;
     font-size: 0.875rem;
   }
 
   .jt-btn--sm {
-    padding: 0.375rem 0.75rem;
+    min-height: 2rem;
+    padding: 0 0.875rem;
     font-size: 0.8125rem;
   }
 
   .jt-btn--lg {
-    padding: 0.625rem 1.25rem;
+    min-height: 3rem;
+    padding: 0 1.5rem;
     font-size: 1rem;
   }
 
@@ -199,14 +260,24 @@
     background-color: var(--_btn-bg-hover);
   }
 
+  .jt-btn--tonal {
+    background-color: var(--_btn-tonal-bg);
+    color: var(--_btn-tonal-fg);
+  }
+
+  .jt-btn--tonal:hover:not(:disabled) {
+    background-color: var(--_btn-tonal-bg-hover);
+  }
+
   .jt-btn--outlined {
     background-color: transparent;
     color: var(--_btn-accent);
-    border-color: var(--_btn-accent);
+    border-color: color-mix(in srgb, var(--_btn-accent) 45%, transparent);
   }
 
   .jt-btn--outlined:hover:not(:disabled) {
     background-color: var(--_btn-accent-bg);
+    border-color: var(--_btn-accent);
   }
 
   .jt-btn--text {
@@ -220,18 +291,20 @@
 
   .jt-btn:disabled,
   .jt-btn--disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
   }
 
-  /* Color modifier classes — each overrides the internal --_btn-* vars. */
+  /* Color modifier classes: each overrides the base --_btn-* vars. */
   .jt-btn--secondary {
     --_btn-bg: var(--color-jt-secondary);
     --_btn-bg-hover: var(--color-jt-secondary-hover);
     --_btn-fg: var(--color-jt-on-secondary);
     --_btn-accent: var(--color-jt-secondary);
-    --_btn-accent-bg: color-mix(in srgb, var(--color-jt-secondary) 10%, transparent);
-    --_btn-ring: color-mix(in srgb, var(--color-jt-secondary) 35%, transparent);
+    /* A neutral tonal button reads as the quiet "Cancel" style, so it uses the text color. */
+    --_btn-tonal-bg: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
+    --_btn-tonal-bg-hover: color-mix(in srgb, var(--color-jt-on-surface) 11%, transparent);
+    --_btn-tonal-fg: var(--color-jt-on-surface);
   }
 
   .jt-btn--success {
@@ -239,8 +312,6 @@
     --_btn-bg-hover: var(--color-jt-success-hover);
     --_btn-fg: var(--color-jt-on-success);
     --_btn-accent: var(--color-jt-success);
-    --_btn-accent-bg: color-mix(in srgb, var(--color-jt-success) 10%, transparent);
-    --_btn-ring: color-mix(in srgb, var(--color-jt-success) 35%, transparent);
   }
 
   .jt-btn--danger {
@@ -248,8 +319,6 @@
     --_btn-bg-hover: var(--color-jt-danger-hover);
     --_btn-fg: var(--color-jt-on-danger);
     --_btn-accent: var(--color-jt-danger);
-    --_btn-accent-bg: color-mix(in srgb, var(--color-jt-danger) 10%, transparent);
-    --_btn-ring: color-mix(in srgb, var(--color-jt-danger) 35%, transparent);
   }
 
   .jt-btn--warning {
@@ -257,8 +326,6 @@
     --_btn-bg-hover: var(--color-jt-warning-hover);
     --_btn-fg: var(--color-jt-on-warning);
     --_btn-accent: var(--color-jt-warning);
-    --_btn-accent-bg: color-mix(in srgb, var(--color-jt-warning) 10%, transparent);
-    --_btn-ring: color-mix(in srgb, var(--color-jt-warning) 35%, transparent);
   }
 
   .jt-btn--info {
@@ -266,8 +333,6 @@
     --_btn-bg-hover: var(--color-jt-info-hover);
     --_btn-fg: var(--color-jt-on-info);
     --_btn-accent: var(--color-jt-info);
-    --_btn-accent-bg: color-mix(in srgb, var(--color-jt-info) 10%, transparent);
-    --_btn-ring: color-mix(in srgb, var(--color-jt-info) 35%, transparent);
   }
 
   .jt-spinner {
@@ -299,11 +364,10 @@
     overflow: auto;
     background-color: var(--color-jt-surface);
     color: var(--color-jt-on-surface);
-    border: 1px solid var(--color-jt-border);
-    border-radius: var(--radius-jt);
-    box-shadow:
-      0 10px 15px -3px rgba(0, 0, 0, 0.1),
-      0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    border: 1px solid color-mix(in srgb, var(--color-jt-border) 70%, transparent);
+    border-radius: var(--radius-jt-lg);
+    box-shadow: var(--jt-shadow-popover);
+    animation: jt-fade-in var(--jt-duration) var(--jt-ease);
   }
 
   /* Field control acting as a trigger (select/date). */
@@ -327,7 +391,7 @@
   .jt-field__chevron {
     flex: none;
     color: var(--color-jt-muted);
-    transition: transform 0.15s ease;
+    transition: transform var(--jt-duration) var(--jt-ease);
   }
 
   .jt-field__chevron--open {
@@ -350,32 +414,33 @@
   .jt-select__options {
     list-style: none;
     margin: 0;
-    padding: 0.25rem;
+    padding: 0.375rem;
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
   }
 
   .jt-select__option {
-    padding: 0.375rem 0.5rem;
-    border-radius: calc(var(--radius-jt) - 0.125rem);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-jt);
     cursor: pointer;
     font-size: 0.875rem;
     white-space: nowrap;
+    transition: background-color var(--jt-duration) var(--jt-ease);
   }
 
   .jt-select__option--active {
-    background-color: var(--color-jt-surface-muted);
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 6%, transparent);
   }
 
   .jt-select__option--selected {
-    background-color: color-mix(in srgb, var(--color-jt-primary) 15%, transparent);
+    background-color: color-mix(in srgb, var(--color-jt-primary) 12%, transparent);
     color: var(--color-jt-primary);
     font-weight: 500;
   }
 
   .jt-select__empty {
-    padding: 0.5rem;
+    padding: 0.75rem;
     font-size: 0.8125rem;
     color: var(--color-jt-muted);
     text-align: center;
@@ -385,8 +450,8 @@
   /* Calendar                                                         */
   /* ---------------------------------------------------------------- */
   .jt-calendar {
-    padding: 0.5rem;
-    width: 16rem;
+    padding: 0.75rem;
+    width: 17.5rem;
   }
 
   .jt-calendar__header {
@@ -398,24 +463,25 @@
 
   .jt-calendar__title {
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .jt-calendar__nav {
     border: none;
     background: transparent;
     cursor: pointer;
-    border-radius: calc(var(--radius-jt) - 0.125rem);
-    width: 1.75rem;
-    height: 1.75rem;
+    border-radius: var(--radius-jt-full);
+    width: 2rem;
+    height: 2rem;
     color: var(--color-jt-on-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: background-color var(--jt-duration) var(--jt-ease);
   }
 
   .jt-calendar__nav:hover {
-    background-color: var(--color-jt-surface-muted);
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
   }
 
   .jt-calendar__grid {
@@ -427,7 +493,7 @@
   .jt-calendar__weekday {
     text-align: center;
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-jt-muted);
     padding: 0.25rem 0;
   }
@@ -436,14 +502,18 @@
     border: none;
     background: transparent;
     cursor: pointer;
-    border-radius: calc(var(--radius-jt) - 0.125rem);
+    border-radius: var(--radius-jt-full);
     aspect-ratio: 1;
     font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
     color: var(--color-jt-on-surface);
+    transition:
+      background-color var(--jt-duration) var(--jt-ease),
+      color var(--jt-duration) var(--jt-ease);
   }
 
   .jt-calendar__day:hover:not(:disabled) {
-    background-color: var(--color-jt-surface-muted);
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
   }
 
   .jt-calendar__day--outside {
@@ -452,15 +522,18 @@
   }
 
   .jt-calendar__day--today {
-    box-shadow: inset 0 0 0 1px var(--color-jt-border);
+    color: var(--color-jt-primary);
+    font-weight: 600;
   }
 
-  .jt-calendar__day--selected {
+  .jt-calendar__day--selected,
+  .jt-calendar__day--selected:hover:not(:disabled) {
     background-color: var(--color-jt-primary);
     color: var(--color-jt-on-primary);
+    font-weight: 600;
   }
 
-  .jt-calendar__day--selected:hover {
+  .jt-calendar__day--selected:hover:not(:disabled) {
     background-color: var(--color-jt-primary-hover);
   }
 
@@ -473,8 +546,8 @@
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
-    margin-top: 0.5rem;
-    padding-top: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
     border-top: 1px solid var(--color-jt-border);
   }
 
@@ -483,17 +556,25 @@
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
   }
 
   .jt-calendar__time input {
     width: 3rem;
     text-align: center;
-    border: 1px solid var(--color-jt-border);
-    border-radius: calc(var(--radius-jt) - 0.125rem);
-    padding: 0.25rem;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid color-mix(in srgb, var(--color-jt-border) 92%, var(--color-jt-on-surface));
+    border-radius: var(--radius-jt-sm);
+    padding: 0.375rem 0.25rem;
     background: var(--color-jt-surface);
     color: inherit;
+    outline: none;
+  }
+
+  .jt-calendar__time input:focus {
+    background: var(--color-jt-surface);
+    border-color: var(--color-jt-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-jt-primary) 18%, transparent);
   }
 
   /* ---------------------------------------------------------------- */
@@ -503,33 +584,46 @@
     width: 100%;
     overflow-x: auto;
     border: 1px solid var(--color-jt-border);
-    border-radius: var(--radius-jt);
+    border-radius: var(--radius-jt-lg);
+    background: var(--color-jt-surface);
   }
 
   .jt-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
     color: var(--color-jt-on-surface);
   }
 
   .jt-table th,
   .jt-table td {
     text-align: left;
-    padding: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--color-jt-border);
     vertical-align: middle;
   }
 
+  .jt-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
   .jt-table thead th {
-    background-color: var(--color-jt-surface-muted);
-    font-weight: 600;
+    background-color: color-mix(in srgb, var(--color-jt-surface-muted) 60%, transparent);
+    color: var(--color-jt-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
     white-space: nowrap;
   }
 
   .jt-table__sortable {
     cursor: pointer;
     user-select: none;
+    transition: color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-table__sortable:hover {
+    color: var(--color-jt-on-surface);
   }
 
   .jt-table__sort-icon {
@@ -539,18 +633,36 @@
   }
 
   .jt-table__filters td {
-    padding: 0.375rem 0.5rem;
+    padding: 0.5rem 0.75rem;
     background-color: var(--color-jt-surface);
   }
 
+  .jt-table tbody tr {
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
   .jt-table tbody tr:hover {
-    background-color: color-mix(in srgb, var(--color-jt-surface-muted) 60%, transparent);
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 3%, transparent);
   }
 
   .jt-table__empty {
     text-align: center;
     color: var(--color-jt-muted);
-    padding: 1.5rem;
+    padding: 2rem;
+  }
+
+  /* Inline edit fields (JtSmartTable): the error shows as a red border only. */
+  .jt-table__edit-field {
+    position: relative;
+  }
+
+  .jt-table__edit-field .jt-field__message {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .jt-table__actions {
@@ -564,29 +676,36 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.75rem 0.25rem;
     flex-wrap: wrap;
   }
 
   .jt-pagination {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
     font-size: 0.8125rem;
     color: var(--color-jt-muted);
   }
 
   .jt-pagination__btn {
-    border: 1px solid var(--color-jt-border);
-    background: var(--color-jt-surface);
+    border: none;
+    background: transparent;
     color: var(--color-jt-on-surface);
-    border-radius: calc(var(--radius-jt) - 0.125rem);
-    width: 1.75rem;
-    height: 1.75rem;
+    border-radius: var(--radius-jt-full);
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-pagination__btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
   }
 
   .jt-pagination__btn:disabled {
@@ -595,14 +714,14 @@
   }
 
   .jt-pagination__btn--text {
-    width: auto;
-    padding: 0 0.5rem;
+    padding: 0 0.75rem;
   }
 
-  .jt-pagination__btn--active {
+  .jt-pagination__btn--active,
+  .jt-pagination__btn--active:hover:not(:disabled) {
     background: var(--color-jt-primary);
-    border-color: var(--color-jt-primary);
     color: var(--color-jt-on-primary);
+    font-weight: 500;
   }
 
   .jt-pagination__ellipsis {
@@ -616,7 +735,7 @@
   .jt-choice {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.625rem;
     cursor: pointer;
     font-size: 0.875rem;
     color: var(--color-jt-on-surface);
@@ -624,7 +743,7 @@
   }
 
   .jt-choice--disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
@@ -637,18 +756,23 @@
 
   .jt-choice__box {
     flex: none;
-    width: 1.125rem;
-    height: 1.125rem;
-    border: 1px solid var(--color-jt-border);
-    border-radius: calc(var(--radius-jt) - 0.25rem);
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-jt-on-surface) 25%, transparent);
+    border-radius: var(--radius-jt-sm);
     background: var(--color-jt-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--color-jt-on-primary);
     transition:
-      background-color 0.15s ease,
-      border-color 0.15s ease;
+      background-color var(--jt-duration) var(--jt-ease),
+      border-color var(--jt-duration) var(--jt-ease),
+      box-shadow var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-choice:not(.jt-choice--disabled):hover .jt-choice__box {
+    border-color: color-mix(in srgb, var(--color-jt-on-surface) 40%, transparent);
   }
 
   .jt-choice__box--radio {
@@ -656,17 +780,18 @@
   }
 
   .jt-choice__input:focus-visible + .jt-choice__box {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-jt-primary) 30%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-jt-primary) 22%, transparent);
   }
 
-  .jt-choice__input:checked + .jt-choice__box {
+  .jt-choice__input:checked + .jt-choice__box,
+  .jt-choice:not(.jt-choice--disabled):hover .jt-choice__input:checked + .jt-choice__box {
     background-color: var(--color-jt-primary);
     border-color: var(--color-jt-primary);
   }
 
   .jt-choice__check {
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 0.8125rem;
+    height: 0.8125rem;
   }
 
   .jt-choice__dot {
@@ -675,7 +800,7 @@
     border-radius: 9999px;
     background: var(--color-jt-on-primary);
     transform: scale(0);
-    transition: transform 0.15s ease;
+    transition: transform var(--jt-duration) var(--jt-ease);
   }
 
   .jt-choice__input:checked + .jt-choice__box .jt-choice__dot {
@@ -685,7 +810,7 @@
   .jt-radio-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.75rem 1.25rem;
   }
 
   .jt-radio-group--column {
@@ -695,24 +820,28 @@
   /* Switch */
   .jt-switch__track {
     flex: none;
-    width: 2.25rem;
-    height: 1.25rem;
+    width: 2.75rem;
+    height: 1.625rem;
     border-radius: 9999px;
-    background: var(--color-jt-border);
+    background: color-mix(in srgb, var(--color-jt-on-surface) 16%, transparent);
     position: relative;
-    transition: background-color 0.15s ease;
+    transition:
+      background-color var(--jt-duration) var(--jt-ease),
+      box-shadow var(--jt-duration) var(--jt-ease);
   }
 
   .jt-switch__thumb {
     position: absolute;
     top: 0.125rem;
     left: 0.125rem;
-    width: 1rem;
-    height: 1rem;
+    width: 1.375rem;
+    height: 1.375rem;
     border-radius: 9999px;
     background: #fff;
-    transition: transform 0.15s ease;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform var(--jt-duration) var(--jt-ease);
+    box-shadow:
+      0 1px 3px rgb(0 0 0 / 0.15),
+      0 1px 1px rgb(0 0 0 / 0.06);
   }
 
   .jt-choice__input:checked + .jt-switch__track {
@@ -720,11 +849,11 @@
   }
 
   .jt-choice__input:checked + .jt-switch__track .jt-switch__thumb {
-    transform: translateX(1rem);
+    transform: translateX(1.125rem);
   }
 
   .jt-choice__input:focus-visible + .jt-switch__track {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-jt-primary) 30%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-jt-primary) 22%, transparent);
   }
 
   /* ---------------------------------------------------------------- */
@@ -736,41 +865,57 @@
     gap: 0.25rem;
     flex: 1 1 auto;
     min-width: 0;
+    padding-block: 0.375rem;
   }
 
   .jt-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.0625rem 0.375rem;
+    padding: 0.125rem 0.5rem;
     font-size: 0.75rem;
-    border-radius: 9999px;
-    background: var(--color-jt-surface-muted);
-    color: var(--color-jt-on-surface);
+    font-weight: 500;
+    line-height: 1.25rem;
+    border-radius: var(--radius-jt-full);
+    background: color-mix(in srgb, var(--color-jt-primary) 12%, transparent);
+    color: var(--color-jt-primary);
   }
 
   .jt-chip__remove {
     border: none;
     background: transparent;
     cursor: pointer;
-    color: var(--color-jt-muted);
+    color: inherit;
+    opacity: 0.7;
     line-height: 1;
     padding: 0;
+  }
+
+  .jt-chip__remove:hover {
+    opacity: 1;
   }
 
   /* ---------------------------------------------------------------- */
   /* Tooltip                                                          */
   /* ---------------------------------------------------------------- */
+  /* A single line reads as a pill; longer text wraps into a rounded box. */
   .jt-tooltip__content {
     z-index: 60;
     max-width: 16rem;
-    padding: 0.25rem 0.5rem;
+    padding: 0.375rem 0.625rem;
     font-size: 0.75rem;
+    font-weight: 500;
     line-height: 1.3;
-    color: #fff;
-    background: rgba(17, 24, 39, 0.95);
-    border-radius: calc(var(--radius-jt) - 0.125rem);
+    color: #fafafa;
+    background: rgb(24 24 27 / 0.94);
+    border-radius: var(--radius-jt);
+    box-shadow: var(--jt-shadow-sm);
     pointer-events: none;
+    animation: jt-fade-in var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-theme-dark .jt-tooltip__content {
+    background: rgb(63 63 70 / 0.96);
   }
 
   /* ---------------------------------------------------------------- */
@@ -784,20 +929,26 @@
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background: rgba(0, 0, 0, 0.45);
+    background: var(--jt-overlay);
+    animation: jt-fade-in var(--jt-duration) var(--jt-ease);
   }
 
   .jt-dialog {
     background: var(--color-jt-surface);
     color: var(--color-jt-on-surface);
-    border-radius: var(--radius-jt);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-jt-lg);
+    box-shadow: var(--jt-shadow-dialog);
     width: 100%;
     max-width: 28rem;
     max-height: calc(100vh - 2rem);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    animation: jt-dialog-in calc(var(--jt-duration) * 1.4) var(--jt-ease);
+  }
+
+  .jt-theme-dark .jt-dialog {
+    border: 1px solid var(--color-jt-border);
   }
 
   .jt-dialog__header {
@@ -805,35 +956,53 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--color-jt-border);
+    padding: 1.25rem 1.5rem 0.5rem;
   }
 
   .jt-dialog__title {
-    font-size: 1rem;
+    font-size: 1.0625rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .jt-dialog__close {
+    flex: none;
     border: none;
-    background: transparent;
+    background: color-mix(in srgb, var(--color-jt-on-surface) 6%, transparent);
     cursor: pointer;
     color: var(--color-jt-muted);
-    font-size: 1.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.125rem;
     line-height: 1;
+    transition:
+      background-color var(--jt-duration) var(--jt-ease),
+      color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-dialog__close:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 11%, transparent);
+    color: var(--color-jt-on-surface);
   }
 
   .jt-dialog__body {
-    padding: 1.25rem;
+    padding: 0.5rem 1.5rem 1.25rem;
     overflow: auto;
+  }
+
+  .jt-dialog__body:first-child {
+    padding-top: 1.5rem;
   }
 
   .jt-dialog__footer {
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
-    padding: 0.75rem 1.25rem;
-    border-top: 1px solid var(--color-jt-border);
+    padding: 0.25rem 1.5rem 1.5rem;
   }
 
   /* ---------------------------------------------------------------- */
@@ -885,7 +1054,7 @@
 
   .jt-footer {
     flex: none;
-    padding: 0.75rem 1.5rem;
+    padding: 0.875rem 1.5rem;
     border-top: 1px solid var(--color-jt-border);
     background: var(--color-jt-surface);
     color: var(--color-jt-muted);
@@ -912,16 +1081,17 @@
     background: transparent;
     cursor: pointer;
     color: var(--color-jt-on-surface);
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--radius-jt);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-jt-full);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: background-color var(--jt-duration) var(--jt-ease);
   }
 
   .jt-header__toggle:hover {
-    background: var(--color-jt-surface-muted);
+    background: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
   }
 
   .jt-header__brand {
@@ -934,6 +1104,7 @@
   .jt-header__title {
     font-size: 1rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .jt-header__center {
@@ -961,15 +1132,18 @@
     width: var(--jt-sidebar-rail-width);
   }
 
+  /* A faint tint sets the sidebar apart from the main surface without a heavy border. */
   .jt-sidebar__inner {
     display: flex;
     flex-direction: column;
     height: 100%;
     width: var(--jt-sidebar-width);
-    background: var(--color-jt-surface);
+    background: color-mix(in srgb, var(--color-jt-surface-muted) 55%, var(--color-jt-surface));
     border-right: 1px solid var(--color-jt-border);
     overflow: hidden;
-    transition: width 0.18s ease;
+    transition:
+      width var(--jt-duration) var(--jt-ease),
+      box-shadow var(--jt-duration) var(--jt-ease);
   }
 
   .jt-sidebar--rail .jt-sidebar__inner {
@@ -983,7 +1157,7 @@
     left: 0;
     width: var(--jt-sidebar-width);
     z-index: 40;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--jt-shadow-popover);
   }
 
   .jt-sidebar__top {
@@ -1026,7 +1200,7 @@
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    padding: 0.5rem 0.625rem;
+    padding: 0.5rem 0.75rem;
     border: none;
     border-radius: var(--radius-jt);
     background: transparent;
@@ -1036,17 +1210,22 @@
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
+    transition:
+      background-color var(--jt-duration) var(--jt-ease),
+      color var(--jt-duration) var(--jt-ease);
   }
 
   .jt-menu__link:hover {
-    background: var(--color-jt-surface-muted);
+    background: color-mix(in srgb, var(--color-jt-on-surface) 6%, transparent);
     text-decoration: none;
   }
 
-  .jt-menu__link--active {
-    background: color-mix(in srgb, var(--color-jt-primary) 14%, transparent);
-    color: var(--color-jt-primary);
-    font-weight: 500;
+  /* Neutral selection: a gray pill and heavier text, no accent color. */
+  .jt-menu__link--active,
+  .jt-menu__link--active:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 9%, transparent);
+    color: var(--color-jt-on-surface);
+    font-weight: 600;
   }
 
   .jt-menu__link--disabled {
@@ -1061,6 +1240,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    color: var(--color-jt-muted);
+    transition: color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-menu__link:hover .jt-menu__icon,
+  .jt-menu__link--active .jt-menu__icon {
+    color: var(--color-jt-on-surface);
   }
 
   .jt-menu__icon svg {
@@ -1076,7 +1262,8 @@
 
   .jt-menu__arrow {
     flex: none;
-    transition: transform 0.15s ease;
+    color: var(--color-jt-muted);
+    transition: transform var(--jt-duration) var(--jt-ease);
   }
 
   .jt-menu__arrow--open {
@@ -1094,11 +1281,9 @@
 
   /* Non-clickable section caption. */
   .jt-menu__title {
-    padding: 0.5rem 0.625rem 0.25rem;
-    font-size: 0.6875rem;
+    padding: 0.75rem 0.75rem 0.25rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--color-jt-muted);
     white-space: nowrap;
     overflow: hidden;

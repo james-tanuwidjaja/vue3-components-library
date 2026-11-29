@@ -31,8 +31,12 @@ const ConfirmDialog = defineComponent({
         {
           default: () => props.message,
           footer: () => [
-            h(JtButton, { variant: 'text', onClick: () => close(false) }, () => 'Cancel'),
-            h(JtButton, { onClick: () => close(true) }, () => 'Delete'),
+            h(
+              JtButton,
+              { variant: 'tonal', color: 'secondary', onClick: () => close(false) },
+              () => 'Cancel',
+            ),
+            h(JtButton, { color: 'danger', onClick: () => close(true) }, () => 'Delete'),
           ],
         },
       );

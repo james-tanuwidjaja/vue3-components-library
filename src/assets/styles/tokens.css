@@ -7,50 +7,66 @@
  */
 @theme {
   /* Brand / semantic colors */
-  --color-jt-primary: var(--jt-primary, #2563eb);
-  --color-jt-primary-hover: var(--jt-primary-hover, #1d4ed8);
+  --color-jt-primary: var(--jt-primary, #0a6cff);
+  --color-jt-primary-hover: var(--jt-primary-hover, #0058e0);
   --color-jt-on-primary: var(--jt-on-primary, #ffffff);
 
   --color-jt-surface: var(--jt-surface, #ffffff);
-  --color-jt-surface-muted: var(--jt-surface-muted, #f3f4f6);
-  --color-jt-on-surface: var(--jt-on-surface, #1f2937);
+  --color-jt-surface-muted: var(--jt-surface-muted, #f4f4f5);
+  --color-jt-on-surface: var(--jt-on-surface, #18181b);
 
-  --color-jt-border: var(--jt-border, #d1d5db);
-  --color-jt-muted: var(--jt-muted, #6b7280);
+  --color-jt-border: var(--jt-border, #e4e4e7);
+  --color-jt-muted: var(--jt-muted, #71717a);
 
-  --color-jt-error: var(--jt-error, #dc2626);
+  --color-jt-error: var(--jt-error, #dc2f32);
 
-  --color-jt-success: var(--jt-success, #16a34a);
-  --color-jt-success-hover: var(--jt-success-hover, #15803d);
+  --color-jt-success: var(--jt-success, #15843f);
+  --color-jt-success-hover: var(--jt-success-hover, #106b32);
   --color-jt-on-success: var(--jt-on-success, #ffffff);
 
-  --color-jt-warning: var(--jt-warning, #d97706);
-  --color-jt-warning-hover: var(--jt-warning-hover, #b45309);
+  --color-jt-warning: var(--jt-warning, #d4760a);
+  --color-jt-warning-hover: var(--jt-warning-hover, #b5620a);
   --color-jt-on-warning: var(--jt-on-warning, #ffffff);
 
-  --color-jt-danger: var(--jt-danger, #dc2626);
-  --color-jt-danger-hover: var(--jt-danger-hover, #b91c1c);
+  --color-jt-danger: var(--jt-danger, #dc2f32);
+  --color-jt-danger-hover: var(--jt-danger-hover, #c0262a);
   --color-jt-on-danger: var(--jt-on-danger, #ffffff);
 
-  --color-jt-info: var(--jt-info, #0891b2);
-  --color-jt-info-hover: var(--jt-info-hover, #0e7490);
+  --color-jt-info: var(--jt-info, #0a7ea8);
+  --color-jt-info-hover: var(--jt-info-hover, #08698c);
   --color-jt-on-info: var(--jt-on-info, #ffffff);
 
-  --color-jt-secondary: var(--jt-secondary, #6b7280);
-  --color-jt-secondary-hover: var(--jt-secondary-hover, #4b5563);
+  --color-jt-secondary: var(--jt-secondary, #71717a);
+  --color-jt-secondary-hover: var(--jt-secondary-hover, #52525b);
   --color-jt-on-secondary: var(--jt-on-secondary, #ffffff);
 
-  /* Radius */
-  --radius-jt: var(--jt-radius, 0.5rem);
+  /*
+   * Radius. `--jt-radius` (set by `createJt({ theme: { radius } })`) is the base used by
+   * fields, menus and cards; the other steps are derived from it so one value scales the
+   * whole library. `full` makes pills (buttons, chips, tooltips) and drops to square
+   * corners when the base is `0`.
+   */
+  --radius-jt: var(--jt-radius, 0.75rem);
+  --radius-jt-sm: calc(var(--jt-radius, 0.75rem) * 0.5);
+  --radius-jt-lg: calc(var(--jt-radius, 0.75rem) * 1.5);
+  --radius-jt-full: calc(var(--jt-radius, 0.75rem) * 1000);
 }
 
 /**
- * Layout sizing tokens (override on :root or a container to customize).
+ * Layout, elevation and motion tokens (override on :root or a container to customize).
  */
 :root {
   --jt-header-height: 3.5rem;
   --jt-sidebar-width: 16rem;
   --jt-sidebar-rail-width: 4rem;
+
+  --jt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --jt-shadow-popover: 0 12px 32px -8px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.06);
+  --jt-shadow-dialog: 0 24px 64px -12px rgb(0 0 0 / 0.24), 0 4px 12px rgb(0 0 0 / 0.08);
+  --jt-overlay: rgb(9 9 11 / 0.4);
+
+  --jt-ease: cubic-bezier(0.2, 0, 0, 1);
+  --jt-duration: 180ms;
 }
 
 /**
@@ -58,9 +74,20 @@
  * `.jt-theme-dark` class to the document root; consumers can also toggle it manually.
  */
 .jt-theme-dark {
-  --jt-surface: #1f2937;
-  --jt-surface-muted: #374151;
-  --jt-on-surface: #f9fafb;
-  --jt-border: #4b5563;
-  --jt-muted: #9ca3af;
+  --jt-surface: #18181b;
+  --jt-surface-muted: #27272a;
+  --jt-on-surface: #fafafa;
+  --jt-border: #3f3f46;
+  --jt-muted: #a1a1aa;
+
+  --jt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --jt-shadow-popover: 0 12px 32px -8px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+  --jt-shadow-dialog: 0 24px 64px -12px rgb(0 0 0 / 0.6), 0 4px 12px rgb(0 0 0 / 0.3);
+  --jt-overlay: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --jt-duration: 0ms;
+  }
 }

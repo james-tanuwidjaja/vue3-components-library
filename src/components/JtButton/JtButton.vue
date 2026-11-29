@@ -15,7 +15,7 @@ import type { JtButtonColor, JtButtonVariant, JtSize } from '@/types';
 
 const props = withDefaults(
   defineProps<{
-    /** Visual style. */
+    /** Visual style: `filled`, `tonal` (soft tinted fill), `outlined` or `text`. */
     variant?: JtButtonVariant;
     /** Semantic color. */
     color?: JtButtonColor;
