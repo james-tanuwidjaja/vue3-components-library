@@ -31,6 +31,14 @@
       description="Fetch data first, then anchor the form's initial state — isDirty only becomes true after the user changes something. Save re-anchors the baseline so dirty resets after a successful submit."
     />
 
+    <p>
+      A long form can be split across tabs or steps with one
+      <code>JtForm</code>
+      around them: see
+      <RouterLink to="/components/tabs">Tabs</RouterLink>
+      .
+    </p>
+
     <h2>Validation rules</h2>
     <p>
       Rule factories return

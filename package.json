@@ -1,7 +1,7 @@
 {
   "name": "@james-tanuwidjaja/vue3-components",
   "version": "0.8.0",
-  "description": "A reusable Vue 3 component library with a Vuetify-style createJt() plugin, precompiled CSS, and Storybook docs.",
+  "description": "Vue 3 components for forms, tabs, data tables and app layouts, with built-in validation, a createJt() plugin and precompiled, themeable CSS.",
   "type": "module",
   "license": "MIT",
   "author": "James Tanuwidjaja",
