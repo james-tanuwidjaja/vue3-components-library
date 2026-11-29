@@ -1,28 +1,53 @@
-# @james-tanuwidjaja/vue3-components
+# Jt Components for Vue 3
 
-A reusable **Vue 3** component library — single `createJt()` plugin, precompiled CSS, runtime theming, built-in form validation, and a self-built documentation site.
+[![Docs](https://github.com/james-tanuwidjaja/vue3-components-library/actions/workflows/deploy-docs.yml/badge.svg)](https://james-tanuwidjaja.github.io/vue3-components-library/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Vue 3.5+](https://img.shields.io/badge/vue-3.5%2B-42b883.svg)
 
-📖 **[Documentation & live examples →](https://james-tanuwidjaja.github.io/vue3-components-library/)**
+Vue 3 components for data-heavy apps: forms with built-in validation, tabs and step-by-step forms, editable data tables, promise-based dialogs and an app shell. One `createJt()` plugin, one precompiled CSS file, and a theme you change with CSS variables.
+
+**[Documentation and live examples →](https://james-tanuwidjaja.github.io/vue3-components-library/)**
 
 > **Not on npm yet.** The package hasn't been published, so `npm install` won't find it for now.
 
+## Install
+
+```bash
+npm install @james-tanuwidjaja/vue3-components
+```
+
+## Quick start
+
+```ts
+import { createApp } from 'vue';
+import { createJt } from '@james-tanuwidjaja/vue3-components';
+import '@james-tanuwidjaja/vue3-components/styles';
+
+import App from './App.vue';
+
+createApp(App).use(createJt()).mount('#app');
+```
+
+Every `Jt*` component is now registered globally. Pass `createJt({ theme: { colors, radius } })` to set your brand; see [Theming](https://james-tanuwidjaja.github.io/vue3-components-library/theming).
+
 ## Components
 
-**Form inputs:** `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect`
+| Group | Components |
+| --- | --- |
+| Form inputs | `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect` |
+| Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` |
+| Pickers | `JtDatePicker` · `JtDateTimePicker` |
+| Forms | `JtForm` |
+| Data | `JtDataTable` · `JtSmartTable` |
+| Navigation | `JtTabs` · `JtTabPanel` |
+| Feedback | `JtDialog` · `JtDialogProvider` · `JtTooltip` · `JtSkeleton` |
+| Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` |
 
-**Selection controls:** `JtCheckbox` · `JtSwitch` · `JtRadioGroup`
+What's coming next is in the [roadmap](ROADMAP.md); what changed is in the [changelog](CHANGELOG.md).
 
-**Pickers:** `JtDatePicker` · `JtDateTimePicker`
+## Requirements
 
-**Data:** `JtDataTable` · `JtSmartTable`
-
-**Feedback:** `JtDialog` · `JtDialogProvider` · `JtTooltip` · `JtSkeleton`
-
-**Forms:** `JtForm`
-
-**Layout:** `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter`
-
-See the [docs site](https://james-tanuwidjaja.github.io/vue3-components-library/) for installation, theming, API tables, and live examples.
+Vue 3.5 or later. The package ships ES modules and its own TypeScript types.
 
 ## License
 

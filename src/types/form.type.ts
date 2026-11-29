@@ -11,6 +11,8 @@ export interface JtFieldHandle {
   reset: () => void;
   /** Whether the field's current value differs from its initial value. */
   isDirty: () => boolean;
+  /** Whether the field currently shows an error message (reactive). */
+  hasError?: () => boolean;
 }
 
 /** Form context shared with descendant fields via provide/inject. */

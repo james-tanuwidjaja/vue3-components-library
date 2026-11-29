@@ -111,6 +111,7 @@ export function useField<T>(params: UseFieldParams<T>) {
       resetValidation,
       reset,
       isDirty,
+      hasError: () => hasError.value,
     };
     form.register(handle);
   });
