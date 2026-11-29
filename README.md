@@ -4,9 +4,7 @@ A reusable **Vue 3** component library — single `createJt()` plugin, precompil
 
 📖 **[Documentation & live examples →](https://james-tanuwidjaja.github.io/vue3-components-library/)**
 
-```bash
-npm install @james-tanuwidjaja/vue3-components
-```
+> **Not on npm yet.** The package hasn't been published, so `npm install` won't find it for now.
 
 ## Components
 
@@ -28,4 +26,4 @@ See the [docs site](https://james-tanuwidjaja.github.io/vue3-components-library/
 
 ## License
 
-MIT
+[MIT](LICENSE)

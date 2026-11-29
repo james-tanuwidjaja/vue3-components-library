@@ -1,0 +1,60 @@
+name: Feature request
+description: Suggest a new component, prop, event, slot or option.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. For bigger plans or anything that needs discussion first, start a thread in Discussions → Ideas instead; it can become an issue once the idea is clear.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - An existing component (say which below)
+        - A new component
+        - The createJt() plugin or its options
+        - Theming, tokens or the stylesheet
+        - Forms and validation
+        - Types or composables
+        - The docs site
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do that you can't today?
+      description: Describe the need, not only the solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: How should it work?
+      description: The props, events, slots or options you have in mind, with a usage snippet if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Workarounds you use today, or how other libraries (Vuetify, PrimeVue, ...) do it.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Screenshots, mockups or links.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and Discussions → Ideas, and this isn't a duplicate.
+          required: true
