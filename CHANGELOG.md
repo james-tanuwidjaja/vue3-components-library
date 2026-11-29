@@ -4,7 +4,7 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
-## Unreleased
+## [0.9.0] - 2026-11-29
 
 ### Added
 - **`JtTabs` and `JtTabPanel`**: tabs on the left, right or top of the content (side tabs move on top when space is narrow). With `linear` they become steps: Next validates the current step, a `before-next` guard can add an async check, and a later step opens only once the steps before it are completed. Wrapped in one `JtForm`, a single submit validates the fields in every tab and marks each tab that has errors with a count.

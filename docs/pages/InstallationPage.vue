@@ -5,7 +5,7 @@
     lead="Add the package, install the plugin, and import the stylesheet once."
   >
     <h2>1. Install</h2>
-    <p>The package isn't on npm yet. Once it's published, install it with:</p>
+    <p>Install the package from npm:</p>
     <DocCode :code="installCode" lang="bash" />
 
     <h2>2. Register the plugin</h2>

@@ -1,5 +1,6 @@
 # Jt Components for Vue 3
 
+[![npm](https://img.shields.io/npm/v/@james-tanuwidjaja/vue3-components.svg)](https://www.npmjs.com/package/@james-tanuwidjaja/vue3-components)
 [![Docs](https://github.com/james-tanuwidjaja/vue3-components-library/actions/workflows/deploy-docs.yml/badge.svg)](https://james-tanuwidjaja.github.io/vue3-components-library/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Vue 3.5+](https://img.shields.io/badge/vue-3.5%2B-42b883.svg)
@@ -7,8 +8,6 @@
 Vue 3 components for data-heavy apps: forms with built-in validation, tabs and step-by-step forms, editable data tables, promise-based dialogs and an app shell. One `createJt()` plugin, one precompiled CSS file, and a theme you change with CSS variables.
 
 **[Documentation and live examples →](https://james-tanuwidjaja.github.io/vue3-components-library/)**
-
-> **Not on npm yet.** The package hasn't been published, so `npm install` won't find it for now.
 
 ## Install
 
