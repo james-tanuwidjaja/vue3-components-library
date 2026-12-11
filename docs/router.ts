@@ -77,6 +77,8 @@ export const nav: DocNavSection[] = [
     title: 'Feedback',
     items: [
       { label: 'Dialog', to: '/components/dialog', icon: 'mdi mdi-message-text-outline' },
+      { label: 'Confirm', to: '/components/confirm', icon: 'mdi mdi-help-circle-outline' },
+      { label: 'Toast', to: '/components/toast', icon: 'mdi mdi-bell-outline' },
       { label: 'Tooltip', to: '/components/tooltip', icon: 'mdi mdi-tooltip-text-outline' },
       { label: 'Skeleton', to: '/components/skeleton', icon: 'mdi mdi-image-outline' },
     ],
@@ -128,6 +130,8 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('./pages/components/SmartTablePage.vue'),
   },
   { path: '/components/dialog', component: () => import('./pages/components/DialogPage.vue') },
+  { path: '/components/confirm', component: () => import('./pages/components/ConfirmPage.vue') },
+  { path: '/components/toast', component: () => import('./pages/components/ToastPage.vue') },
   { path: '/components/tooltip', component: () => import('./pages/components/TooltipPage.vue') },
   { path: '/components/sidebar', component: () => import('./pages/components/SidebarPage.vue') },
   { path: '/components/tabs', component: () => import('./pages/components/TabsPage.vue') },

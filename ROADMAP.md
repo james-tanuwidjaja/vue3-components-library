@@ -8,8 +8,6 @@ When something ships it moves to the [changelog](CHANGELOG.md).
 
 The everyday building blocks of screens that list, edit and review records.
 
-- **`JtToast` and `notify()`**: short messages after an action ("Saved", "Couldn't connect"), with a promise-style API like `openDialog()`, stacking and auto-dismiss.
-- **`confirm()`**: a one-line confirm dialog on top of `openDialog()` for deletes and other risky actions.
 - **`JtAlert`**: an inline message box (info, success, warning, danger) for page or form-level notices.
 - **`JtBadge` and `JtStatusChip`**: counts and colored status labels (Draft, Pending, Approved, Rejected) for tables and headers.
 - **`JtActionMenu`**: a dropdown of actions, for row actions in tables and "More" buttons.

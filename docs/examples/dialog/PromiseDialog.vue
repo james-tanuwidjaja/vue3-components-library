@@ -2,21 +2,14 @@
   <div class="doc-row">
     <JtButton @click="confirmDelete">Delete item</JtButton>
     <span style="font-size: 0.875rem">Result: {{ result }}</span>
-    <!-- Mount once near your app root -->
-    <JtDialogProvider />
+    <!-- <JtDialogProvider /> is mounted once near the app root (this site's App.vue) -->
   </div>
 </template>
 
 <script setup lang="ts">
 import { defineComponent, h, ref } from 'vue';
 
-import {
-  JtButton,
-  JtDialog,
-  JtDialogProvider,
-  openDialog,
-  useDialog,
-} from '@james-tanuwidjaja/vue3-components';
+import { JtButton, JtDialog, openDialog, useDialog } from '@james-tanuwidjaja/vue3-components';
 
 const result = ref('—');
 

@@ -6,3 +6,4 @@ export * from './table.type';
 export * from './dialog.type';
 export * from './layout.type';
 export * from './tabs.type';
+export * from './toast.type';

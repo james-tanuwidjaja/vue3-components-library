@@ -61,7 +61,8 @@ body:
         - JtDateTimePicker
         - JtDataTable
         - JtSmartTable
-        - JtDialog or JtDialogProvider
+        - JtDialog, JtDialogProvider or confirm()
+        - JtToast, JtToastProvider or notify()
         - JtTooltip
         - JtSkeleton
         - JtForm or validation

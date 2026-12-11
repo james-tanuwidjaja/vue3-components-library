@@ -15,6 +15,8 @@ export { default as JtDataTable } from './JtDataTable/JtDataTable.vue';
 export { default as JtSmartTable } from './JtSmartTable/JtSmartTable.vue';
 export { default as JtDialog } from './JtDialog/JtDialog.vue';
 export { default as JtDialogProvider } from './JtDialogProvider/JtDialogProvider.vue';
+export { default as JtToast } from './JtToast/JtToast.vue';
+export { default as JtToastProvider } from './JtToastProvider/JtToastProvider.vue';
 export { default as JtForm } from './JtForm/JtForm.vue';
 export { default as JtLayout } from './JtLayout/JtLayout.vue';
 export { default as JtHeader } from './JtHeader/JtHeader.vue';

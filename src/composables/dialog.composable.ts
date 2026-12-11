@@ -40,6 +40,12 @@ export function closeDialog(id: number, value?: unknown): void {
   entry.resolve(value);
 }
 
+/** Turn backdrop and Escape closing of an open dialog off (`true`) or back on (`false`). */
+export function setDialogPersistent(id: number, persistent: boolean): void {
+  const entry = dialogStack.find((item) => item.id === id);
+  if (entry) entry.options.persistent = persistent;
+}
+
 /** Access the current dialog's context from within a component opened via `openDialog()`. */
 export function useDialog<T = unknown>() {
   const context = inject(JT_DIALOG_KEY, null);
