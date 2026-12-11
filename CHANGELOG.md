@@ -4,6 +4,16 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- **`JtSidebar` can load its menu from your API.** Pass `load` (a function returning a promise of items); the sidebar shows a skeleton while it runs, an error with a retry button when it fails, and has `reload()`, a `loaded` event and an `error` event.
+- **`JtSidebar` search.** `searchable` adds a search bar above the menu. It filters in the browser by default, or calls your server with `searchFn` (debounced, stale requests aborted). Choose the levels that match with `searchScope` (`'all'`, `'top'`, `'children'`), the matcher with `searchFilter`, and how results look with `searchView` (`'tree'` or `'flat'` with the parent path). Set `searchable: false` on a menu item to keep it out of the results. The query is available as `v-model:search`.
+- `JtSidebar` emits `update:collapsed`, so `v-model:collapsed` works outside `JtLayout`; the search button in rail mode uses it to expand the sidebar.
+
+### Changed
+- `JtSidebar` opens the group holding the current page when the items change after mount, not only on first render.
+
 ## [0.9.1] - 2026-11-29
 
 ### Changed

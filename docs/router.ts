@@ -68,7 +68,10 @@ export const nav: DocNavSection[] = [
   },
   {
     title: 'Navigation',
-    items: [{ label: 'Tabs', to: '/components/tabs', icon: 'mdi mdi-tab' }],
+    items: [
+      { label: 'Sidebar', to: '/components/sidebar', icon: 'mdi mdi-dock-left' },
+      { label: 'Tabs', to: '/components/tabs', icon: 'mdi mdi-tab' },
+    ],
   },
   {
     title: 'Feedback',
@@ -126,6 +129,7 @@ export const routes: RouteRecordRaw[] = [
   },
   { path: '/components/dialog', component: () => import('./pages/components/DialogPage.vue') },
   { path: '/components/tooltip', component: () => import('./pages/components/TooltipPage.vue') },
+  { path: '/components/sidebar', component: () => import('./pages/components/SidebarPage.vue') },
   { path: '/components/tabs', component: () => import('./pages/components/TabsPage.vue') },
   { path: '/components/skeleton', component: () => import('./pages/components/SkeletonPage.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -1183,6 +1183,152 @@
     color: var(--color-jt-muted);
   }
 
+  /* Search bar above the menu. */
+  .jt-sidebar__search {
+    flex: none;
+    padding: 0.5rem 0.5rem 0;
+  }
+
+  .jt-sidebar__search-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt);
+    background: var(--color-jt-surface);
+    color: var(--color-jt-muted);
+    transition:
+      border-color var(--jt-duration) var(--jt-ease),
+      box-shadow var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-sidebar__search-field:focus-within {
+    border-color: var(--color-jt-primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-jt-primary) 18%, transparent);
+  }
+
+  .jt-sidebar__search-icon {
+    flex: none;
+  }
+
+  .jt-sidebar__search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-jt-on-surface);
+    font-size: 0.875rem;
+  }
+
+  .jt-sidebar__search-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .jt-sidebar__search-clear,
+  .jt-sidebar__search-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--color-jt-muted);
+    cursor: pointer;
+  }
+
+  .jt-sidebar__search-clear {
+    flex: none;
+    padding: 0.125rem;
+    border-radius: var(--radius-jt-full);
+  }
+
+  .jt-sidebar__search-clear:hover,
+  .jt-sidebar__search-toggle:hover {
+    color: var(--color-jt-on-surface);
+  }
+
+  /* The icon button only shows in rail mode, where it expands the sidebar and focuses the field. */
+  .jt-sidebar__search-toggle {
+    display: none;
+    width: 100%;
+    height: 2.25rem;
+    border-radius: var(--radius-jt);
+  }
+
+  .jt-sidebar__search-toggle:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 6%, transparent);
+  }
+
+  .jt-sidebar--rail:not(.jt-sidebar--hovered) .jt-sidebar__search-toggle {
+    display: inline-flex;
+  }
+
+  .jt-sidebar--rail:not(.jt-sidebar--hovered) .jt-sidebar__search-field {
+    display: none;
+  }
+
+  /* Loading placeholder, empty and error states. */
+  .jt-sidebar__placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .jt-sidebar__placeholder-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .jt-sidebar__placeholder-text {
+    flex: 1 1 auto;
+  }
+
+  .jt-sidebar--rail:not(.jt-sidebar--hovered) .jt-sidebar__placeholder-row {
+    justify-content: center;
+  }
+
+  .jt-sidebar--rail:not(.jt-sidebar--hovered) .jt-sidebar__placeholder-text {
+    display: none;
+  }
+
+  .jt-sidebar__state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-sidebar--rail:not(.jt-sidebar--hovered) .jt-sidebar__state {
+    display: none;
+  }
+
+  .jt-sidebar__retry {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt-full);
+    background: var(--color-jt-surface);
+    color: var(--color-jt-on-surface);
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  .jt-sidebar__retry:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 6%, var(--color-jt-surface));
+  }
+
+  /* Previous results stay visible, dimmed, while a server search is pending. */
+  .jt-sidebar__results--stale {
+    opacity: 0.6;
+    transition: opacity var(--jt-duration) var(--jt-ease);
+  }
+
   /* ---------------------------------------------------------------- */
   /* Sidebar menu                                                     */
   /* ---------------------------------------------------------------- */
@@ -1294,6 +1440,23 @@
     height: 1px;
     margin: 0.375rem 0.5rem;
     background: var(--color-jt-border);
+  }
+
+  /* Search match inside a label. */
+  .jt-menu__mark {
+    background: color-mix(in srgb, var(--color-jt-primary) 18%, transparent);
+    color: inherit;
+    border-radius: 0.125rem;
+  }
+
+  /* Parent path under a flat search result. */
+  .jt-menu__hint {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-jt-muted);
   }
 
   /* Rail (collapsed, not hovered): icons only. */
