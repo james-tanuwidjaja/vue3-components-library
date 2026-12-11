@@ -2,8 +2,8 @@
   <aside
     class="jt-sidebar"
     :class="{ 'jt-sidebar--rail': isRail, 'jt-sidebar--hovered': hovered }"
-    @mouseenter="onEnter"
-    @mouseleave="onLeave"
+    @pointerenter="onEnter"
+    @pointerleave="onLeave"
   >
     <div class="jt-sidebar__inner">
       <div v-if="$slots.top" class="jt-sidebar__top"><slot name="top" /></div>
@@ -84,7 +84,7 @@
               :highlight="trimmedQuery"
               :hint="results.hint"
               :expanded="results.expanded"
-              @select="emit('select', $event)"
+              @select="onSelect"
             >
               <template v-if="$slots.icon" #icon="slotProps">
                 <slot name="icon" v-bind="slotProps" />
@@ -99,7 +99,7 @@
             :can-access="canAccess"
             :link-component="linkComponent"
             :current-path="currentPath"
-            @select="emit('select', $event)"
+            @select="onSelect"
           >
             <template v-if="$slots.icon" #icon="slotProps">
               <slot name="icon" v-bind="slotProps" />
@@ -237,16 +237,33 @@ const layout = useJtLayout();
 const hovered = ref(false);
 const searchInput = ref<HTMLInputElement | null>(null);
 
-const collapsed = computed(() => (layout ? layout.collapsed.value : (props.collapsed ?? false)));
+// Inside a JtLayout drawer (narrow screens) the sidebar always shows full labels.
+const mobile = computed(() => layout?.mobile?.value ?? false);
+const collapsed = computed(
+  () => !mobile.value && (layout ? layout.collapsed.value : (props.collapsed ?? false)),
+);
 const expandOnHover = computed(() => (layout ? layout.expandOnHover.value : props.expandOnHover));
 const isRail = computed(() => collapsed.value);
 
-function onEnter(): void {
+// Only a real hover expands the rail. A tap sends a touch pointer and no matching leave, which
+// would leave the rail stuck open.
+function onEnter(event: PointerEvent): void {
+  if (event.pointerType === 'touch') return;
   if (collapsed.value && expandOnHover.value) hovered.value = true;
 }
 
 function onLeave(): void {
   hovered.value = false;
+}
+
+watch(collapsed, (value) => {
+  if (!value) hovered.value = false;
+});
+
+function onSelect(item: JtMenuItem): void {
+  emit('select', item);
+  // Picking a page closes the drawer, so the page is visible straight away.
+  if (mobile.value) layout?.setDrawerOpen?.(false);
 }
 
 const searchIconAttrs = {

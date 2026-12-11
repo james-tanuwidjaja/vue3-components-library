@@ -56,6 +56,21 @@
       header.
     </p>
 
+    <h2>Small screens</h2>
+    <p>
+      Below
+      <code>mobile-breakpoint</code>
+      (768px by default) the sidebar becomes a drawer: it starts hidden, the ☰ button slides it in
+      over the content, and tapping outside it, pressing Esc or picking a page closes it. The rail
+      and
+      <code>expand-on-hover</code>
+      apply only above the breakpoint. Set
+      <code>:mobile-breakpoint="0"</code>
+      to keep the desktop layout at every width.
+    </p>
+    <DocCode :code="mobileCode" lang="xml" />
+
+    <DocApiTable title="JtLayout props" :rows="layoutApi" />
     <DocApiTable title="JtSidebar props" :rows="api" />
   </DocPage>
 </template>
@@ -92,6 +107,11 @@ const shellCode = `<!-- Pinned shell: header + sidebar stay put, only the main a
   </template>
 </JtLayout>`;
 
+const mobileCode = `<!-- Switch to the drawer below 1024px instead of 768px. -->
+<JtLayout :mobile-breakpoint="1024">
+  …
+</JtLayout>`;
+
 const itemsCode = `const items: JtMenuItem[] = [
   { type: 'title', label: 'Main' },
   { label: 'Dashboard', to: '/dashboard', icon: 'mdi mdi-home' },
@@ -110,6 +130,33 @@ const itemsCode = `const items: JtMenuItem[] = [
 const permsCode = `const userRoles = ['admin'];
 const canAccess = (item: JtMenuItem) =>
   !item.roles || (item.roles as string[]).some((r) => userRoles.includes(r));`;
+
+const layoutApi: ApiRow[] = [
+  {
+    name: 'collapsed',
+    type: 'boolean',
+    description: 'Sidebar rail state. Supports `v-model:collapsed`; uncontrolled if omitted.',
+  },
+  {
+    name: 'expandOnHover',
+    type: 'boolean',
+    default: 'false',
+    description: 'When collapsed, expand the rail on mouse hover to reveal labels.',
+  },
+  {
+    name: 'fixedFooter',
+    type: 'boolean',
+    default: 'false',
+    description: 'Pin the `#footer` slot below the scrolling main area.',
+  },
+  {
+    name: 'mobileBreakpoint',
+    type: 'number',
+    default: '768',
+    description:
+      'Viewport width (px) below which the sidebar is a drawer. `0` keeps the desktop layout.',
+  },
+];
 
 const api: ApiRow[] = [
   {
@@ -131,7 +178,7 @@ const api: ApiRow[] = [
     name: 'expandOnHover',
     type: 'boolean',
     default: 'false',
-    description: 'Expand rail on hover.',
+    description: 'Expand rail on mouse hover (standalone).',
   },
 ];
 </script>

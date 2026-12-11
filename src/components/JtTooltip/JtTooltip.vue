@@ -2,8 +2,8 @@
   <span
     ref="referenceRef"
     class="jt-tooltip__reference"
-    @mouseenter="show"
-    @mouseleave="hide"
+    @pointerenter="onPointerEnter"
+    @pointerleave="hide"
     @focusin="show"
     @focusout="hide"
   >
@@ -68,5 +68,11 @@ function show(): void {
 
 function hide(): void {
   open.value = false;
+}
+
+// Hover shows the tooltip for a mouse or pen. A tap sends a touch pointer and no matching leave,
+// which would leave the tooltip stuck open; touch users get it through focus instead.
+function onPointerEnter(event: PointerEvent): void {
+  if (event.pointerType !== 'touch') show();
 }
 </script>

@@ -5,6 +5,7 @@
       type="button"
       class="jt-header__toggle"
       aria-label="Toggle sidebar"
+      :aria-expanded="expanded"
       @click="onToggle"
     >
       <svg
@@ -55,7 +56,14 @@ const emit = defineEmits<{ 'update:collapsed': [value: boolean]; toggle: [] }>()
 const layout = useJtLayout();
 const slots = useSlots();
 
-const collapsed = computed(() => (layout ? layout.collapsed.value : (props.collapsed ?? false)));
+// In the drawer layout the sidebar is never a rail, so the full brand stays in the header.
+const mobile = computed(() => layout?.mobile?.value ?? false);
+const collapsed = computed(
+  () => !mobile.value && (layout ? layout.collapsed.value : (props.collapsed ?? false)),
+);
+const expanded = computed(() =>
+  mobile.value ? (layout?.drawerOpen?.value ?? false) : !collapsed.value,
+);
 const hasBrand = computed(() => !!slots.brand || !!slots.submark);
 
 function onToggle(): void {

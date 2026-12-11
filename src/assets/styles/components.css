@@ -941,6 +941,8 @@
     width: 100%;
     max-width: 28rem;
     max-height: calc(100vh - 2rem);
+    /* Mobile browsers: the visible height, so the footer isn't hidden behind the address bar. */
+    max-height: calc(100dvh - 2rem);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1297,6 +1299,55 @@
 
   .jt-layout__footer--fixed {
     grid-area: footer;
+  }
+
+  /* Narrow screens: the header spans the width and the sidebar slides in as a drawer. */
+  .jt-layout--mobile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'header'
+      'main';
+  }
+
+  .jt-layout--mobile.jt-layout--footer-fixed {
+    grid-template-areas:
+      'header'
+      'main'
+      'footer';
+  }
+
+  .jt-layout--mobile .jt-layout__sidebar {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    z-index: 50;
+    max-width: calc(100vw - 3.5rem);
+    transform: translateX(-100%);
+    /* Hidden once closed, so its links can't be reached with Tab. */
+    visibility: hidden;
+    transition:
+      transform var(--jt-duration) var(--jt-ease),
+      visibility 0s linear var(--jt-duration);
+  }
+
+  .jt-layout--drawer-open .jt-layout__sidebar {
+    transform: none;
+    visibility: visible;
+    box-shadow: var(--jt-shadow-popover);
+    transition: transform var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-layout--mobile .jt-sidebar,
+  .jt-layout--mobile .jt-sidebar__inner {
+    max-width: 100%;
+  }
+
+  .jt-layout__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: var(--jt-overlay);
+    animation: jt-fade-in var(--jt-duration) var(--jt-ease);
   }
 
   .jt-footer {

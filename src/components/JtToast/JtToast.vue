@@ -5,8 +5,8 @@
     :class="color ? `jt-toast--${color}` : ''"
     :role="urgent ? 'alert' : 'status'"
     aria-atomic="true"
-    @mouseenter="setHovered(true)"
-    @mouseleave="setHovered(false)"
+    @pointerenter="onPointerEnter"
+    @pointerleave="setHovered(false)"
     @focusin="setFocused(true)"
     @focusout="onFocusOut"
   >
@@ -118,6 +118,11 @@ function sync(): void {
 function setHovered(value: boolean): void {
   hovered = value;
   sync();
+}
+
+// A tap sends a touch pointer and no matching leave, which would pause the toast for good.
+function onPointerEnter(event: PointerEvent): void {
+  if (event.pointerType !== 'touch') setHovered(true);
 }
 
 function setFocused(value: boolean): void {
