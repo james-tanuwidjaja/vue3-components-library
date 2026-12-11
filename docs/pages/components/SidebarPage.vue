@@ -93,7 +93,7 @@ const apiProps: ApiRow[] = [
     name: 'expandOnHover',
     type: 'boolean',
     default: 'false',
-    description: 'Expand rail on hover.',
+    description: 'Expand rail on mouse hover.',
   },
   {
     name: 'searchable',

@@ -2,7 +2,7 @@
   <DocPage
     eyebrow="Feedback"
     title="Tooltip"
-    lead="A floating tooltip shown on hover/focus, positioned with Floating UI."
+    lead="A floating tooltip shown on mouse hover or focus (taps don't open it), positioned with Floating UI."
   >
     <DocExample
       :component="Basic"

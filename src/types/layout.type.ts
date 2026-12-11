@@ -68,6 +68,12 @@ export type JtSidebarErrorSource = 'load' | 'search';
 export interface JtLayoutContext {
   collapsed: Ref<boolean>;
   expandOnHover: Ref<boolean>;
+  /** Opens or closes the drawer on narrow screens; collapses or expands the rail otherwise. */
   toggle: () => void;
   setCollapsed: (value: boolean) => void;
+  /** `true` while the viewport is below `mobileBreakpoint` and the sidebar is a drawer. */
+  mobile?: Readonly<Ref<boolean>>;
+  /** Whether the drawer is open (only meaningful while `mobile` is `true`). */
+  drawerOpen?: Readonly<Ref<boolean>>;
+  setDrawerOpen?: (value: boolean) => void;
 }

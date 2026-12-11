@@ -73,14 +73,22 @@ describe('JtToast', () => {
     const wrapper = mount(JtToast, { props: { message: 'Saved', duration: 3000 } });
 
     vi.advanceTimersByTime(1000);
-    await wrapper.trigger('mouseenter');
+    await wrapper.trigger('pointerenter', { pointerType: 'mouse' });
     vi.advanceTimersByTime(10_000);
     expect(wrapper.emitted('close')).toBeUndefined();
 
-    await wrapper.trigger('mouseleave');
+    await wrapper.trigger('pointerleave', { pointerType: 'mouse' });
     vi.advanceTimersByTime(1999);
     expect(wrapper.emitted('close')).toBeUndefined();
     vi.advanceTimersByTime(1);
+    expect(wrapper.emitted('close')).toEqual([['timeout']]);
+  });
+
+  it('keeps counting down after a tap on the toast', async () => {
+    const wrapper = mount(JtToast, { props: { message: 'Saved', duration: 3000 } });
+
+    await wrapper.trigger('pointerenter', { pointerType: 'touch' });
+    vi.advanceTimersByTime(3000);
     expect(wrapper.emitted('close')).toEqual([['timeout']]);
   });
 

@@ -1,7 +1,21 @@
 <template>
-  <div class="jt-layout" :class="{ 'jt-layout--footer-fixed': hasFixedFooter }">
+  <div
+    class="jt-layout"
+    :class="{
+      'jt-layout--footer-fixed': hasFixedFooter,
+      'jt-layout--mobile': mobile,
+      'jt-layout--drawer-open': mobile && drawerOpen,
+    }"
+  >
     <div class="jt-layout__header"><slot name="header" /></div>
     <div class="jt-layout__sidebar"><slot name="sidebar" /></div>
+    <!-- On narrow screens the sidebar is a drawer; tapping outside it closes it. -->
+    <div
+      v-if="mobile && drawerOpen"
+      class="jt-layout__backdrop"
+      aria-hidden="true"
+      @click="setDrawerOpen(false)"
+    />
     <main class="jt-layout__main">
       <slot />
       <!-- Static footer: flows after the content and scrolls with it. -->
@@ -17,7 +31,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, provide, ref, toRef, useSlots } from 'vue';
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  readonly,
+  ref,
+  toRef,
+  useSlots,
+  watch,
+} from 'vue';
 
 import { JT_LAYOUT_KEY } from '@/constants';
 import type { JtLayoutContext } from '@/types';
@@ -33,8 +57,13 @@ const props = withDefaults(
      * When `false` (default) the footer flows after the content and scrolls with it.
      */
     fixedFooter?: boolean;
+    /**
+     * Viewport width in pixels below which the sidebar becomes a drawer: hidden until the header
+     * button opens it over the content. `0` keeps the desktop layout at every width.
+     */
+    mobileBreakpoint?: number;
   }>(),
-  { collapsed: undefined, expandOnHover: false, fixedFooter: false },
+  { collapsed: undefined, expandOnHover: false, fixedFooter: false, mobileBreakpoint: 768 },
 );
 
 const emit = defineEmits<{ 'update:collapsed': [value: boolean] }>();
@@ -55,8 +84,53 @@ function setCollapsed(value: boolean): void {
   collapsed.value = value;
 }
 
+/* Narrow screens ----------------------------------------------------------- */
+
+const mobile = ref(false);
+const drawerOpen = ref(false);
+let mediaQuery: MediaQueryList | null = null;
+
+function setDrawerOpen(value: boolean): void {
+  drawerOpen.value = value;
+}
+
+function onMediaChange(): void {
+  mobile.value = !!mediaQuery?.matches;
+}
+
+// Read the width after mount, so server rendering and the first client render agree.
+function watchViewport(): void {
+  mediaQuery?.removeEventListener('change', onMediaChange);
+  mediaQuery = null;
+  if (props.mobileBreakpoint > 0 && typeof window !== 'undefined' && window.matchMedia) {
+    mediaQuery = window.matchMedia(`(max-width: ${props.mobileBreakpoint - 0.02}px)`);
+    mediaQuery.addEventListener('change', onMediaChange);
+  }
+  onMediaChange();
+}
+
+// Leaving the drawer layout (or entering it) starts with the drawer closed.
+watch(mobile, () => setDrawerOpen(false));
+watch(() => props.mobileBreakpoint, watchViewport);
+
+function onKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape' && mobile.value && drawerOpen.value) setDrawerOpen(false);
+}
+
+onMounted(() => {
+  watchViewport();
+  document.addEventListener('keydown', onKeydown);
+});
+
+onBeforeUnmount(() => {
+  mediaQuery?.removeEventListener('change', onMediaChange);
+  document.removeEventListener('keydown', onKeydown);
+});
+
+/** Opens or closes the drawer on narrow screens; collapses or expands the rail otherwise. */
 function toggle(): void {
-  collapsed.value = !collapsed.value;
+  if (mobile.value) setDrawerOpen(!drawerOpen.value);
+  else collapsed.value = !collapsed.value;
 }
 
 const context: JtLayoutContext = {
@@ -64,9 +138,12 @@ const context: JtLayoutContext = {
   expandOnHover: toRef(props, 'expandOnHover'),
   toggle,
   setCollapsed,
+  mobile: readonly(mobile),
+  drawerOpen: readonly(drawerOpen),
+  setDrawerOpen,
 };
 
 provide(JT_LAYOUT_KEY, context);
 
-defineExpose({ collapsed, toggle, setCollapsed });
+defineExpose({ collapsed, toggle, setCollapsed, mobile, drawerOpen, setDrawerOpen });
 </script>

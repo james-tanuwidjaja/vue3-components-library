@@ -66,6 +66,20 @@ describe('JtSidebar', () => {
     expect(wrapper.find('.jt-sidebar').classes()).toContain('jt-sidebar--rail');
   });
 
+  it('expands the rail on mouse hover but not on a tap', async () => {
+    const wrapper = mount(JtSidebar, { props: { items, collapsed: true, expandOnHover: true } });
+    const sidebar = wrapper.find('.jt-sidebar');
+
+    await sidebar.trigger('pointerenter', { pointerType: 'touch' });
+    expect(sidebar.classes()).not.toContain('jt-sidebar--hovered');
+
+    await sidebar.trigger('pointerenter', { pointerType: 'mouse' });
+    expect(sidebar.classes()).toContain('jt-sidebar--hovered');
+
+    await sidebar.trigger('pointerleave', { pointerType: 'mouse' });
+    expect(sidebar.classes()).not.toContain('jt-sidebar--hovered');
+  });
+
   it('marks the active item from currentPath', () => {
     const wrapper = mount(JtSidebar, { props: { items, currentPath: '/home' } });
     const active = wrapper.find('.jt-menu__link--active');

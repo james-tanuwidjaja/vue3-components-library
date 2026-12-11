@@ -338,3 +338,40 @@ a.jt-menu__link:hover {
   color: var(--color-jt-muted);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
+
+/* ------------------------------------------------------------------ */
+/* Phones: the sidebar is a drawer, so give the content the width     */
+/* ------------------------------------------------------------------ */
+@media (max-width: 767.98px) {
+  .doc-main {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .doc-page__title {
+    font-size: 1.75rem;
+  }
+
+  .doc-page__lead {
+    font-size: 1.0625rem;
+  }
+
+  .doc-hero {
+    padding: 2rem 0 1.5rem;
+  }
+
+  .doc-hero__title {
+    font-size: 2.25rem;
+  }
+
+  .doc-hero__lead {
+    font-size: 1.0625rem;
+  }
+
+  .doc-example__preview {
+    padding: 1rem;
+  }
+
+  .doc-code pre {
+    padding: 0.875rem 1rem;
+  }
+}

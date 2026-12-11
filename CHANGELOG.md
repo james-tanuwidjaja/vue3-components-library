@@ -4,6 +4,17 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- **`JtLayout` works on phones.** Below `mobileBreakpoint` (default `768` px) the sidebar is a drawer: hidden at first, opened by the header's ☰ button over a dimmed page, and closed by tapping outside it, pressing Esc or picking a page. Set `:mobile-breakpoint="0"` to keep the desktop layout at every width. The header button reports `aria-expanded`.
+
+### Fixed
+- Tapping a collapsed `JtSidebar` with `expand-on-hover` on a touch screen no longer opens it with no way to close it; only a mouse or pen hover expands the rail.
+- `JtTooltip` no longer opens on a tap and stays stuck open; on touch screens it shows while its trigger has focus.
+- Tapping a `JtToast` no longer pauses its timer for good.
+- `JtDialog` fits the visible height on mobile browsers, so its buttons aren't hidden behind the address bar.
+
 ## [0.10.0] - 2026-12-11
 
 ### Added
