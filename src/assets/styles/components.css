@@ -1006,6 +1006,253 @@
   }
 
   /* ---------------------------------------------------------------- */
+  /* Toast                                                            */
+  /* ---------------------------------------------------------------- */
+  /* Above dialogs, so a message sent while a dialog is open stays visible. */
+  .jt-toast-region {
+    position: fixed;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(24rem, calc(100vw - 2rem));
+    pointer-events: none;
+  }
+
+  .jt-toast-region--top-left,
+  .jt-toast-region--top-center,
+  .jt-toast-region--top-right {
+    top: 1rem;
+  }
+
+  .jt-toast-region--bottom-left,
+  .jt-toast-region--bottom-center,
+  .jt-toast-region--bottom-right {
+    bottom: 1rem;
+  }
+
+  .jt-toast-region--top-left,
+  .jt-toast-region--bottom-left {
+    inset-inline-start: 1rem;
+  }
+
+  .jt-toast-region--top-right,
+  .jt-toast-region--bottom-right {
+    inset-inline-end: 1rem;
+  }
+
+  .jt-toast-region--top-center,
+  .jt-toast-region--bottom-center {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* A colored toast gets a matching icon, action and a stripe on its leading edge. */
+  .jt-toast {
+    --_toast-accent: var(--color-jt-primary);
+    --_toast-stripe: transparent;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    pointer-events: auto;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-jt-on-surface);
+    background: var(--color-jt-surface);
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt);
+    box-shadow:
+      inset 3px 0 0 var(--_toast-stripe),
+      var(--jt-shadow-popover);
+  }
+
+  .jt-toast--primary {
+    --_toast-stripe: var(--color-jt-primary);
+  }
+
+  .jt-toast--secondary {
+    --_toast-accent: var(--color-jt-secondary);
+    --_toast-stripe: var(--color-jt-secondary);
+  }
+
+  .jt-toast--success {
+    --_toast-accent: var(--color-jt-success);
+    --_toast-stripe: var(--color-jt-success);
+  }
+
+  .jt-toast--info {
+    --_toast-accent: var(--color-jt-info);
+    --_toast-stripe: var(--color-jt-info);
+  }
+
+  .jt-toast--warning {
+    --_toast-accent: var(--color-jt-warning);
+    --_toast-stripe: var(--color-jt-warning);
+  }
+
+  .jt-toast--danger {
+    --_toast-accent: var(--color-jt-danger);
+    --_toast-stripe: var(--color-jt-danger);
+  }
+
+  .jt-toast__icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--_toast-accent);
+  }
+
+  .jt-toast__icon.jt-spinner {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.0625rem;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-toast__content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.0625rem;
+    overflow-wrap: anywhere;
+  }
+
+  .jt-toast__title {
+    font-weight: 600;
+  }
+
+  .jt-toast__title + .jt-toast__message {
+    margin-top: 0.125rem;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-toast__action {
+    flex: none;
+    margin-block: -0.25rem;
+    padding: 0.25rem 0.625rem;
+    border: none;
+    border-radius: var(--radius-jt-full);
+    background: transparent;
+    color: var(--_toast-accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-toast__action:hover {
+    background: color-mix(in srgb, var(--_toast-accent) 10%, transparent);
+  }
+
+  .jt-toast__close {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-block: -0.125rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--color-jt-muted);
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--jt-duration) var(--jt-ease),
+      color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-toast__close:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 8%, transparent);
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-toast__action:focus-visible,
+  .jt-toast__close:focus-visible {
+    outline: 2px solid var(--color-jt-primary);
+    outline-offset: 1px;
+  }
+
+  .jt-toast-enter-active,
+  .jt-toast-leave-active,
+  .jt-toast-move {
+    transition:
+      opacity calc(var(--jt-duration) * 1.4) var(--jt-ease),
+      transform calc(var(--jt-duration) * 1.4) var(--jt-ease);
+  }
+
+  .jt-toast-enter-from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  [class*='jt-toast-region--bottom'] > .jt-toast-enter-from {
+    transform: translateY(0.5rem);
+  }
+
+  .jt-toast-leave-to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  /* Taken out of the flow so the toasts around it slide into place. */
+  .jt-toast-leave-active {
+    position: absolute;
+    width: 100%;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Confirm dialog (confirm())                                       */
+  /* ---------------------------------------------------------------- */
+  .jt-confirm__title {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .jt-confirm__icon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .jt-confirm--success .jt-confirm__icon {
+    color: var(--color-jt-success);
+  }
+
+  .jt-confirm--info .jt-confirm__icon {
+    color: var(--color-jt-info);
+  }
+
+  .jt-confirm--warning .jt-confirm__icon {
+    color: var(--color-jt-warning);
+  }
+
+  .jt-confirm--danger .jt-confirm__icon {
+    color: var(--color-jt-danger);
+  }
+
+  .jt-confirm__message {
+    margin: 0;
+    color: var(--color-jt-muted);
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+
+  .jt-confirm__require {
+    margin-top: 1rem;
+  }
+
+  .jt-confirm__error {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    color: var(--color-jt-error);
+  }
+
+  /* ---------------------------------------------------------------- */
   /* Layout shell                                                     */
   /* ---------------------------------------------------------------- */
   .jt-layout {

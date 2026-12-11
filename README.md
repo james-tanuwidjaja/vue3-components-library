@@ -1,11 +1,12 @@
 # Jt Components for Vue 3
 
 [![npm](https://img.shields.io/npm/v/@james-tanuwidjaja/vue3-components.svg)](https://www.npmjs.com/package/@james-tanuwidjaja/vue3-components)
+[![CI](https://github.com/james-tanuwidjaja/vue3-components-library/actions/workflows/ci.yml/badge.svg)](https://github.com/james-tanuwidjaja/vue3-components-library/actions/workflows/ci.yml)
 [![Docs](https://github.com/james-tanuwidjaja/vue3-components-library/actions/workflows/deploy-docs.yml/badge.svg)](https://james-tanuwidjaja.github.io/vue3-components-library/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Vue 3.5+](https://img.shields.io/badge/vue-3.5%2B-42b883.svg)
 
-Vue 3 components for data-heavy apps: forms with built-in validation, tabs and step-by-step forms, editable data tables, promise-based dialogs and an app shell. One `createJt()` plugin, one precompiled CSS file, and a theme you change with CSS variables.
+Vue 3 components for data-heavy apps: forms with built-in validation, tabs and step-by-step forms, editable data tables, promise-based dialogs, confirms and toasts, and an app shell. One `createJt()` plugin, one precompiled CSS file, and a theme you change with CSS variables.
 
 **[Documentation and live examples →](https://james-tanuwidjaja.github.io/vue3-components-library/)**
 
@@ -27,7 +28,7 @@ import App from './App.vue';
 createApp(App).use(createJt()).mount('#app');
 ```
 
-Every `Jt*` component is now registered globally. Pass `createJt({ theme: { colors, radius } })` to set your brand; see [Theming](https://james-tanuwidjaja.github.io/vue3-components-library/theming).
+Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()` and `notify()`, mount `<JtDialogProvider />` and `<JtToastProvider />` once in your root component. Pass `createJt({ theme: { colors, radius } })` to set your brand; see [Theming](https://james-tanuwidjaja.github.io/vue3-components-library/theming).
 
 ## Components
 
@@ -39,7 +40,7 @@ Every `Jt*` component is now registered globally. Pass `createJt({ theme: { colo
 | Forms | `JtForm` |
 | Data | `JtDataTable` · `JtSmartTable` |
 | Navigation | `JtTabs` · `JtTabPanel` |
-| Feedback | `JtDialog` · `JtDialogProvider` · `JtTooltip` · `JtSkeleton` |
+| Feedback | `JtDialog` · `JtDialogProvider` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` |
 | Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` |
 
 What's coming next is in the [roadmap](ROADMAP.md); what changed is in the [changelog](CHANGELOG.md).
@@ -47,6 +48,10 @@ What's coming next is in the [roadmap](ROADMAP.md); what changed is in the [chan
 ## Requirements
 
 Vue 3.5 or later. The package ships ES modules and its own TypeScript types.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the checks and how pull requests work. Please report security problems privately, as [SECURITY.md](SECURITY.md) explains.
 
 ## License
 

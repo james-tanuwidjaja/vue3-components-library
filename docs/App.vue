@@ -57,13 +57,24 @@
       </JtFooter>
     </template>
   </JtLayout>
+
+  <!-- Mounted once for the whole site: every example's openDialog(), confirm() and notify(). -->
+  <JtDialogProvider />
+  <JtToastProvider />
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
 
-import { JtLayout, JtHeader, JtSidebar, JtFooter } from '@james-tanuwidjaja/vue3-components';
+import {
+  JtLayout,
+  JtHeader,
+  JtSidebar,
+  JtFooter,
+  JtDialogProvider,
+  JtToastProvider,
+} from '@james-tanuwidjaja/vue3-components';
 import type { JtMenuItem } from '@james-tanuwidjaja/vue3-components';
 
 import GithubIcon from './components/GithubIcon.vue';

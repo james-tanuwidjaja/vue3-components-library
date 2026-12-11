@@ -1,6 +1,6 @@
 # Instructions for AI coding agents
 
-These are the ground rules for any AI assistant working in this repository (Claude, GitHub Copilot, Codex, Cursor, Gemini and others). The person you work for still reviews and owns every change, so when a rule here conflicts with what they ask, tell them instead of silently picking one.
+These are the ground rules for any AI assistant working in this repository (Claude, GitHub Copilot, Codex, Cursor, Gemini and others). They apply on top of [CONTRIBUTING.md](CONTRIBUTING.md), which is the source for the layout, the setup and the commands. The person you work for still reviews and owns every change, so when a rule here conflicts with what they ask, tell them instead of silently picking one.
 
 ## The project in brief
 
@@ -29,7 +29,7 @@ These are the ground rules for any AI assistant working in this repository (Clau
 
 ## Before you say you're done
 
-Run all of these (the scripts are in package.json; CI runs the same):
+Run all of these (the scripts are in package.json; CI runs the same on every pull request, see `.github/workflows/ci.yml`):
 
 ```bash
 npm run lint

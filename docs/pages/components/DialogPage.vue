@@ -13,7 +13,9 @@
       <code>useDialog().close(value)</code>
       . Dialogs can also be
       <strong>stacked</strong>
-      (opened from within another dialog).
+      (opened from within another dialog). For a plain yes/no question, use
+      <router-link to="/components/confirm">confirm()</router-link>
+      .
     </p>
 
     <DocExample

@@ -28,6 +28,17 @@
 
     <h2>Use a component</h2>
     <DocCode :code="usageCode" lang="xml" />
+
+    <h2>Dialogs, confirms and toasts</h2>
+    <p>
+      <code>openDialog()</code>
+      ,
+      <code>confirm()</code>
+      and
+      <code>notify()</code>
+      render through providers. Mount them once near your app root.
+    </p>
+    <DocCode :code="providersCode" lang="xml" />
   </DocPage>
 </template>
 
@@ -61,5 +72,12 @@ const optionsCode = `createJt({
 
 const usageCode = `<template>
   <JtButton @click="save">Save</JtButton>
+</template>`;
+
+const providersCode = `<!-- App.vue -->
+<template>
+  <RouterView />
+  <JtDialogProvider />
+  <JtToastProvider />
 </template>`;
 </script>

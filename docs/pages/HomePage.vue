@@ -36,9 +36,13 @@
         <p>Type-aware filters, sorting, pagination, and inline editing.</p>
       </div>
       <div class="doc-feature">
-        <h3>Promise dialogs</h3>
+        <h3>Promise dialogs and toasts</h3>
         <p>
           <code>await openDialog(...)</code>
+          ,
+          <code>await confirm(...)</code>
+          and
+          <code>notify.success(...)</code>
           — even modal-on-modal stacking.
         </p>
       </div>

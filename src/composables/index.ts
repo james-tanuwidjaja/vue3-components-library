@@ -5,3 +5,5 @@ export * from './click-outside.composable';
 export * from './table.composable';
 export * from './dialog.composable';
 export * from './layout.composable';
+export * from './toast.composable';
+export * from './confirm.composable';
