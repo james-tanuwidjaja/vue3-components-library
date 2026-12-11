@@ -4,7 +4,7 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
-## Unreleased
+## [0.10.0] - 2026-12-11
 
 ### Added
 - **`JtToast`, `JtToastProvider` and `notify()`**: short messages after an action. Mount `<JtToastProvider />` once, then call `notify('Draft saved')` or `notify.success()`, `info()`, `warning()` and `error()` from anywhere. Toasts stack (`max` per position, default 5), close after `duration` (default 4 seconds, `0` keeps them) and pause while hovered or focused. Each toast can have a title, an action button such as Undo, a close button, an icon by color and its own `position`. `notify()` returns a handle: await it to learn how the toast closed (`'timeout'`, `'close'`, `'action'` or `'dismiss'`), or call `close()` and `update()`. `notify.promise()` shows a spinner until a promise settles, then the success or error message. `closeToast()` and `clearToasts()` close them from code.

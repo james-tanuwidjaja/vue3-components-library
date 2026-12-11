@@ -81,7 +81,7 @@ import GithubIcon from './components/GithubIcon.vue';
 import { nav } from './router';
 
 const repoUrl = 'https://github.com/james-tanuwidjaja/vue3-components-library';
-const version = '0.9.1';
+const version = '0.10.0';
 const year = new Date().getFullYear();
 
 const route = useRoute();
