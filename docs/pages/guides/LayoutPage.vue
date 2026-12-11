@@ -34,6 +34,11 @@
       add non-clickable section captions.
     </p>
     <DocCode :code="itemsCode" lang="typescript" />
+    <p>
+      To load the menu from your API or add a search bar, see
+      <RouterLink to="/components/sidebar">Sidebar</RouterLink>
+      .
+    </p>
 
     <h2>Permissions</h2>
     <p>

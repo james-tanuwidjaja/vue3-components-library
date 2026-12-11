@@ -26,7 +26,13 @@
               <component :is="item.icon" v-else-if="item.icon" />
             </slot>
           </span>
-          <span class="jt-menu__label">{{ item.label }}</span>
+          <span class="jt-menu__label">
+            <template v-for="(part, partIndex) in labelParts(item)" :key="partIndex">
+              <mark v-if="part.match" class="jt-menu__mark">{{ part.text }}</mark>
+              <template v-else>{{ part.text }}</template>
+            </template>
+            <span v-if="hint?.(item)" class="jt-menu__hint">{{ hint(item) }}</span>
+          </span>
           <svg
             v-if="item.children?.length"
             class="jt-menu__arrow"
@@ -50,6 +56,9 @@
           :can-access="canAccess"
           :link-component="linkComponent"
           :current-path="currentPath"
+          :highlight="highlight"
+          :hint="hint"
+          :expanded="expanded"
           @select="emit('select', $event)"
         >
           <template v-if="$slots.icon" #icon="iconProps">
@@ -62,9 +71,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, type Component } from 'vue';
+import { computed, ref, watch, type Component } from 'vue';
 
 import type { JtCanAccess, JtMenuItem } from '@/types';
+import { splitHighlight, type HighlightPart } from '@/utils/menu.util';
 
 defineOptions({ name: 'JtSidebarMenu' });
 
@@ -73,6 +83,12 @@ const props = defineProps<{
   canAccess?: JtCanAccess;
   linkComponent?: string | Component;
   currentPath?: string;
+  /** Text to mark inside labels (the search query). */
+  highlight?: string;
+  /** Secondary line under the label (e.g. the parent path of a search result). */
+  hint?: (item: JtMenuItem) => string | undefined;
+  /** Groups to open when they first appear. */
+  expanded?: (item: JtMenuItem) => boolean;
 }>();
 
 const emit = defineEmits<{ select: [item: JtMenuItem] }>();
@@ -86,6 +102,9 @@ const itemKey = (item: JtMenuItem): string | number => item.key ?? item.label;
 const accessibleItems = computed(() =>
   props.canAccess ? props.items.filter((item) => props.canAccess!(item)) : props.items,
 );
+
+const labelParts = (item: JtMenuItem): HighlightPart[] =>
+  splitHighlight(item.label, props.highlight);
 
 function isActive(item: JtMenuItem): boolean {
   if (item.active === true) return true;
@@ -135,12 +154,19 @@ function onClick(item: JtMenuItem): void {
   emit('select', item);
 }
 
-onMounted(() => {
-  // Auto-open branches that contain the active item.
-  for (const item of props.items) {
-    if (item.children?.length && hasActiveDescendant(item)) {
-      openKeys.value.add(itemKey(item));
+// Open branches that contain the active item (or that `expanded` asks for). This also runs when
+// the items arrive later, e.g. from the sidebar's `load`; groups the user opened stay open.
+watch(
+  () => props.items,
+  (items) => {
+    const next = new Set(openKeys.value);
+    for (const item of items) {
+      if (item.children?.length && (props.expanded?.(item) || hasActiveDescendant(item))) {
+        next.add(itemKey(item));
+      }
     }
-  }
-});
+    openKeys.value = next;
+  },
+  { immediate: true },
+);
 </script>
