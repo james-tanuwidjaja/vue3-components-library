@@ -26,7 +26,15 @@
     </template>
 
     <template #sidebar>
-      <JtSidebar :items="sidebarItems" :link-component="RouterLink" :current-path="route.path">
+      <JtSidebar
+        v-model:search="navQuery"
+        :items="sidebarItems"
+        :link-component="RouterLink"
+        :current-path="route.path"
+        searchable
+        search-placeholder="Search docs"
+        @select="navQuery = ''"
+      >
         <template #top>
           <RouterLink to="/" class="doc-brand">{{ collapsed ? 'Jt' : 'Jt Components' }}</RouterLink>
         </template>
@@ -68,6 +76,8 @@ const year = new Date().getFullYear();
 const route = useRoute();
 const collapsed = ref(false);
 const dark = ref(false);
+// Cleared after picking a page, so the full menu comes back with that page marked.
+const navQuery = ref('');
 
 const sidebarItems = computed<JtMenuItem[]>(() =>
   nav.flatMap((section) => [
