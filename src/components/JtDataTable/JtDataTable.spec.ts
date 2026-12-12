@@ -76,4 +76,35 @@ describe('JtDataTable', () => {
     expect(custom).toHaveLength(3);
     expect(custom[0].text()).toBe('Bob');
   });
+
+  it('shows noDataText when there are no rows', () => {
+    const wrapper = mount(JtDataTable, { props: { columns, items: [], noDataText: 'Nothing' } });
+    expect(wrapper.find('.jt-table__empty').text()).toBe('Nothing');
+  });
+
+  it('renders the empty slot with filtered and clearFilters', async () => {
+    const wrapper = mount(JtDataTable, {
+      props: { columns, items, pagination: false },
+      slots: {
+        empty: `<template #empty="{ filtered, clearFilters }">
+          <span class="state">{{ filtered ? 'no-results' : 'no-data' }}</span>
+          <button class="clear" @click="clearFilters">Clear</button>
+        </template>`,
+      },
+    });
+    await wrapper.find('.jt-table__filters input').setValue('zzz');
+    expect(wrapper.find('.state').text()).toBe('no-results');
+
+    await wrapper.find('.clear').trigger('click');
+    expect(wrapper.findAll('tbody tr')).toHaveLength(3);
+    expect(wrapper.find('.state').exists()).toBe(false);
+  });
+
+  it('passes filtered = false to the empty slot when there are no items', () => {
+    const wrapper = mount(JtDataTable, {
+      props: { columns, items: [] },
+      slots: { empty: `<template #empty="{ filtered }">{{ String(filtered) }}</template>` },
+    });
+    expect(wrapper.find('.jt-table__empty').text()).toBe('false');
+  });
 });

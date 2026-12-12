@@ -4,6 +4,13 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- **`JtActionMenu`**: a ⋮ button that opens a list of actions, for row actions in tables and "More" buttons. Give the actions as an `items` array or as `<JtActionMenuItem>` children (or both); each can have an icon, the `danger` color, `disabled`, `hidden` (handy for actions a row or user isn't allowed to run) or be a `divider`. Picking one calls its `onSelect` and emits `select`. It works from the keyboard (arrow keys, Home, End, Esc) and puts focus back on the trigger when it closes. Replace the ⋮ button with the `trigger` slot; `size="sm"` fits dense table rows.
+- **`JtEmptyState`**: what to show when a list, table or search has nothing to show. `type` picks the icon (`empty`, `search` or `error`), with a title, a description, an `actions` slot for buttons such as Create or Try again, and two sizes.
+- `JtDataTable` and `JtSmartTable` have an `empty` slot that replaces `noDataText`. Its `filtered` prop tells "no data" from "no results", and `clearFilters()` clears the column filters. `useTableData()` also returns `clearFilters()`.
+
 ## [0.11.0] - 2026-12-12
 
 ### Added

@@ -55,10 +55,15 @@ export function useTableData(
     sort.value = { key: direction ? key : null, direction };
   }
 
+  /** Clear every column filter. */
+  function clearFilters(): void {
+    for (const key of Object.keys(filters)) delete filters[key];
+  }
+
   // Reset to the first page when the filter set changes.
   watch(filters, () => {
     page.value = 1;
   });
 
-  return { filters, sort, page, filtered, sorted, paged, totalPages, toggleSort };
+  return { filters, sort, page, filtered, sorted, paged, totalPages, toggleSort, clearFilters };
 }

@@ -2354,4 +2354,217 @@
     white-space: nowrap;
     border: 0;
   }
+
+  /* ---------------------------------------------------------------- */
+  /* Action menu                                                      */
+  /* ---------------------------------------------------------------- */
+  .jt-action-menu {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  /* The popover's reference is full width by default; a menu trigger sizes to its button. */
+  .jt-action-menu .jt-popover__reference,
+  .jt-action-menu__reference {
+    display: inline-flex;
+    width: auto;
+  }
+
+  .jt-action-menu__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-jt);
+    background: transparent;
+    color: var(--color-jt-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--jt-duration) var(--jt-ease),
+      color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-action-menu__trigger--sm {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .jt-action-menu__trigger:hover:not(:disabled),
+  .jt-action-menu--open .jt-action-menu__trigger {
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 8%, transparent);
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-action-menu__trigger:focus-visible {
+    outline: 2px solid var(--color-jt-primary);
+    outline-offset: 1px;
+  }
+
+  .jt-action-menu__trigger:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .jt-action-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0.375rem;
+    min-width: 10rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .jt-action-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: none;
+    border-radius: var(--radius-jt);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-action-menu__item:hover:not(:disabled),
+  .jt-action-menu__item:focus-visible {
+    outline: none;
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 6%, transparent);
+  }
+
+  .jt-action-menu__item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .jt-action-menu__item--danger {
+    color: var(--color-jt-danger);
+  }
+
+  .jt-action-menu__item--danger:hover:not(:disabled),
+  .jt-action-menu__item--danger:focus-visible {
+    background-color: color-mix(in srgb, var(--color-jt-danger) 10%, transparent);
+  }
+
+  .jt-action-menu__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    font-size: 1.125rem;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-action-menu__item--danger .jt-action-menu__icon {
+    color: inherit;
+  }
+
+  .jt-action-menu__icon > svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .jt-action-menu__label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .jt-action-menu__divider {
+    height: 1px;
+    margin: 0.25rem -0.375rem;
+    background-color: color-mix(in srgb, var(--color-jt-border) 70%, transparent);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Empty state                                                      */
+  /* ---------------------------------------------------------------- */
+  .jt-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1.5rem;
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-empty-state__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 0.25rem;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 6%, transparent);
+    color: var(--color-jt-muted);
+    font-size: 1.75rem;
+  }
+
+  .jt-empty-state__icon > svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .jt-empty-state__title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .jt-empty-state__description {
+    max-width: 28rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-empty-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .jt-empty-state--sm {
+    gap: 0.375rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .jt-empty-state--sm .jt-empty-state__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+
+  .jt-empty-state--sm .jt-empty-state__icon > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .jt-empty-state--sm .jt-empty-state__title {
+    font-size: 0.9375rem;
+  }
+
+  .jt-empty-state--sm .jt-empty-state__description {
+    font-size: 0.8125rem;
+  }
+
+  /* Inside a table's empty row the cell already has padding. */
+  .jt-table__empty:has(> .jt-empty-state) {
+    padding: 0;
+    text-align: initial;
+    color: inherit;
+  }
 }

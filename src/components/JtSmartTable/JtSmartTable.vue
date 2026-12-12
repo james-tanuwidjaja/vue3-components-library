@@ -133,7 +133,11 @@
           </template>
 
           <tr v-else-if="!isAdding">
-            <td :colspan="columns.length + 1" class="jt-table__empty">{{ noDataText }}</td>
+            <td :colspan="columns.length + 1" class="jt-table__empty">
+              <slot name="empty" :filtered="isFiltered" :clear-filters="clearFilters">
+                {{ noDataText }}
+              </slot>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -208,11 +212,14 @@ const columns = toRef(props, 'columns');
 const items = toRef(props, 'items');
 const pageSize = toRef(props, 'pageSize');
 
-const { filters, sort, page, sorted, paged, totalPages, toggleSort } = useTableData(
+const { filters, sort, page, sorted, paged, totalPages, toggleSort, clearFilters } = useTableData(
   columns,
   items,
   pageSize,
 );
+
+// Rows exist but the filters hide them all: "no results" rather than "no data".
+const isFiltered = computed(() => items.value.length > 0 && sorted.value.length === 0);
 
 const editingKey = ref<string | number | null>(null);
 const isAdding = ref(false);

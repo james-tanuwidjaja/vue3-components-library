@@ -11,7 +11,7 @@
       description="Use v-model:items, and/or listen to add / update / delete. Column rules validate each edit."
     />
     <DocApiTable title="Props" :rows="apiProps" />
-    <DocApiTable title="Events" :rows="apiEvents" />
+    <DocApiTable title="Events and slots" :rows="apiEvents" />
   </DocPage>
 </template>
 
@@ -39,5 +39,11 @@ const apiEvents: ApiRow[] = [
   { name: 'add', type: 'row', description: 'Emitted after a new row is saved.' },
   { name: 'update', type: 'row', description: 'Emitted after an existing row is saved.' },
   { name: 'delete', type: 'row', description: 'Emitted after a row is deleted.' },
+  {
+    name: '#empty',
+    type: 'slot { filtered, clearFilters }',
+    description:
+      'Replaces noDataText, e.g. with a JtEmptyState. filtered is true when the filters hide every row.',
+  },
 ];
 </script>

@@ -66,4 +66,14 @@ describe('JtSmartTable', () => {
     const updatedRow = wrapper.emitted('update')?.at(-1)?.[0] as any;
     expect(updatedRow.name).toBe('Bobby');
   });
+
+  it('renders the empty slot in place of noDataText', () => {
+    const wrapper = mount(JtSmartTable, {
+      props: { columns, items: [] },
+      slots: {
+        empty: `<template #empty="{ filtered }"><p class="state">{{ String(filtered) }}</p></template>`,
+      },
+    });
+    expect(wrapper.find('.jt-table__empty .state').text()).toBe('false');
+  });
 });

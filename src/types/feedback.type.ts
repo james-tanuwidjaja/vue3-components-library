@@ -26,3 +26,13 @@ export type JtStatusChipVariant = 'tonal' | 'outlined' | 'filled';
 
 /** Size of a `JtBadge` or `JtStatusChip`. */
 export type JtStatusSize = 'sm' | 'md';
+
+/**
+ * Built-in icon of a `JtEmptyState`: `empty` (an empty tray, for a list with nothing in it yet),
+ * `search` (a magnifier, for a search or filter with no results) or `error` (a warning sign,
+ * for data that failed to load).
+ */
+export type JtEmptyStateType = 'empty' | 'search' | 'error';
+
+/** Size of a `JtEmptyState`: `md` for a page or card, `sm` for a table body or a small panel. */
+export type JtEmptyStateSize = 'sm' | 'md';

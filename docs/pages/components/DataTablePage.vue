@@ -16,7 +16,20 @@
       title="Custom cells & actions"
       description="A slot named after a column key customizes its cell; the actions slot adds a trailing column."
     />
+    <DocExample
+      :component="RowActions"
+      :source="RowActionsSrc"
+      title="Row actions menu"
+      description="A JtActionMenu in the actions slot keeps rows compact when there are more than one or two actions."
+    />
+    <DocExample
+      :component="EmptyInTable"
+      :source="EmptyInTableSrc"
+      title="Empty and no-results states"
+      description="The #empty slot replaces noDataText; here with JtEmptyState."
+    />
     <DocApiTable title="Props" :rows="apiProps" />
+    <DocApiTable title="Slots" :rows="apiSlots" />
     <DocApiTable title="Column (JtTableColumn)" :rows="apiColumn" />
   </DocPage>
 </template>
@@ -31,6 +44,10 @@ import Basic from '../../examples/data-table/Basic.vue';
 import BasicSrc from '../../examples/data-table/Basic.vue?raw';
 import CustomCells from '../../examples/data-table/CustomCells.vue';
 import CustomCellsSrc from '../../examples/data-table/CustomCells.vue?raw';
+import RowActions from '../../examples/action-menu/RowActions.vue';
+import RowActionsSrc from '../../examples/action-menu/RowActions.vue?raw';
+import EmptyInTable from '../../examples/empty-state/InTable.vue';
+import EmptyInTableSrc from '../../examples/empty-state/InTable.vue?raw';
 
 const apiProps: ApiRow[] = [
   { name: 'columns', type: 'JtTableColumn[]', description: 'Column definitions.' },
@@ -45,6 +62,37 @@ const apiProps: ApiRow[] = [
   { name: 'pagination', type: 'boolean', default: 'true', description: 'Enable pagination.' },
   { name: 'pageSize', type: 'number', default: '10', description: 'Rows per page.' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show skeleton rows.' },
+  {
+    name: 'noDataText',
+    type: 'string',
+    default: "'No data'",
+    description: 'Text when there are no rows; the #empty slot replaces it.',
+  },
+  {
+    name: 'actionsLabel',
+    type: 'string',
+    default: "'Actions'",
+    description: 'Header of the actions column.',
+  },
+];
+
+const apiSlots: ApiRow[] = [
+  {
+    name: '#<column key> · #cell:<column key>',
+    type: 'slot { row, value, column, index }',
+    description: 'Custom cell content.',
+  },
+  {
+    name: '#actions',
+    type: 'slot { row, index }',
+    description: 'Adds a trailing actions column, e.g. a JtActionMenu.',
+  },
+  {
+    name: '#empty',
+    type: 'slot { filtered, clearFilters }',
+    description:
+      'Replaces noDataText. filtered is true when rows exist but the filters hide them all; clearFilters() clears the filters.',
+  },
 ];
 
 const apiColumn: ApiRow[] = [

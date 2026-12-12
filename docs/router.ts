@@ -67,6 +67,7 @@ export const nav: DocNavSection[] = [
       { label: 'Smart Table', to: '/components/smart-table', icon: 'mdi mdi-table-edit' },
       { label: 'Badge', to: '/components/badge', icon: 'mdi mdi-numeric-1-circle-outline' },
       { label: 'Status Chip', to: '/components/status-chip', icon: 'mdi mdi-label-outline' },
+      { label: 'Action Menu', to: '/components/action-menu', icon: 'mdi mdi-dots-vertical' },
     ],
   },
   {
@@ -80,6 +81,7 @@ export const nav: DocNavSection[] = [
     title: 'Feedback',
     items: [
       { label: 'Alert', to: '/components/alert', icon: 'mdi mdi-alert-circle-outline' },
+      { label: 'Empty State', to: '/components/empty-state', icon: 'mdi mdi-tray' },
       { label: 'Dialog', to: '/components/dialog', icon: 'mdi mdi-message-text-outline' },
       { label: 'Confirm', to: '/components/confirm', icon: 'mdi mdi-help-circle-outline' },
       { label: 'Toast', to: '/components/toast', icon: 'mdi mdi-bell-outline' },
@@ -135,6 +137,14 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('./pages/components/SmartTablePage.vue'),
   },
   { path: '/components/alert', component: () => import('./pages/components/AlertPage.vue') },
+  {
+    path: '/components/empty-state',
+    component: () => import('./pages/components/EmptyStatePage.vue'),
+  },
+  {
+    path: '/components/action-menu',
+    component: () => import('./pages/components/ActionMenuPage.vue'),
+  },
   { path: '/components/badge', component: () => import('./pages/components/BadgePage.vue') },
   {
     path: '/components/status-chip',
