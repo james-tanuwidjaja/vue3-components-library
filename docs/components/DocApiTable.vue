@@ -8,8 +8,9 @@
       :pagination="false"
       item-key="name"
     >
-      <template #name="{ value }">
+      <template #name="{ value, row }">
         <code>{{ value }}</code>
+        <DocReleaseTag :since="row.since" />
       </template>
       <template #type="{ value }">
         <code class="doc-api__type">{{ value }}</code>
@@ -28,6 +29,7 @@ import { computed } from 'vue';
 import { JtDataTable } from '@james-tanuwidjaja/vue3-components';
 import type { JtTableColumn } from '@james-tanuwidjaja/vue3-components';
 
+import DocReleaseTag from './DocReleaseTag.vue';
 import type { ApiRow } from '../types';
 
 const props = defineProps<{ rows: ApiRow[]; title?: string }>();

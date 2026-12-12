@@ -6,6 +6,7 @@ import type {
   JtDialogContext,
   JtLayoutContext,
   JtTabsContext,
+  JtActionMenuContext,
 } from '@/types';
 
 /** Injection key for the resolved library configuration provided by `createJt()`. */
@@ -22,3 +23,6 @@ export const JT_LAYOUT_KEY: InjectionKey<JtLayoutContext> = Symbol('jt-layout');
 
 /** Injection key for the tabs context (provided by JtTabs, consumed by JtTabPanel). */
 export const JT_TABS_KEY: InjectionKey<JtTabsContext> = Symbol('jt-tabs');
+
+/** Injection key for the action menu context (provided by JtActionMenu, consumed by JtActionMenuItem). */
+export const JT_ACTION_MENU_KEY: InjectionKey<JtActionMenuContext> = Symbol('jt-action-menu');

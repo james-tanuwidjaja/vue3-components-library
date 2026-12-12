@@ -1,6 +1,9 @@
 <template>
   <section class="doc-example">
-    <h3 v-if="title" :id="anchor" class="doc-example__title">{{ title }}</h3>
+    <h3 v-if="title" :id="anchor" class="doc-example__title">
+      {{ title }}
+      <DocReleaseTag :since="since" />
+    </h3>
     <p v-if="description" class="doc-example__desc">{{ description }}</p>
     <div class="doc-example__preview">
       <component :is="component" />
@@ -13,6 +16,7 @@
 import { computed, type Component } from 'vue';
 
 import DocCode from './DocCode.vue';
+import DocReleaseTag from './DocReleaseTag.vue';
 
 const props = withDefaults(
   defineProps<{
@@ -21,6 +25,8 @@ const props = withDefaults(
     title?: string;
     description?: string;
     lang?: string;
+    /** Version the example's feature ships in; shows "Unreleased" or "New in x.y". */
+    since?: string;
   }>(),
   { lang: 'xml' },
 );

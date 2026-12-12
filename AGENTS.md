@@ -23,7 +23,7 @@ These are the ground rules for any AI assistant working in this repository (Clau
 ## What to update with a change
 
 - **CHANGELOG.md:** a change library users would notice gets one plain-words line under `## Unreleased` (add that heading above the latest release if it isn't there). Write it for users ("`JtSelect` no longer closes when you scroll its list"), not for maintainers ("Fix handler in JtSelect.vue"). Code cleanups, tests and docs-only changes don't need a line. Never rename `## Unreleased` to a version yourself.
-- **Docs:** a new or changed prop, event, slot, composable or token updates its page in `docs/pages/` and its example in `docs/examples/`.
+- **Docs:** a new or changed prop, event, slot, composable or token updates its page in `docs/pages/` and its example in `docs/examples/`, with `since` set to the version it will ship in so the docs mark it **Unreleased** until then (see CONTRIBUTING.md, "Unreleased features in the docs").
 - **README.md:** adding or removing a component updates the component list.
 - **Tests:** a fix or a feature comes with a Vitest spec beside the code (`JtX.spec.ts`, `name.util.spec.ts`).
 

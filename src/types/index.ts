@@ -8,3 +8,4 @@ export * from './layout.type';
 export * from './tabs.type';
 export * from './toast.type';
 export * from './feedback.type';
+export * from './action-menu.type';

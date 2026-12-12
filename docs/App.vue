@@ -3,7 +3,7 @@
     <template #header>
       <JtHeader>
         <template #actions>
-          <span class="doc-version">v{{ version }}</span>
+          <span class="doc-version">v{{ DOCS_VERSION }}</span>
           <button
             type="button"
             class="doc-icon-btn"
@@ -35,6 +35,24 @@
         search-placeholder="Search docs"
         @select="navQuery = ''"
       >
+        <template #icon="{ item }">
+          <!-- A dot on the icon for pages that are unreleased (warning) or new in this minor (info). -->
+          <JtBadge
+            v-if="releaseStatus(item.since as string | undefined)"
+            dot
+            :color="
+              releaseStatus(item.since as string | undefined) === 'unreleased' ? 'warning' : 'info'
+            "
+            :label="
+              releaseStatus(item.since as string | undefined) === 'unreleased'
+                ? 'Unreleased'
+                : 'New'
+            "
+          >
+            <i :class="item.icon"></i>
+          </JtBadge>
+          <i v-else :class="item.icon"></i>
+        </template>
         <template #top>
           <RouterLink to="/" class="doc-brand">{{ collapsed ? 'Jt' : 'Jt Components' }}</RouterLink>
         </template>
@@ -72,6 +90,7 @@ import {
   JtHeader,
   JtSidebar,
   JtFooter,
+  JtBadge,
   JtDialogProvider,
   JtToastProvider,
 } from '@james-tanuwidjaja/vue3-components';
@@ -79,9 +98,9 @@ import type { JtMenuItem } from '@james-tanuwidjaja/vue3-components';
 
 import GithubIcon from './components/GithubIcon.vue';
 import { nav } from './router';
+import { DOCS_VERSION, releaseStatus } from './release.util';
 
 const repoUrl = 'https://github.com/james-tanuwidjaja/vue3-components-library';
-const version = '0.11.0';
 const year = new Date().getFullYear();
 
 const route = useRoute();
@@ -93,7 +112,12 @@ const navQuery = ref('');
 const sidebarItems = computed<JtMenuItem[]>(() =>
   nav.flatMap((section) => [
     { type: 'title', label: section.title } as JtMenuItem,
-    ...section.items.map((item) => ({ label: item.label, to: item.to, icon: item.icon })),
+    ...section.items.map((item) => ({
+      label: item.label,
+      to: item.to,
+      icon: item.icon,
+      since: item.since,
+    })),
   ]),
 );
 

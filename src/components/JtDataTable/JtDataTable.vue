@@ -72,7 +72,11 @@
           </template>
 
           <tr v-else>
-            <td :colspan="colspan" class="jt-table__empty">{{ noDataText }}</td>
+            <td :colspan="colspan" class="jt-table__empty">
+              <slot name="empty" :filtered="isFiltered" :clear-filters="clearFilters">
+                {{ noDataText }}
+              </slot>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -127,6 +131,11 @@ type CellSlotProps = { row: any; value: any; column: JtTableColumn; index: numbe
 const slots = defineSlots<
   {
     actions?: (props: { row: any; index: number }) => any;
+    /**
+     * Replaces `noDataText` when there are no rows. `filtered` is true when rows exist but the
+     * filters hide them all; `clearFilters()` clears the filters.
+     */
+    empty?: (props: { filtered: boolean; clearFilters: () => void }) => any;
   } & Record<string, ((props: CellSlotProps) => any) | undefined>
 >();
 
@@ -134,7 +143,7 @@ const columns = toRef(props, 'columns');
 const items = toRef(props, 'items');
 const pageSize = toRef(props, 'pageSize');
 
-const { filters, sort, page, sorted, paged, totalPages, toggleSort } = useTableData(
+const { filters, sort, page, sorted, paged, totalPages, toggleSort, clearFilters } = useTableData(
   columns,
   items,
   pageSize,
@@ -143,6 +152,8 @@ const { filters, sort, page, sorted, paged, totalPages, toggleSort } = useTableD
 const showFilters = computed(
   () => props.filterable && columns.value.some((c) => c.filterable !== false),
 );
+// Rows exist but the filters hide them all: "no results" rather than "no data".
+const isFiltered = computed(() => items.value.length > 0 && sorted.value.length === 0);
 const colspan = computed(() => columns.value.length + (slots.actions ? 1 : 0));
 
 const isSortable = (column: JtTableColumn): boolean => column.sortable !== false;

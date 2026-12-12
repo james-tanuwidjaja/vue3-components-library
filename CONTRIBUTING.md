@@ -75,7 +75,7 @@ The repository's `.npmrc` sets `ignore-scripts=true`, so installing never runs a
 1. Create `src/components/JtX/JtX.vue`. Read config defaults with `useDefaults('JtX')` so `createJt({ defaults: { JtX: { … } } })` works, and use the `--jt-*` tokens and the existing classes' naming (`.jt-x`, `.jt-x__part`, `.jt-x--modifier`) in `src/assets/styles/components.css`.
 2. Export it from `src/components/index.ts`; new composables and types go through their barrels and `src/index.ts`.
 3. Write `src/components/JtX/JtX.spec.ts`.
-4. Add a docs page in `docs/pages/components/`, at least one example in `docs/examples/<x>/`, and an entry in `docs/router.ts`.
+4. Add a docs page in `docs/pages/components/`, at least one example in `docs/examples/<x>/`, and an entry in `docs/router.ts`. Set `since` to the version it will ship in (the next minor or patch) on the page (`<DocPage since="…">`) and the `nav` entry, so the docs mark it **Unreleased** until that version is out (see [Unreleased features in the docs](#unreleased-features-in-the-docs)).
 5. Add it to the component table in [README.md](README.md) and to the "Where does it happen?" list in [the bug report form](.github/ISSUE_TEMPLATE/bug_report.yml), and add a line under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). If it was on the [roadmap](ROADMAP.md), take it off.
 
 ### What to update with a change
@@ -84,6 +84,16 @@ The repository's `.npmrc` sets `ignore-scripts=true`, so installing never runs a
 - **Docs:** a new or changed prop, event, slot, composable or token updates its page in `docs/pages/` and its example in `docs/examples/`.
 - **README.md:** adding or removing a component updates the component table.
 - **Tests:** a fix or a feature comes with a Vitest spec beside the code (`JtX.spec.ts`, `name.util.spec.ts`, `name.composable.spec.ts`).
+
+### Unreleased features in the docs
+
+The docs site is deployed from `main`, so it can show features that aren't on npm yet. Mark them with `since`, the version they will ship in:
+
+- a new page: `<DocPage since="0.12.0">` and `since: '0.12.0'` on its entry in `nav` (`docs/router.ts`);
+- a new example on an existing page: `<DocExample since="0.12.0">`;
+- a new prop, event or slot: `since: '0.12.0'` on its `ApiRow`.
+
+While `since` is newer than `version` in `package.json`, the docs show an **Unreleased** badge (and a note on the page); once that version is released they show **New in 0.12** for that minor version, then nothing. The release pull request bumps `package.json`, so the badges switch there with no further edits. Leave `since` in place after the release.
 
 ### Common commands
 
