@@ -209,4 +209,41 @@ describe('JtTabs', () => {
 
     wrapper.unmount();
   });
+
+  it('keeps the tab list in place only with sticky', async () => {
+    expect((await mountTabs(Basic)).find('.jt-tabs').classes()).not.toContain('jt-tabs--sticky');
+    const Sticky = defineComponent({
+      components: { JtTabs, JtTabPanel },
+      template: `<JtTabs placement="left" sticky><JtTabPanel title="A">A</JtTabPanel></JtTabs>`,
+    });
+    expect((await mountTabs(Sticky)).find('.jt-tabs').classes()).toContain('jt-tabs--sticky');
+  });
+
+  it('puts the actions in a sticky action bar only with sticky-actions', async () => {
+    const make = (stickyActions: boolean) =>
+      defineComponent({
+        components: { JtTabs, JtTabPanel },
+        setup: () => ({ stickyActions }),
+        template: `
+          <JtTabs :sticky-actions="stickyActions">
+            <JtTabPanel title="A">A</JtTabPanel>
+            <template #actions="{ next }"><button @click="next">Next</button></template>
+          </JtTabs>
+        `,
+      });
+
+    const plain = await mountTabs(make(false));
+    expect(plain.find('.jt-tabs__actions').classes()).not.toContain('jt-action-bar');
+
+    const sticky = await mountTabs(make(true));
+    const bar = sticky.find('.jt-tabs__actions');
+    expect(bar.classes()).toEqual(
+      expect.arrayContaining([
+        'jt-action-bar',
+        'jt-action-bar--sticky',
+        'jt-tabs__actions--sticky',
+      ]),
+    );
+    expect(bar.find('button').text()).toBe('Next');
+  });
 });

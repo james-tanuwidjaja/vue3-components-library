@@ -71,6 +71,9 @@ body:
         - JtSkeleton
         - JtForm or validation
         - JtLayout, JtHeader, JtSidebar or JtFooter
+        - JtPageHeader
+        - JtCard
+        - JtActionBar
         - The createJt() plugin or its options
         - Theming, tokens or the stylesheet
         - Types or composables

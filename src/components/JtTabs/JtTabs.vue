@@ -1,5 +1,8 @@
 <template>
-  <div class="jt-tabs" :class="[`jt-tabs--${placement}`, { 'jt-tabs--linear': linear }]">
+  <div
+    class="jt-tabs"
+    :class="[`jt-tabs--${placement}`, { 'jt-tabs--linear': linear, 'jt-tabs--sticky': sticky }]"
+  >
     <div class="jt-tabs__inner">
       <div
         class="jt-tabs__list"
@@ -72,7 +75,13 @@
 
       <div class="jt-tabs__content">
         <slot />
-        <div v-if="$slots.actions" class="jt-tabs__actions">
+        <JtActionBar
+          v-if="$slots.actions && stickyActions"
+          class="jt-tabs__actions jt-tabs__actions--sticky"
+        >
+          <slot name="actions" v-bind="actionsProps" />
+        </JtActionBar>
+        <div v-else-if="$slots.actions" class="jt-tabs__actions">
           <slot name="actions" v-bind="actionsProps" />
         </div>
       </div>
@@ -83,6 +92,7 @@
 <script setup lang="ts">
 import { computed, provide, reactive, ref, shallowRef, watch } from 'vue';
 
+import JtActionBar from '../JtActionBar/JtActionBar.vue';
 import { JT_TABS_KEY } from '@/constants';
 import type {
   JtTabPanelHandle,
@@ -108,8 +118,15 @@ const props = withDefaults(
     beforeNext?: JtTabsBeforeNext;
     /** Accessible name for the tab list. */
     label?: string;
+    /**
+     * Keep the tab list in view while the page scrolls; only the content moves. The offset from
+     * the top of the scroll area is the `--jt-tabs-sticky-top` CSS variable.
+     */
+    sticky?: boolean;
+    /** Keep the `actions` slot (Back / Next) stuck to the bottom of the screen while the content scrolls. */
+    stickyActions?: boolean;
   }>(),
-  { placement: 'top', linear: false },
+  { placement: 'top', linear: false, sticky: false, stickyActions: false },
 );
 
 const emit = defineEmits<{ 'update:modelValue': [value: JtTabValue] }>();

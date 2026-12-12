@@ -6,13 +6,6 @@ When something ships it moves to the [changelog](CHANGELOG.md).
 
 ## Next
 
-The everyday building blocks of screens that list, edit and review records.
-
-- **`JtCard`**: a surface with a title, actions and body, also used to group a form into sections.
-- **`JtPageHeader`**: page title, breadcrumbs, back link and primary actions in one row.
-
-## Then
-
 Inputs and views that larger forms and detail pages need.
 
 - **`JtAutocomplete`**: search-as-you-type with options loaded from your API, for picking a person, customer or product from a long list.

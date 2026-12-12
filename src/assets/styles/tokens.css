@@ -60,6 +60,8 @@
   --jt-sidebar-width: 16rem;
   --jt-sidebar-rail-width: 4rem;
   --jt-tabs-list-width: 14rem;
+  --jt-tabs-sticky-top: 0px;
+  --jt-action-bar-sticky-bottom: 0px;
 
   --jt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
   --jt-shadow-popover: 0 12px 32px -8px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.06);
