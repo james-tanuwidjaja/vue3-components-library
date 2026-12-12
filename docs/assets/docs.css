@@ -375,3 +375,12 @@ a.jt-menu__link:hover {
     padding: 0.875rem 1rem;
   }
 }
+
+/* "Unreleased" / "New in x.y" chips next to page, example and API names (DocReleaseTag). */
+.doc-release-tag {
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+.doc-page__unreleased {
+  margin-top: 0.75rem;
+}

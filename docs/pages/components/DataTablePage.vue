@@ -20,12 +20,14 @@
       :component="RowActions"
       :source="RowActionsSrc"
       title="Row actions menu"
+      since="0.12.0"
       description="A JtActionMenu in the actions slot keeps rows compact when there are more than one or two actions."
     />
     <DocExample
       :component="EmptyInTable"
       :source="EmptyInTableSrc"
       title="Empty and no-results states"
+      since="0.12.0"
       description="The #empty slot replaces noDataText; here with JtEmptyState."
     />
     <DocApiTable title="Props" :rows="apiProps" />
@@ -90,6 +92,7 @@ const apiSlots: ApiRow[] = [
   {
     name: '#empty',
     type: 'slot { filtered, clearFilters }',
+    since: '0.12.0',
     description:
       'Replaces noDataText. filtered is true when rows exist but the filters hide them all; clearFilters() clears the filters.',
   },

@@ -11,6 +11,7 @@
     "noEmit": true,
     "strict": true,
     "isolatedModules": true,
+    "resolveJsonModule": true,
     "moduleDetection": "force",
 
     // Mirror the Vite aliases in vite.docs.config.ts so the editor resolves the

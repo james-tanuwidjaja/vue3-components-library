@@ -4,6 +4,8 @@ export interface DocNavItem {
   label: string;
   to: string;
   icon: string;
+  /** Version the page's component ships in, e.g. '0.12.0'; marks it in the sidebar. */
+  since?: string;
 }
 
 export interface DocNavSection {
@@ -67,7 +69,12 @@ export const nav: DocNavSection[] = [
       { label: 'Smart Table', to: '/components/smart-table', icon: 'mdi mdi-table-edit' },
       { label: 'Badge', to: '/components/badge', icon: 'mdi mdi-numeric-1-circle-outline' },
       { label: 'Status Chip', to: '/components/status-chip', icon: 'mdi mdi-label-outline' },
-      { label: 'Action Menu', to: '/components/action-menu', icon: 'mdi mdi-dots-vertical' },
+      {
+        label: 'Action Menu',
+        to: '/components/action-menu',
+        icon: 'mdi mdi-dots-vertical',
+        since: '0.12.0',
+      },
     ],
   },
   {
@@ -81,7 +88,12 @@ export const nav: DocNavSection[] = [
     title: 'Feedback',
     items: [
       { label: 'Alert', to: '/components/alert', icon: 'mdi mdi-alert-circle-outline' },
-      { label: 'Empty State', to: '/components/empty-state', icon: 'mdi mdi-tray' },
+      {
+        label: 'Empty State',
+        to: '/components/empty-state',
+        icon: 'mdi mdi-tray',
+        since: '0.12.0',
+      },
       { label: 'Dialog', to: '/components/dialog', icon: 'mdi mdi-message-text-outline' },
       { label: 'Confirm', to: '/components/confirm', icon: 'mdi mdi-help-circle-outline' },
       { label: 'Toast', to: '/components/toast', icon: 'mdi mdi-bell-outline' },

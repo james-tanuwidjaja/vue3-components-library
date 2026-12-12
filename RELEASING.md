@@ -26,7 +26,7 @@ npm version <version> --no-git-tag-version   # updates package.json and package-
 In the same branch:
 
 - `CHANGELOG.md`: rename `## Unreleased` to `## [<version>] - <YYYY-MM-DD>`.
-- `docs/App.vue`: set `const version` to the new version (it's the label in the docs header).
+- Nothing to change in the docs: they read the version from `package.json`, so the header label and the **Unreleased** badges (pages, examples and API rows with `since` set to this version) switch to **New in x.y** in this same pull request. Check that every `since` of an unreleased feature matches the version you are releasing.
 
 Run every check (see [AGENTS.md](AGENTS.md#before-you-say-youre-done)), commit with `chore: release (v<version>)`, open the pull request and merge it.
 

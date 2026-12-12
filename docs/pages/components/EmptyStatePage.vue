@@ -2,6 +2,7 @@
   <DocPage
     eyebrow="Feedback"
     title="Empty State"
+    since="0.12.0"
     lead="What to show when a list, table or search has nothing to show, with a way forward such as Create, Clear filters or Try again."
   >
     <p>

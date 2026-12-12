@@ -2,6 +2,7 @@
   <DocPage
     eyebrow="Data"
     title="Action Menu"
+    since="0.12.0"
     lead="A ⋮ button that opens a short list of actions, for row actions in tables and “More” buttons next to a form's main action."
   >
     <p>

@@ -42,6 +42,7 @@ const apiEvents: ApiRow[] = [
   {
     name: '#empty',
     type: 'slot { filtered, clearFilters }',
+    since: '0.12.0',
     description:
       'Replaces noDataText, e.g. with a JtEmptyState. filtered is true when the filters hide every row.',
   },

@@ -2,8 +2,15 @@
   <article class="doc-page">
     <header class="doc-page__head">
       <p v-if="eyebrow" class="doc-page__eyebrow">{{ eyebrow }}</p>
-      <h1 class="doc-page__title">{{ title }}</h1>
+      <h1 class="doc-page__title">
+        {{ title }}
+        <DocReleaseTag :since="since" />
+      </h1>
       <p v-if="lead" class="doc-page__lead">{{ lead }}</p>
+      <JtAlert v-if="unreleased" color="warning" class="doc-page__unreleased">
+        Not on npm yet: this is planned for {{ since }}. The docs follow the main branch; the latest
+        release is {{ DOCS_VERSION }}.
+      </JtAlert>
     </header>
 
     <div class="doc-prose">
@@ -17,7 +24,22 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ title: string; lead?: string; eyebrow?: string }>();
+import { computed } from 'vue';
+
+import { JtAlert } from '@james-tanuwidjaja/vue3-components';
+
+import DocReleaseTag from './DocReleaseTag.vue';
+import { DOCS_VERSION, releaseStatus } from '../release.util';
+
+const props = defineProps<{
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  /** Version the page's component or feature ships in, e.g. '0.12.0'. */
+  since?: string;
+}>();
+
+const unreleased = computed(() => releaseStatus(props.since) === 'unreleased');
 
 const repoUrl = 'https://github.com/james-tanuwidjaja/vue3-components-library';
 </script>
