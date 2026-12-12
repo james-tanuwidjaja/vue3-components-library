@@ -85,6 +85,29 @@ export const nav: DocNavSection[] = [
     ],
   },
   {
+    title: 'Layout',
+    items: [
+      {
+        label: 'Card',
+        to: '/components/card',
+        icon: 'mdi mdi-card-outline',
+        since: '0.12.0',
+      },
+      {
+        label: 'Page Header',
+        to: '/components/page-header',
+        icon: 'mdi mdi-page-layout-header',
+        since: '0.12.0',
+      },
+      {
+        label: 'Action Bar',
+        to: '/components/action-bar',
+        icon: 'mdi mdi-dock-bottom',
+        since: '0.12.0',
+      },
+    ],
+  },
+  {
     title: 'Feedback',
     items: [
       { label: 'Alert', to: '/components/alert', icon: 'mdi mdi-alert-circle-outline' },
@@ -168,6 +191,15 @@ export const routes: RouteRecordRaw[] = [
   { path: '/components/tooltip', component: () => import('./pages/components/TooltipPage.vue') },
   { path: '/components/sidebar', component: () => import('./pages/components/SidebarPage.vue') },
   { path: '/components/tabs', component: () => import('./pages/components/TabsPage.vue') },
+  { path: '/components/card', component: () => import('./pages/components/CardPage.vue') },
+  {
+    path: '/components/page-header',
+    component: () => import('./pages/components/PageHeaderPage.vue'),
+  },
+  {
+    path: '/components/action-bar',
+    component: () => import('./pages/components/ActionBarPage.vue'),
+  },
   { path: '/components/skeleton', component: () => import('./pages/components/SkeletonPage.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];

@@ -2004,6 +2004,22 @@
     border-top: 1px solid var(--color-jt-border);
   }
 
+  /* sticky: the tab list stays in view while the content scrolls (top is the scroll area's). */
+  /* A background so content scrolling under a tab row (top, or side tabs moved on top) is hidden. */
+  .jt-tabs--sticky .jt-tabs__list {
+    position: sticky;
+    top: var(--jt-tabs-sticky-top);
+    z-index: 5;
+    background: var(--color-jt-surface);
+  }
+
+  /* sticky-actions: the actions become a JtActionBar reaching the content's edges. */
+  .jt-tabs__actions.jt-tabs__actions--sticky {
+    margin: 1.25rem -1.25rem -1.25rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 var(--radius-jt-lg) var(--radius-jt-lg);
+  }
+
   /* Side tabs move above the content when the component is narrow. */
   @container (max-width: 40rem) {
     .jt-tabs--left .jt-tabs__inner,
@@ -2566,5 +2582,279 @@
     padding: 0;
     text-align: initial;
     color: inherit;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Action bar                                                       */
+  /* ---------------------------------------------------------------- */
+  .jt-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--color-jt-border);
+    background: var(--color-jt-surface);
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-action-bar--start {
+    justify-content: flex-start;
+  }
+
+  .jt-action-bar--between {
+    justify-content: space-between;
+  }
+
+  /* Sticks to the bottom of the nearest scroll area while its parent is on screen. */
+  .jt-action-bar--sticky {
+    position: sticky;
+    bottom: var(--jt-action-bar-sticky-bottom);
+    z-index: 5;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Card                                                             */
+  /* ---------------------------------------------------------------- */
+  .jt-card {
+    --_card-pad: 1.25rem;
+    --_card-edge-pad: var(--_card-pad);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--radius-jt-lg);
+    background: var(--color-jt-surface);
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-card--outlined {
+    border: 1px solid var(--color-jt-border);
+  }
+
+  .jt-card--elevated {
+    box-shadow:
+      var(--jt-shadow-sm),
+      0 4px 12px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .jt-card--padding-sm {
+    --_card-pad: 0.75rem;
+  }
+
+  /* No padding around the body, e.g. a table that reaches the edges; header and footer keep some. */
+  .jt-card--padding-none {
+    --_card-pad: 0;
+    --_card-edge-pad: 0.75rem 1rem;
+  }
+
+  .jt-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: var(--_card-edge-pad);
+  }
+
+  .jt-card--padding-none:not(.jt-card--collapsed) .jt-card__header {
+    border-bottom: 1px solid var(--color-jt-border);
+  }
+
+  .jt-card__heading {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .jt-card__title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .jt-card__subtitle {
+    color: var(--color-jt-muted);
+    font-size: 0.8125rem;
+  }
+
+  .jt-card__actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .jt-card__toggle {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: -0.25rem;
+    padding: 0.25rem;
+    border: none;
+    border-radius: var(--radius-jt-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .jt-card__toggle:focus-visible {
+    outline: 2px solid var(--color-jt-primary);
+    outline-offset: 2px;
+  }
+
+  .jt-card__chevron {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-jt-muted);
+    transform: rotate(90deg);
+    transition: transform var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-card--collapsed .jt-card__chevron {
+    transform: none;
+  }
+
+  .jt-card__body {
+    min-width: 0;
+    padding: var(--_card-pad);
+  }
+
+  .jt-card__header + .jt-card__body {
+    padding-top: 0;
+  }
+
+  .jt-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: var(--_card-edge-pad);
+    border-top: 1px solid var(--color-jt-border);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Page header                                                      */
+  /* ---------------------------------------------------------------- */
+  .jt-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-page-header__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-jt-muted);
+    font-size: 0.8125rem;
+  }
+
+  .jt-page-header__crumb {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .jt-page-header__crumb + .jt-page-header__crumb::before {
+    content: '/';
+    padding: 0 0.5rem;
+    color: var(--color-jt-border);
+  }
+
+  .jt-page-header__crumb-link {
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-jt-sm);
+  }
+
+  .jt-page-header__crumb-link:hover {
+    color: var(--color-jt-on-surface);
+    text-decoration: underline;
+  }
+
+  .jt-page-header__crumb-link:focus-visible,
+  .jt-page-header__back-button:focus-visible {
+    outline: 2px solid var(--color-jt-primary);
+    outline-offset: 2px;
+  }
+
+  .jt-page-header__crumb-text[aria-current='page'] {
+    color: var(--color-jt-on-surface);
+  }
+
+  /* Back arrow, title and actions in one row; the actions wrap under the title when narrow. */
+  .jt-page-header__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .jt-page-header__back {
+    flex: none;
+  }
+
+  .jt-page-header__back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-jt);
+    background: transparent;
+    color: var(--color-jt-on-surface);
+    cursor: pointer;
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-page-header__back-button:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 6%, transparent);
+  }
+
+  .jt-page-header__back-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .jt-page-header__heading {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  .jt-page-header__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .jt-page-header__subtitle {
+    margin-top: 0.125rem;
+    color: var(--color-jt-muted);
+    font-size: 0.875rem;
+  }
+
+  .jt-page-header__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
   }
 }

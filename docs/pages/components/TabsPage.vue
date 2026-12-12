@@ -37,6 +37,14 @@
       description="Save sits outside the tabs. Submitting validates every tab, marks the tabs that have errors with a count, and stays on the current tab."
     />
 
+    <DocExample
+      :component="Sticky"
+      :source="StickySrc"
+      title="Sticky tabs and actions"
+      since="0.12.0"
+      description="sticky keeps the tab list in view while the content scrolls; sticky-actions keeps Back and Next at the bottom. Scroll the box."
+    />
+
     <h2>API</h2>
     <DocApiTable title="JtTabs props" :rows="apiTabs" />
     <DocApiTable title="JtTabs events" :rows="apiEvents" />
@@ -59,6 +67,8 @@ import Steps from '../../examples/tabs/Steps.vue';
 import StepsSrc from '../../examples/tabs/Steps.vue?raw';
 import FormTabs from '../../examples/tabs/FormTabs.vue';
 import FormTabsSrc from '../../examples/tabs/FormTabs.vue?raw';
+import Sticky from '../../examples/tabs/Sticky.vue';
+import StickySrc from '../../examples/tabs/Sticky.vue?raw';
 
 const apiTabs: ApiRow[] = [
   {
@@ -86,6 +96,22 @@ const apiTabs: ApiRow[] = [
       'Linear mode: runs after the current step passes validation, before moving forward. Return false to stay.',
   },
   { name: 'label', type: 'string', description: 'Accessible name for the tab list.' },
+  {
+    name: 'sticky',
+    type: 'boolean',
+    default: 'false',
+    description:
+      'Keep the tab list in view while the page scrolls; only the content moves. Offset: --jt-tabs-sticky-top.',
+    since: '0.12.0',
+  },
+  {
+    name: 'stickyActions',
+    type: 'boolean',
+    default: 'false',
+    description:
+      'Show the actions slot in a JtActionBar that sticks to the bottom while the content scrolls.',
+    since: '0.12.0',
+  },
 ];
 
 const apiEvents: ApiRow[] = [
@@ -160,6 +186,13 @@ const apiCss: ApiRow[] = [
     type: 'length',
     default: '14rem',
     description: 'Width of the tab list when placement is left or right.',
+  },
+  {
+    name: '--jt-tabs-sticky-top',
+    type: 'length',
+    default: '0px',
+    description: 'With sticky: gap between the tab list and the top of the scroll area.',
+    since: '0.12.0',
   },
 ];
 </script>

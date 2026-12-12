@@ -30,3 +30,6 @@ export { default as JtSidebar } from './JtSidebar/JtSidebar.vue';
 export { default as JtFooter } from './JtFooter/JtFooter.vue';
 export { default as JtTabs } from './JtTabs/JtTabs.vue';
 export { default as JtTabPanel } from './JtTabPanel/JtTabPanel.vue';
+export { default as JtCard } from './JtCard/JtCard.vue';
+export { default as JtPageHeader } from './JtPageHeader/JtPageHeader.vue';
+export { default as JtActionBar } from './JtActionBar/JtActionBar.vue';
