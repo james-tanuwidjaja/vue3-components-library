@@ -51,6 +51,8 @@ npm ci
 npm run dev
 ```
 
+The repository's `.npmrc` sets `ignore-scripts=true`, so installing never runs a dependency's install scripts (CI also runs `npm ci --ignore-scripts`). Scripts you call by name, such as `npm run build`, still run, but the automatic `pre`/`post` hooks and `prepublishOnly` don't, so don't rely on them.
+
 `npm run dev` starts the documentation site with hot reload, at the address Vite prints. The site imports the library straight from `src/` (see the aliases in `vite.docs.config.ts`), so a change to a component shows up in its docs page at once. That's the place to try a change by hand.
 
 ### Repository layout
