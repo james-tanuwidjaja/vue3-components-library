@@ -19,6 +19,26 @@ const findButtonByText = (wrapper: ReturnType<typeof mount>, text: string) =>
   wrapper.findAll('button').find((b) => b.text() === text);
 
 describe('JtSmartTable', () => {
+  it('shows a monochrome SVG sort icon for every sort state', async () => {
+    const wrapper = mount(JtSmartTable, { props: { columns, items, pagination: false } });
+    const header = () => wrapper.findAll('thead th')[0];
+    const icon = () => header().find('.jt-table__sort-icon svg');
+
+    // No text glyphs (iOS draws "↕" as a color emoji).
+    expect(header().find('.jt-table__sort-icon').text()).toBe('');
+    expect(icon().attributes('data-direction')).toBe('none');
+    expect(
+      wrapper.findAll('thead th')[1].find('.jt-table__sort-icon svg').attributes('data-direction'),
+    ).toBe('none');
+
+    await header().trigger('click');
+    expect(icon().attributes('data-direction')).toBe('asc');
+    await header().trigger('click');
+    expect(icon().attributes('data-direction')).toBe('desc');
+    await header().trigger('click');
+    expect(icon().attributes('data-direction')).toBe('none');
+  });
+
   it('deletes a row and emits update:items + delete', async () => {
     const wrapper = mount(JtSmartTable, { props: { columns, items, pagination: false } });
 
