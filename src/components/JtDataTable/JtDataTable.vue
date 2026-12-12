@@ -13,7 +13,7 @@
             >
               {{ column.label }}
               <span v-if="isSortable(column)" class="jt-table__sort-icon">
-                {{ sortIcon(column.key) }}
+                <JtSortIcon :direction="sortDirection(column.key)" />
               </span>
             </th>
             <th v-if="$slots.actions" style="width: 1%">{{ actionsLabel }}</th>
@@ -93,11 +93,12 @@
 import { computed, toRef } from 'vue';
 
 import JtSkeleton from '../JtSkeleton/JtSkeleton.vue';
+import JtSortIcon from '../internal/JtSortIcon.vue';
 import JtTableFilterCell from '../internal/JtTableFilterCell.vue';
 import JtTablePagination from '../internal/JtTablePagination.vue';
 import { useTableData } from '@/composables';
 import { formatCellValue } from '@/utils';
-import type { JtTableColumn } from '@/types';
+import type { JtSortDirection, JtTableColumn } from '@/types';
 
 const props = withDefaults(
   defineProps<{
@@ -163,9 +164,8 @@ function headerStyle(column: JtTableColumn) {
   return { width: column.width };
 }
 
-function sortIcon(key: string): string {
-  if (sort.value.key !== key) return '↕';
-  return sort.value.direction === 'asc' ? '▲' : '▼';
+function sortDirection(key: string): JtSortDirection {
+  return sort.value.key === key ? sort.value.direction : null;
 }
 
 function rowKey(row: any, index: number): string | number {

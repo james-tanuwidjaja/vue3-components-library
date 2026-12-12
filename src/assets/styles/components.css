@@ -632,6 +632,13 @@
     font-size: 0.75rem;
   }
 
+  .jt-table__sort-icon svg {
+    display: inline-block;
+    width: auto;
+    height: 1em;
+    vertical-align: -0.125em;
+  }
+
   .jt-table__filters td {
     padding: 0.5rem 0.75rem;
     background-color: var(--color-jt-surface);
