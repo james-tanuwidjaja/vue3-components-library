@@ -3,7 +3,7 @@
  *
  * Only the subset of Markdown the changelog uses is supported: `## [version] - date` (or
  * `## Unreleased`) release headings, `### Group` headings, `- ` list items, and inline
- * `**bold**`, `` `code` `` and `[text](https://…)` links.
+ * `**bold**`, `` `code` `` and `[text](https://…)` or `[text](/path)` links.
  */
 
 export interface ChangelogGroup {
@@ -26,7 +26,10 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Render inline Markdown (bold, code, links) to HTML; everything else is escaped. */
+/**
+ * Render inline Markdown (bold, code, links) to HTML; everything else is escaped. Links must be
+ * absolute (`https://…`) or site paths (`/…`).
+ */
 export function inlineMarkdown(text: string): string {
   // Code spans are set aside first so their content is never formatted, and so bold text
   // can wrap around them.
@@ -38,7 +41,7 @@ export function inlineMarkdown(text: string): string {
 
   return escapeHtml(withTokens)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>')
     .replace(/\u0000(\d+)\u0000/g, (_, index: string) => {
       return `<code>${escapeHtml(codes[Number(index)] ?? '')}</code>`;
     });

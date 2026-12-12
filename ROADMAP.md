@@ -8,8 +8,6 @@ When something ships it moves to the [changelog](CHANGELOG.md).
 
 The everyday building blocks of screens that list, edit and review records.
 
-- **`JtAlert`**: an inline message box (info, success, warning, danger) for page or form-level notices.
-- **`JtBadge` and `JtStatusChip`**: counts and colored status labels (Draft, Pending, Approved, Rejected) for tables and headers.
 - **`JtActionMenu`**: a dropdown of actions, for row actions in tables and "More" buttons.
 - **`JtCard`**: a surface with a title, actions and body, also used to group a form into sections.
 - **`JtPageHeader`**: page title, breadcrumbs, back link and primary actions in one row.

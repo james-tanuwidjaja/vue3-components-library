@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## Unreleased
 
 ### Added
+- **`JtAlert`**: an inline message box for page and form notices, in `info` (default), `success`, `warning` and `danger`, drawn `tonal` (default), `outlined` or `filled`. It has an optional title, an icon by color (`icon`, or the `icon` slot), an `actions` slot for buttons, and a `closable` × button that emits `close`. Warning and danger alerts are announced to screen readers at once.
+- **`JtBadge`**: a count or short label such as `New`. On its own it's an inline pill; wrap an icon or button in it and it floats over the corner. Counts above `max` (default 99) show as `99+`, `0` is hidden unless `show-zero`, `dot` shows a dot with no text, and `label` gives screen readers the meaning, e.g. "3 unread messages".
+- **`JtStatusChip`**: a colored status label for tables and headers, such as Draft, Pending, Approved or Rejected. `color` takes a built-in name (`neutral` by default, plus `JtButton`'s colors) or any CSS color, so you can build your own status presets on top of it. Drawn `tonal` (default), `outlined` or `filled`, with an optional `dot`, two sizes and `prepend`/`append` slots.
+- The docs site has a Roadmap page, rendered from ROADMAP.md.
 - **`JtLayout` works on phones.** Below `mobileBreakpoint` (default `768` px) the sidebar is a drawer: hidden at first, opened by the header's ☰ button over a dimmed page, and closed by tapping outside it, pressing Esc or picking a page. Set `:mobile-breakpoint="0"` to keep the desktop layout at every width. The header button reports `aria-expanded`.
 
 ### Fixed

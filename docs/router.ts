@@ -20,6 +20,7 @@ export const nav: DocNavSection[] = [
       { label: 'Installation', to: '/installation', icon: 'mdi mdi-package-down' },
       { label: 'Theming', to: '/theming', icon: 'mdi mdi-palette-outline' },
       { label: 'Changelog', to: '/changelog', icon: 'mdi mdi-history' },
+      { label: 'Roadmap', to: '/roadmap', icon: 'mdi mdi-map-marker-path' },
     ],
   },
   {
@@ -64,6 +65,8 @@ export const nav: DocNavSection[] = [
     items: [
       { label: 'Data Table', to: '/components/data-table', icon: 'mdi mdi-table-large' },
       { label: 'Smart Table', to: '/components/smart-table', icon: 'mdi mdi-table-edit' },
+      { label: 'Badge', to: '/components/badge', icon: 'mdi mdi-numeric-1-circle-outline' },
+      { label: 'Status Chip', to: '/components/status-chip', icon: 'mdi mdi-label-outline' },
     ],
   },
   {
@@ -76,6 +79,7 @@ export const nav: DocNavSection[] = [
   {
     title: 'Feedback',
     items: [
+      { label: 'Alert', to: '/components/alert', icon: 'mdi mdi-alert-circle-outline' },
       { label: 'Dialog', to: '/components/dialog', icon: 'mdi mdi-message-text-outline' },
       { label: 'Confirm', to: '/components/confirm', icon: 'mdi mdi-help-circle-outline' },
       { label: 'Toast', to: '/components/toast', icon: 'mdi mdi-bell-outline' },
@@ -90,6 +94,7 @@ export const routes: RouteRecordRaw[] = [
   { path: '/installation', component: () => import('./pages/InstallationPage.vue') },
   { path: '/theming', component: () => import('./pages/ThemingPage.vue') },
   { path: '/changelog', component: () => import('./pages/ChangelogPage.vue') },
+  { path: '/roadmap', component: () => import('./pages/RoadmapPage.vue') },
   { path: '/guides/form', component: () => import('./pages/guides/FormPage.vue') },
   { path: '/guides/layout', component: () => import('./pages/guides/LayoutPage.vue') },
   { path: '/components/button', component: () => import('./pages/components/ButtonPage.vue') },
@@ -128,6 +133,12 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/components/smart-table',
     component: () => import('./pages/components/SmartTablePage.vue'),
+  },
+  { path: '/components/alert', component: () => import('./pages/components/AlertPage.vue') },
+  { path: '/components/badge', component: () => import('./pages/components/BadgePage.vue') },
+  {
+    path: '/components/status-chip',
+    component: () => import('./pages/components/StatusChipPage.vue'),
   },
   { path: '/components/dialog', component: () => import('./pages/components/DialogPage.vue') },
   { path: '/components/confirm', component: () => import('./pages/components/ConfirmPage.vue') },

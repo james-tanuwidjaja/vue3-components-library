@@ -38,9 +38,9 @@ Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()
 | Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` |
 | Pickers | `JtDatePicker` · `JtDateTimePicker` |
 | Forms | `JtForm` |
-| Data | `JtDataTable` · `JtSmartTable` |
+| Data | `JtDataTable` · `JtSmartTable` · `JtBadge` · `JtStatusChip` |
 | Navigation | `JtTabs` · `JtTabPanel` |
-| Feedback | `JtDialog` · `JtDialogProvider` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` |
+| Feedback | `JtAlert` · `JtDialog` · `JtDialogProvider` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` |
 | Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` |
 
 What's coming next is in the [roadmap](ROADMAP.md); what changed is in the [changelog](CHANGELOG.md).
