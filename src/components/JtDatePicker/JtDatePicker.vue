@@ -50,6 +50,7 @@
         :model-value="selectedDate"
         :min="minDate"
         :max="maxDate"
+        :disabled-date="disabledDate"
         @update:model-value="onSelect"
       />
     </JtPopover>
@@ -64,7 +65,7 @@ import JtPopover from '../internal/JtPopover.vue';
 import JtCalendar from '../internal/JtCalendar.vue';
 import { useDefaults, useField, useJtConfig } from '@/composables';
 import { formatDate, formatISODate, parseISODate } from '@/utils';
-import type { JtDensity, ValidationRule } from '@/types';
+import type { JtDensity, JtDisabledDate, ValidationRule } from '@/types';
 
 const props = withDefaults(
   defineProps<{
@@ -76,6 +77,8 @@ const props = withDefaults(
     displayFormat?: string;
     min?: Date | string;
     max?: Date | string;
+    /** Return `true` for a day that can't be picked, e.g. a weekend or a holiday. */
+    disabledDate?: JtDisabledDate;
     label?: string;
     placeholder?: string;
     hint?: string;

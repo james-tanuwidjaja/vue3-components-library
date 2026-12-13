@@ -19,6 +19,14 @@
     placeholder="Filter"
     @update:model-value="emit('update:modelValue', $event)"
   />
+  <JtDateRangePicker
+    v-else-if="column.type === 'date' && column.filter === 'range'"
+    :model-value="(modelValue as JtDateRange) ?? null"
+    density="compact"
+    clearable
+    placeholder="Filter"
+    @update:model-value="emit('update:modelValue', $event)"
+  />
   <JtDatePicker
     v-else-if="column.type === 'date'"
     :model-value="(modelValue as string) ?? null"
@@ -47,8 +55,9 @@
 import JtTextField from '../JtTextField/JtTextField.vue';
 import JtNumberField from '../JtNumberField/JtNumberField.vue';
 import JtDatePicker from '../JtDatePicker/JtDatePicker.vue';
+import JtDateRangePicker from '../JtDateRangePicker/JtDateRangePicker.vue';
 import JtSelect from '../JtSelect/JtSelect.vue';
-import type { JtTableColumn } from '@/types';
+import type { JtDateRange, JtTableColumn } from '@/types';
 
 defineProps<{
   column: JtTableColumn;

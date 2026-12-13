@@ -7,6 +7,9 @@ import type { JtOptions, JtResolvedConfig } from '@/types';
 
 /** Merge user options over the built-in defaults into a fully-resolved config. */
 function resolveConfig(options: JtOptions): JtResolvedConfig {
+  const dateFormat = options.locale?.dateFormat ?? DEFAULT_CONFIG.locale.dateFormat;
+  const timeFormat = options.locale?.timeFormat;
+
   return {
     theme: {
       defaultTheme: options.theme?.defaultTheme ?? DEFAULT_CONFIG.theme.defaultTheme,
@@ -14,8 +17,12 @@ function resolveConfig(options: JtOptions): JtResolvedConfig {
       radius: options.theme?.radius ?? DEFAULT_CONFIG.theme.radius,
     },
     locale: {
-      dateFormat: options.locale?.dateFormat ?? DEFAULT_CONFIG.locale.dateFormat,
-      dateTimeFormat: options.locale?.dateTimeFormat ?? DEFAULT_CONFIG.locale.dateTimeFormat,
+      dateFormat,
+      // An app that sets `timeFormat` sees it in date-times too, unless it sets both.
+      dateTimeFormat:
+        options.locale?.dateTimeFormat ??
+        (timeFormat ? `${dateFormat} ${timeFormat}` : DEFAULT_CONFIG.locale.dateTimeFormat),
+      timeFormat: timeFormat ?? DEFAULT_CONFIG.locale.timeFormat,
       money: { ...DEFAULT_CONFIG.locale.money, ...(options.locale?.money ?? {}) },
     },
     defaults: options.defaults ?? {},

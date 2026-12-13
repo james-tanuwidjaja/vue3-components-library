@@ -9,8 +9,6 @@ When something ships it moves to the [changelog](CHANGELOG.md).
 Inputs and views that larger forms and detail pages need.
 
 - **`JtAutocomplete`**: search-as-you-type with options loaded from your API, for picking a person, customer or product from a long list.
-- **`JtDateRangePicker`**: a start and end date in one field, for periods and report filters.
-- **`JtTimePicker`**: a time of day, for schedules and shifts.
 - **`JtFileUpload`**: drag and drop or browse, with file type and size rules, upload progress and a list of attached files.
 - **`JtCheckboxGroup`**: several checkboxes bound to one array value.
 - **`JtDrawer`**: a panel that slides in from the side to show or edit a record without leaving the list.

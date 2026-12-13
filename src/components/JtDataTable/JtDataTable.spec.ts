@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 
 import JtDataTable from './JtDataTable.vue';
+import JtDatePicker from '../JtDatePicker/JtDatePicker.vue';
+import JtDateRangePicker from '../JtDateRangePicker/JtDateRangePicker.vue';
 import type { JtTableColumn } from '@/types';
 
 const columns: JtTableColumn[] = [
@@ -56,6 +58,36 @@ describe('JtDataTable', () => {
     const rows = wrapper.findAll('tbody tr');
     expect(rows).toHaveLength(1);
     expect(rows[0].text()).toContain('Carol');
+  });
+
+  it('filters a date column by a range with filter: "range"', async () => {
+    const wrapper = mount(JtDataTable, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+          { key: 'joined', label: 'Joined', type: 'date', filter: 'range' },
+          { key: 'left', label: 'Left', type: 'date' },
+        ],
+        items: [
+          { name: 'Bob', joined: '2026-06-01' },
+          { name: 'Alice', joined: '2026-06-10' },
+          { name: 'Carol', joined: '2026-07-01' },
+        ],
+      },
+      attachTo: document.body,
+    });
+    const names = () => wrapper.findAll('tbody tr').map((row) => row.find('td').text());
+    const picker = wrapper.findComponent(JtDateRangePicker);
+    expect(wrapper.findAllComponents(JtDatePicker)).toHaveLength(1);
+
+    picker.vm.$emit('update:modelValue', { start: '2026-06-05', end: '2026-06-30' });
+    await flushPromises();
+    expect(names()).toEqual(['Alice']);
+    expect(picker.text()).toContain('05/06/2026 – 30/06/2026');
+
+    await picker.find('[aria-label="Clear"]').trigger('click');
+    expect(names()).toEqual(['Bob', 'Alice', 'Carol']);
+    wrapper.unmount();
   });
 
   it('paginates with the configured page size', async () => {

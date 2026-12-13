@@ -10,6 +10,7 @@ export const DEFAULT_CONFIG: JtResolvedConfig = {
   locale: {
     dateFormat: 'DD/MM/YYYY',
     dateTimeFormat: 'DD/MM/YYYY HH:mm',
+    timeFormat: 'HH:mm',
     money: {
       thousands: '.',
       decimal: ',',

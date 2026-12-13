@@ -24,6 +24,11 @@ export interface UseFieldParams<T> {
   name?: MaybeRefOrGetter<string | undefined>;
   /** Externally-supplied error message (takes precedence over rule results when set). */
   errorMessage?: MaybeRefOrGetter<string | undefined>;
+  /**
+   * Read the initial value (used by reset and dirty checks) yourself, for a field whose value
+   * isn't stored under a single `name`.
+   */
+  initialValue?: () => T;
 }
 
 /**
@@ -43,6 +48,7 @@ export function useField<T>(params: UseFieldParams<T>) {
   const localInitial = ref(deepClone(params.getValue())) as { value: T };
 
   const initialValue = (): T => {
+    if (params.initialValue) return params.initialValue();
     if (form && name() !== undefined) {
       const fromForm = form.getInitialValue(name());
       if (fromForm !== undefined) return fromForm as T;

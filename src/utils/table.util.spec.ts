@@ -47,6 +47,22 @@ describe('matchesFilter', () => {
     expect(matchesFilter('anything', '', 'string')).toBe(true);
     expect(matchesFilter('anything', null, 'select')).toBe(true);
   });
+
+  it('matches a date range by day, both ends included', () => {
+    const range = { start: '2026-06-01', end: '2026-06-10' };
+    expect(matchesFilter('2026-06-01', range, 'date')).toBe(true);
+    expect(matchesFilter(new Date(2026, 5, 10, 23, 30), range, 'date')).toBe(true);
+    expect(matchesFilter('2026-06-10T08:00:00', range, 'date')).toBe(true);
+    expect(matchesFilter('2026-06-11', range, 'date')).toBe(false);
+    expect(matchesFilter(null, range, 'date')).toBe(false);
+  });
+
+  it('leaves a date range open at a missing end, and still matches one exact day', () => {
+    expect(matchesFilter('2026-06-11', { start: '2026-06-01', end: null }, 'date')).toBe(true);
+    expect(matchesFilter('2026-06-11', { start: null, end: null }, 'date')).toBe(true);
+    expect(matchesFilter('2026-06-11', '2026-06-11', 'date')).toBe(true);
+    expect(matchesFilter('2026-06-11', '2026-06-12', 'date')).toBe(false);
+  });
 });
 
 describe('compareValues', () => {

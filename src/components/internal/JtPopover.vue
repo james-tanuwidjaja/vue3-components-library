@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, toRef } from 'vue';
+import { inject, onBeforeUnmount, provide, ref, toRef } from 'vue';
 import {
   useFloating,
   autoUpdate,
@@ -23,6 +23,7 @@ import {
 } from '@floating-ui/vue';
 
 import { useClickOutside } from '@/composables';
+import { JT_POPOVER_KEY, type JtPopoverParent } from '@/constants';
 
 const props = withDefaults(
   defineProps<{
@@ -64,7 +65,23 @@ const { floatingStyles } = useFloating(referenceRef, floatingRef, {
   ],
 });
 
-useClickOutside([referenceRef, floatingRef], () => {
-  if (props.open) emit('update:open', false);
+// A popover opened from inside this panel (a time field in a range picker) is teleported to the
+// body too, so clicks in it would look like clicks outside and close this one.
+const nested = new Set<(target: Node) => boolean>();
+const contains = (target: Node): boolean =>
+  !!floatingRef.value?.contains(target) || [...nested].some((inNested) => inNested(target));
+
+const parent = inject(JT_POPOVER_KEY, null);
+onBeforeUnmount(parent?.addNested(contains) ?? (() => {}));
+
+provide<JtPopoverParent>(JT_POPOVER_KEY, {
+  addNested(inNested) {
+    nested.add(inNested);
+    return () => nested.delete(inNested);
+  },
+});
+
+useClickOutside([referenceRef, floatingRef], (event) => {
+  if (props.open && !contains(event.target as Node)) emit('update:open', false);
 });
 </script>

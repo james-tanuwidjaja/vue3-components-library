@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 
 import JtSmartTable from './JtSmartTable.vue';
+import JtDateRangePicker from '../JtDateRangePicker/JtDateRangePicker.vue';
 import { required } from '@/constants';
 import type { JtTableColumn } from '@/types';
 
@@ -37,6 +38,26 @@ describe('JtSmartTable', () => {
     expect(icon().attributes('data-direction')).toBe('desc');
     await header().trigger('click');
     expect(icon().attributes('data-direction')).toBe('none');
+  });
+
+  it('filters a date column by a range, and still edits it as one day', async () => {
+    const wrapper = mount(JtSmartTable, {
+      props: {
+        columns: [{ key: 'due', label: 'Due', type: 'date', filter: 'range' }],
+        items: [
+          { id: 1, due: '2026-06-01' },
+          { id: 2, due: '2026-06-10' },
+        ],
+      },
+    });
+    const pickers = () => wrapper.findAllComponents(JtDateRangePicker);
+    pickers()[0]!.vm.$emit('update:modelValue', { start: '2026-06-05', end: '2026-06-30' });
+    await wrapper.vm.$nextTick();
+    expect(wrapper.findAll('tbody tr')).toHaveLength(1);
+    expect(wrapper.find('tbody').text()).toContain('2026-06-10');
+
+    await findButtonByText(wrapper, 'Edit')!.trigger('click');
+    expect(pickers()).toHaveLength(1);
   });
 
   it('deletes a row and emits update:items + delete', async () => {

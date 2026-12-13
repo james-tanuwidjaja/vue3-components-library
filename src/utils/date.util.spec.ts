@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { formatDate, parseDate, formatISODate, toDateFnsPattern } from './date.util';
+import { formatDate, parseDate, formatISODate, toDateFnsPattern, formatRange } from './date.util';
 
 describe('toDateFnsPattern', () => {
   it('lowercases year and day tokens', () => {
@@ -34,5 +34,14 @@ describe('parseDate', () => {
 describe('formatISODate', () => {
   it('formats as YYYY-MM-DD', () => {
     expect(formatISODate(new Date(2024, 0, 5))).toBe('2024-01-05');
+  });
+});
+
+describe('formatRange', () => {
+  it('joins two dates and marks a missing one', () => {
+    expect(formatRange('01/06/2026', '05/06/2026')).toBe('01/06/2026 – 05/06/2026');
+    expect(formatRange('01/06/2026', '')).toBe('01/06/2026 – …');
+    expect(formatRange('', '05/06/2026')).toBe('… – 05/06/2026');
+    expect(formatRange('', '')).toBe('');
   });
 });

@@ -39,6 +39,14 @@
       .
     </p>
 
+    <DocExample
+      :component="FlatRangeForm"
+      :source="FlatRangeFormSrc"
+      title="A range in two fields"
+      since="0.13.0"
+      description="A range picker can fill two flat fields. Give it start-name and end-name instead of name, so reset and isDirty use both initial values."
+    />
+
     <h2>Validation rules</h2>
     <p>
       Rule factories return
@@ -64,6 +72,9 @@ import FormDemoSrc from '../../examples/form/FormDemo.vue?raw';
 
 import EditFormDemo from '../../examples/form/EditFormDemo.vue';
 import EditFormDemoSrc from '../../examples/form/EditFormDemo.vue?raw';
+
+import FlatRangeForm from '../../examples/date-range-picker/FlatForm.vue';
+import FlatRangeFormSrc from '../../examples/date-range-picker/FlatForm.vue?raw';
 
 const rulesCode = `import { required, minLength, email, numeric, min } from '@james-tanuwidjaja/vue3-components';
 

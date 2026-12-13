@@ -37,26 +37,16 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import {
-  addMonths,
-  eachDayOfInterval,
-  endOfMonth,
-  endOfWeek,
-  format,
-  isAfter,
-  isBefore,
-  isSameDay,
-  isSameMonth,
-  isToday,
-  startOfDay,
-  startOfMonth,
-  startOfWeek,
-} from 'date-fns';
+import { addMonths, format, isSameDay } from 'date-fns';
+
+import { isDayDisabled, monthDays, weekdayLabels } from '@/utils';
+import type { JtDisabledDate } from '@/types';
 
 const props = defineProps<{
   modelValue?: Date | null;
   min?: Date;
   max?: Date;
+  disabledDate?: JtDisabledDate;
 }>();
 
 const emit = defineEmits<{ 'update:modelValue': [value: Date] }>();
@@ -72,32 +62,15 @@ watch(
 
 const title = computed(() => format(viewDate.value, 'MMMM yyyy'));
 
-const weekdays = computed(() => {
-  const start = startOfWeek(new Date());
-  return eachDayOfInterval({ start, end: endOfWeek(new Date()) }).map((d) => format(d, 'EEEEEE'));
-});
+const weekdays = weekdayLabels();
 
-function isDisabled(date: Date): boolean {
-  if (props.min && isBefore(date, startOfDay(props.min))) return true;
-  if (props.max && isAfter(date, props.max)) return true;
-  return false;
-}
-
-const days = computed(() => {
-  const monthStart = startOfMonth(viewDate.value);
-  const gridStart = startOfWeek(monthStart);
-  const gridEnd = endOfWeek(endOfMonth(viewDate.value));
-
-  return eachDayOfInterval({ start: gridStart, end: gridEnd }).map((date) => ({
-    key: date.toISOString(),
-    date,
-    label: format(date, 'd'),
-    inMonth: isSameMonth(date, viewDate.value),
-    isToday: isToday(date),
-    isSelected: props.modelValue ? isSameDay(date, props.modelValue) : false,
-    disabled: isDisabled(date),
-  }));
-});
+const days = computed(() =>
+  monthDays(viewDate.value).map((day) => ({
+    ...day,
+    isSelected: props.modelValue ? isSameDay(day.date, props.modelValue) : false,
+    disabled: isDayDisabled(day.date, props),
+  })),
+);
 
 function prevMonth(): void {
   viewDate.value = addMonths(viewDate.value, -1);
@@ -108,7 +81,7 @@ function nextMonth(): void {
 }
 
 function select(date: Date): void {
-  if (isDisabled(date)) return;
+  if (isDayDisabled(date, props)) return;
   emit('update:modelValue', date);
 }
 </script>

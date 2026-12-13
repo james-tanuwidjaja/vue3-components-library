@@ -49,6 +49,11 @@ export interface JtMoneyOptions {
 export interface JtLocaleOptions {
   /** Default display date format (date tokens, e.g. `DD/MM/YYYY`). Defaults to `'DD/MM/YYYY'`. */
   dateFormat?: string;
+  /**
+   * Default time display format, e.g. `'hh:mm a'` for a 12-hour clock. Defaults to `'HH:mm'`.
+   * Also used in `dateTimeFormat` when you don't set that one.
+   */
+  timeFormat?: string;
   /** Default datetime display format. Defaults to `'DD/MM/YYYY HH:mm'`. */
   dateTimeFormat?: string;
   /** Money formatting defaults. */
@@ -86,6 +91,7 @@ export interface JtResolvedConfig {
   locale: {
     dateFormat: string;
     dateTimeFormat: string;
+    timeFormat: string;
     money: Required<JtMoneyOptions>;
   };
   defaults: JtDefaults;

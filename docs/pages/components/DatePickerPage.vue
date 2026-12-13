@@ -10,6 +10,13 @@
       title="Basic usage"
       description="v-model is a YYYY-MM-DD string; v-model:formatted is the display string (DD/MM/YYYY by default)."
     />
+    <DocExample
+      :component="DisabledDates"
+      :source="DisabledDatesSrc"
+      title="Blocked dates"
+      since="0.13.0"
+      description="disabled-date gets each day and returns true for the ones that can't be picked."
+    />
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>
 </template>
@@ -22,6 +29,8 @@ import type { ApiRow } from '../../types';
 
 import Basic from '../../examples/date-picker/Basic.vue';
 import BasicSrc from '../../examples/date-picker/Basic.vue?raw';
+import DisabledDates from '../../examples/date-picker/DisabledDates.vue';
+import DisabledDatesSrc from '../../examples/date-picker/DisabledDates.vue?raw';
 
 const apiProps: ApiRow[] = [
   {
@@ -42,6 +51,12 @@ const apiProps: ApiRow[] = [
   },
   { name: 'min', type: 'Date | string', description: 'Earliest selectable date.' },
   { name: 'max', type: 'Date | string', description: 'Latest selectable date.' },
+  {
+    name: 'disabledDate',
+    type: '(date: Date) => boolean',
+    since: '0.13.0',
+    description: "Return true for a day that can't be picked, e.g. a weekend or a holiday.",
+  },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button.' },
   { name: 'rules', type: 'ValidationRule[]', description: 'Validation rules.' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show a skeleton.' },
