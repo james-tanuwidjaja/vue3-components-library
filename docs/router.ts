@@ -60,6 +60,24 @@ export const nav: DocNavSection[] = [
         to: '/components/date-time-picker',
         icon: 'mdi mdi-calendar-clock-outline',
       },
+      {
+        label: 'Time Picker',
+        to: '/components/time-picker',
+        icon: 'mdi mdi-clock-outline',
+        since: '0.13.0',
+      },
+      {
+        label: 'Date Range Picker',
+        to: '/components/date-range-picker',
+        icon: 'mdi mdi-calendar-range-outline',
+        since: '0.13.0',
+      },
+      {
+        label: 'Date Time Range Picker',
+        to: '/components/date-time-range-picker',
+        icon: 'mdi mdi-calendar-multiselect-outline',
+        since: '0.13.0',
+      },
     ],
   },
   {
@@ -162,6 +180,18 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/components/date-time-picker',
     component: () => import('./pages/components/DateTimePickerPage.vue'),
+  },
+  {
+    path: '/components/time-picker',
+    component: () => import('./pages/components/TimePickerPage.vue'),
+  },
+  {
+    path: '/components/date-range-picker',
+    component: () => import('./pages/components/DateRangePickerPage.vue'),
+  },
+  {
+    path: '/components/date-time-range-picker',
+    component: () => import('./pages/components/DateTimeRangePickerPage.vue'),
   },
   {
     path: '/components/data-table',

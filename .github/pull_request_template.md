@@ -16,7 +16,7 @@
 
 ## Checklist
 
-- [ ] A fix or feature comes with a Vitest spec beside the code (`JtX.spec.ts`, `name.util.spec.ts`).
+- [ ] A fix or feature comes with a Vitest spec in `tests/`, at the same path as the code in `src/` (`tests/components/JtX/JtX.spec.ts`).
 - [ ] Changes to the public API (exported components, props, events, slots, composables, types, CSS tokens and classes) are described under "Breaking change".
 - [ ] The docs page in `docs/pages/` and the example in `docs/examples/` are updated where a prop, event, slot, composable or token changed.
 - [ ] The component list in `README.md` is updated if a component was added or removed.

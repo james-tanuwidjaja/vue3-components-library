@@ -50,6 +50,7 @@
         :model-value="draft"
         :min="minDate"
         :max="maxDate"
+        :disabled-date="disabledDate"
         @update:model-value="onSelectDay"
       >
         <template #footer>
@@ -91,7 +92,7 @@ import JtCalendar from '../internal/JtCalendar.vue';
 import JtButton from '../JtButton/JtButton.vue';
 import { useDefaults, useField, useJtConfig } from '@/composables';
 import { formatDate, parseISODate } from '@/utils';
-import type { JtDensity, ValidationRule } from '@/types';
+import type { JtDensity, JtDisabledDate, ValidationRule } from '@/types';
 
 const props = withDefaults(
   defineProps<{
@@ -101,6 +102,8 @@ const props = withDefaults(
     displayFormat?: string;
     min?: Date | string;
     max?: Date | string;
+    /** Return `true` for a day that can't be picked, e.g. a weekend or a holiday. */
+    disabledDate?: JtDisabledDate;
     label?: string;
     placeholder?: string;
     hint?: string;

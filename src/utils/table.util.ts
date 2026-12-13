@@ -45,12 +45,25 @@ export function formatCellValue(value: unknown, column: JtTableColumn, row: unkn
   }
 }
 
+/** Whether a cell's day falls inside a `{ start, end }` filter; a missing end leaves it open. */
+function isInDateRange(value: unknown, filter: Record<string, unknown>): boolean {
+  const start = toISODate(filter.start);
+  const end = toISODate(filter.end);
+  if (!start && !end) return true;
+
+  // Only the day counts, also for a cell holding a full timestamp.
+  const day = toISODate(value)?.slice(0, 10);
+  if (!day) return false;
+  return (!start || day >= start) && (!end || day <= end);
+}
+
 /** Whether a row's cell value matches an active filter value for the column. */
 export function matchesFilter(value: unknown, filter: unknown, type: JtColumnType): boolean {
   if (filter === null || filter === undefined || filter === '') return true;
 
   switch (type) {
     case 'date':
+      if (isObject(filter) && !(filter instanceof Date)) return isInDateRange(value, filter);
       return toISODate(value) === toISODate(filter);
     case 'boolean':
     case 'select':

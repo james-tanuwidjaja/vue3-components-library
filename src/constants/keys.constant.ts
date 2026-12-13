@@ -26,3 +26,12 @@ export const JT_TABS_KEY: InjectionKey<JtTabsContext> = Symbol('jt-tabs');
 
 /** Injection key for the action menu context (provided by JtActionMenu, consumed by JtActionMenuItem). */
 export const JT_ACTION_MENU_KEY: InjectionKey<JtActionMenuContext> = Symbol('jt-action-menu');
+
+/** What a popover offers to the popovers opened from inside its panel. */
+export interface JtPopoverParent {
+  /** Treat clicks that `contains` recognizes as inside the panel. Returns the function to undo it. */
+  addNested: (contains: (target: Node) => boolean) => () => void;
+}
+
+/** Injection key for the enclosing popover, so nested panels don't close it. */
+export const JT_POPOVER_KEY: InjectionKey<JtPopoverParent> = Symbol('jt-popover');

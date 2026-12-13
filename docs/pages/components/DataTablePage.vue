@@ -30,6 +30,13 @@
       since="0.12.0"
       description="The #empty slot replaces noDataText; here with JtEmptyState."
     />
+    <DocExample
+      :component="DateRangeFilter"
+      :source="DateRangeFilterSrc"
+      title="Date range filter"
+      since="0.13.0"
+      description="filter: 'range' on a date column filters by a first and last day. Other date columns filter by one exact day."
+    />
     <DocApiTable title="Props" :rows="apiProps" />
     <DocApiTable title="Slots" :rows="apiSlots" />
     <DocApiTable title="Column (JtTableColumn)" :rows="apiColumn" />
@@ -46,6 +53,8 @@ import Basic from '../../examples/data-table/Basic.vue';
 import BasicSrc from '../../examples/data-table/Basic.vue?raw';
 import CustomCells from '../../examples/data-table/CustomCells.vue';
 import CustomCellsSrc from '../../examples/data-table/CustomCells.vue?raw';
+import DateRangeFilter from '../../examples/data-table/DateRangeFilter.vue';
+import DateRangeFilterSrc from '../../examples/data-table/DateRangeFilter.vue?raw';
 import RowActions from '../../examples/action-menu/RowActions.vue';
 import RowActionsSrc from '../../examples/action-menu/RowActions.vue?raw';
 import EmptyInTable from '../../examples/empty-state/InTable.vue';
@@ -113,6 +122,12 @@ const apiColumn: ApiRow[] = [
     type: 'boolean',
     default: 'true',
     description: 'Allow filtering this column.',
+  },
+  {
+    name: 'filter',
+    type: "'range'",
+    since: '0.13.0',
+    description: "Filter a type 'date' column by a start and end date instead of one day.",
   },
   { name: 'items', type: 'unknown[]', description: "Options for type 'select'." },
   { name: 'format', type: '(value, row) => string', description: 'Custom display formatter.' },

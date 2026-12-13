@@ -4,6 +4,17 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- **`JtTimePicker`**: a time of day, typed (`0830`, `8:30 pm`) or picked from hour and minute columns. The value is always a 24-hour `HH:mm` string; `display-format="hh:mm a"` shows AM/PM. Limit it with `min`, `max` and `minute-step`.
+- **`JtDateRangePicker`**: a first and last day in one field, for periods and report filters, with two months side by side (one on phones). Bind one `{ start, end }` value with `v-model`, or two separate fields with `v-model:start` and `v-model:end`; in a `JtForm`, `start-name` and `end-name` make reset and the dirty check work on those two fields. `presets` adds shortcuts such as Last 7 days and This month, or takes your own list. Limit the range with `min`, `max`, `min-days` and `max-days`.
+- **`JtDateTimeRangePicker`**: the same with times, as `Date` values, confirmed with OK.
+- `JtDatePicker` and `JtDateTimePicker` have a `disabled-date` prop, also on the range pickers: a function that returns `true` for days that can't be picked, such as weekends and holidays.
+- `JtDataTable` and `JtSmartTable` can filter a date column by a period: set `filter: 'range'` on the column.
+- `createJt({ locale: { timeFormat } })` sets the time format for the whole app, e.g. `'hh:mm a'` for a 12-hour clock. Date-times follow it unless you also set `dateTimeFormat`.
+- `useField()` takes an optional `initialValue` function, for a field whose value isn't stored under one form `name`.
+
 ## [0.12.1] - 2026-12-12
 
 ### Fixed

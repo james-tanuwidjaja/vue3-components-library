@@ -578,6 +578,238 @@
   }
 
   /* ---------------------------------------------------------------- */
+  /* Range calendar (date range and date-time range pickers)          */
+  /* ---------------------------------------------------------------- */
+  .jt-range {
+    display: flex;
+  }
+
+  .jt-range__presets {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 8.5rem;
+    padding: 0.75rem 0.5rem;
+    border-inline-end: 1px solid var(--color-jt-border);
+  }
+
+  .jt-range__preset {
+    padding: 0.375rem 0.75rem;
+    border: none;
+    border-radius: var(--radius-jt);
+    background: transparent;
+    color: var(--color-jt-on-surface);
+    font-size: 0.8125rem;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-range__preset:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
+  }
+
+  .jt-range__preset--selected,
+  .jt-range__preset--selected:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-jt-primary) 12%, transparent);
+    color: var(--color-jt-primary);
+    font-weight: 500;
+  }
+
+  .jt-range__preset:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .jt-range__main {
+    padding: 0.75rem;
+  }
+
+  .jt-range__months {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .jt-range__month {
+    flex: none;
+    width: 15.75rem;
+  }
+
+  .jt-range__nav-space {
+    width: 2rem;
+  }
+
+  .jt-range__weekdays,
+  .jt-range__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  /* Always six weeks, so the panel keeps its height from month to month. */
+  .jt-range__days {
+    grid-template-rows: repeat(6, 2.25rem);
+    row-gap: 0.125rem;
+  }
+
+  .jt-range__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .jt-range__cell .jt-calendar__day {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* The band behind the days of the range, rounded at its ends and where a week wraps. */
+  .jt-range__cell--in {
+    background-color: color-mix(in srgb, var(--color-jt-primary) 12%, transparent);
+  }
+
+  .jt-range__cell--start,
+  .jt-range__cell:nth-child(7n + 1) {
+    border-start-start-radius: var(--radius-jt-full);
+    border-end-start-radius: var(--radius-jt-full);
+  }
+
+  .jt-range__cell--end,
+  .jt-range__cell:nth-child(7n) {
+    border-start-end-radius: var(--radius-jt-full);
+    border-end-end-radius: var(--radius-jt-full);
+  }
+
+  .jt-range__cell .jt-calendar__day:focus-visible,
+  .jt-range__preset:focus-visible,
+  .jt-time__option:focus-visible {
+    outline: 2px solid var(--color-jt-primary);
+    outline-offset: 1px;
+  }
+
+  .jt-range__times {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .jt-range__time {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .jt-range__time-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .jt-range__time-day {
+    color: var(--color-jt-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Phones: one month (JtRangeCalendar drops the second), with the shortcuts in a row above it. */
+  @media (max-width: 639.98px) {
+    .jt-range {
+      flex-direction: column;
+      width: 17.25rem;
+    }
+
+    .jt-range__presets {
+      flex-direction: row;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0.5rem 0.75rem;
+      border-inline-end: none;
+      border-bottom: 1px solid var(--color-jt-border);
+    }
+
+    .jt-range__preset {
+      flex: none;
+    }
+
+    .jt-range__times {
+      gap: 0.75rem;
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Time field: the clock button and the hour and minute columns     */
+  /* ---------------------------------------------------------------- */
+  .jt-time__toggle {
+    display: inline-flex;
+    flex: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .jt-time__toggle:disabled {
+    cursor: not-allowed;
+  }
+
+  .jt-time {
+    display: flex;
+    height: 14rem;
+  }
+
+  .jt-time__column {
+    /* The offset parent of the options, for scrolling to the selected one. */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.375rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: color-mix(in srgb, var(--color-jt-on-surface) 25%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+
+  .jt-time__column + .jt-time__column {
+    border-inline-start: 1px solid var(--color-jt-border);
+  }
+
+  .jt-time__option {
+    flex: none;
+    min-width: 3rem;
+    padding: 0.375rem 0.625rem;
+    border: none;
+    border-radius: var(--radius-jt);
+    background: transparent;
+    color: var(--color-jt-on-surface);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-time__option:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
+  }
+
+  .jt-time__option--selected,
+  .jt-time__option--selected:hover:not(:disabled) {
+    background-color: var(--color-jt-primary);
+    color: var(--color-jt-on-primary);
+    font-weight: 500;
+  }
+
+  .jt-time__option:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* ---------------------------------------------------------------- */
   /* Data table                                                       */
   /* ---------------------------------------------------------------- */
   .jt-table__wrapper {

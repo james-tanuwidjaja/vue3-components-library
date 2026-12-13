@@ -20,6 +20,11 @@ export interface JtTableColumn<T = any> {
   sortable?: boolean;
   /** Allow filtering on this column. Defaults to `true`. */
   filterable?: boolean;
+  /**
+   * `'range'` filters a `type: 'date'` column by a start and end date instead of one exact day.
+   * The filter value is then a `JtDateRange`.
+   */
+  filter?: 'range';
   /** Fixed column width (CSS). */
   width?: string;
   /** Options for `type: 'select'` (filter and SmartTable editing). */

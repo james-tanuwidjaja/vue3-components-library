@@ -59,6 +59,8 @@ body:
         - JtRadioGroup
         - JtDatePicker
         - JtDateTimePicker
+        - JtTimePicker
+        - JtDateRangePicker or JtDateTimeRangePicker
         - JtDataTable
         - JtSmartTable
         - JtActionMenu or JtActionMenuItem

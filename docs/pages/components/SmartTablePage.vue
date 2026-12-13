@@ -10,6 +10,13 @@
       title="Editable table"
       description="Use v-model:items, and/or listen to add / update / delete. Column rules validate each edit."
     />
+    <p>
+      Columns take the same options as in
+      <RouterLink to="/components/data-table">Data Table</RouterLink>
+      , such as
+      <code>filter: 'range'</code>
+      to filter a date column by a period. Editing a row still picks one day.
+    </p>
     <DocApiTable title="Props" :rows="apiProps" />
     <DocApiTable title="Events and slots" :rows="apiEvents" />
   </DocPage>

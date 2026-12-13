@@ -22,7 +22,7 @@ Thanks for helping. `@james-tanuwidjaja/vue3-components` is an open-source Vue 3
 `main` only takes pull requests:
 
 1. Fork the repo (or, as a collaborator, push a branch) and branch off an up-to-date `main`, named `<type>/<topic>`: `feat/toast-actions`, `fix/select-scroll`, `docs/theming-dark`, `chore/deps`.
-2. Make the change with a Vitest spec beside the code, update the docs (see [What to update with a change](#what-to-update-with-a-change)), and run the checks in [Before you open a pull request](#before-you-open-a-pull-request).
+2. Make the change with a Vitest spec in `tests/`, update the docs (see [What to update with a change](#what-to-update-with-a-change)), and run the checks in [Before you open a pull request](#before-you-open-a-pull-request).
 3. Open a pull request into `main` and fill in the template: what changed and why, how you tested it, the linked issue, and whether it is breaking.
 4. Commit messages and pull request titles start with `feat:`, `fix:`, `docs:` or `chore:`.
 5. A pull request needs **one approval from a code owner** ([CODEOWNERS](.github/CODEOWNERS)), **every review conversation resolved** and **CI green**. It is merged with a merge commit.
@@ -60,13 +60,13 @@ The repository's `.npmrc` sets `ignore-scripts=true`, so installing never runs a
 | Path | What |
 |---|---|
 | [`src/index.ts`](src/index.ts) | The public entry point: everything users can import. Something not exported here isn't public API. |
-| [`src/components/`](src/components/) | One folder per component, `JtX/JtX.vue`, with its spec `JtX.spec.ts` beside it. Exported through [`src/components/index.ts`](src/components/index.ts), which `createJt()` also uses to register every component globally. |
+| [`src/components/`](src/components/) | One folder per component, `JtX/JtX.vue`. Exported through [`src/components/index.ts`](src/components/index.ts), which `createJt()` also uses to register every component globally. |
 | [`src/components/internal/`](src/components/internal/) | Private building blocks (popover, calendar, field shell, dialog host, confirm dialog, status icons). Not exported. |
 | [`src/composables/`](src/composables/) | `*.composable.ts`: `useField()`, `openDialog()`, `confirm()`, `notify()`, theming and the rest |
 | [`src/types/`](src/types/), [`src/constants/`](src/constants/), [`src/utils/`](src/utils/), [`src/services/`](src/services/) | `*.type.ts`, `*.constant.ts`, `*.util.ts` and services, each folder with a barrel `index.ts` |
 | [`src/plugin/`](src/plugin/) | `createJt()`: registers the components, provides the config and applies the theme |
 | [`src/assets/styles/`](src/assets/styles/) | `tokens.css` (Tailwind 4 theme tokens backed by `--jt-*` variables) and `components.css` (every component's classes). The build precompiles them into one CSS file, `@james-tanuwidjaja/vue3-components/styles`. |
-| [`src/test/setup.ts`](src/test/setup.ts) | The Vitest setup (jsdom stubs) |
+| [`tests/`](tests/) | The Vitest specs, in the same folders as the code in `src/`: `src/utils/date.util.ts` is tested in `tests/utils/date.util.spec.ts`. [`tests/setup.ts`](tests/setup.ts) is the Vitest setup (jsdom stubs). |
 | [`docs/`](docs/) | The documentation site (Vue 3 + vue-router), deployed to GitHub Pages: pages in `docs/pages/`, live examples in `docs/examples/<component>/`, navigation and routes in `docs/router.ts` |
 | [`.github/`](.github/) | Issue forms, the pull request template, CODEOWNERS, Copilot's instructions and the workflows: CI, CodeQL, docs deployment and the npm release |
 
@@ -74,7 +74,7 @@ The repository's `.npmrc` sets `ignore-scripts=true`, so installing never runs a
 
 1. Create `src/components/JtX/JtX.vue`. Read config defaults with `useDefaults('JtX')` so `createJt({ defaults: { JtX: { … } } })` works, and use the `--jt-*` tokens and the existing classes' naming (`.jt-x`, `.jt-x__part`, `.jt-x--modifier`) in `src/assets/styles/components.css`.
 2. Export it from `src/components/index.ts`; new composables and types go through their barrels and `src/index.ts`.
-3. Write `src/components/JtX/JtX.spec.ts`.
+3. Write `tests/components/JtX/JtX.spec.ts`.
 4. Add a docs page in `docs/pages/components/`, at least one example in `docs/examples/<x>/`, and an entry in `docs/router.ts`. Set `since` to the version it will ship in (the next minor or patch) on the page (`<DocPage since="…">`) and the `nav` entry, so the docs mark it **Unreleased** until that version is out (see [Unreleased features in the docs](#unreleased-features-in-the-docs)).
 5. Add it to the component table in [README.md](README.md) and to the "Where does it happen?" list in [the bug report form](.github/ISSUE_TEMPLATE/bug_report.yml), and add a line under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). If it was on the [roadmap](ROADMAP.md), take it off.
 
@@ -83,7 +83,7 @@ The repository's `.npmrc` sets `ignore-scripts=true`, so installing never runs a
 - **CHANGELOG.md:** a change library users would notice (see [Releases](#releases)). Code cleanups, tests and docs-only changes don't need a line.
 - **Docs:** a new or changed prop, event, slot, composable or token updates its page in `docs/pages/` and its example in `docs/examples/`.
 - **README.md:** adding or removing a component updates the component table.
-- **Tests:** a fix or a feature comes with a Vitest spec beside the code (`JtX.spec.ts`, `name.util.spec.ts`, `name.composable.spec.ts`).
+- **Tests:** a fix or a feature comes with a Vitest spec in `tests/`, at the same path as the code in `src/` (`tests/components/JtX/JtX.spec.ts`, `tests/utils/name.util.spec.ts`, `tests/composables/name.composable.spec.ts`). Import the code under test through the `@/` alias (`@/utils/date.util`). Vitest doesn't run specs in `src/`.
 
 ### Unreleased features in the docs
 
@@ -101,9 +101,9 @@ While `since` is newer than `version` in `package.json`, the docs show an **Unre
 |---|---|
 | `npm run dev` (or `npm run docs:dev`) | The docs site with hot reload, built from `src/` |
 | `npm test` / `npm run test:watch` | Run Vitest once / in watch mode (jsdom) |
-| `npx vitest run src/components/JtSelect` | Run the specs in one folder |
+| `npx vitest run tests/components/JtSelect` | Run the specs in one folder |
 | `npm run lint` / `npm run lint:fix` | ESLint check / auto-fix |
-| `npm run format` / `npm run format:check` | Prettier write / check (`src/` and `docs/`) |
+| `npm run format` / `npm run format:check` | Prettier write / check (`src/`, `docs/` and `tests/`) |
 | `npm run typecheck` | Type-check the library with `vue-tsc` |
 | `npm run typecheck:docs` | Type-check the docs site |
 | `npm run build` | Type-check and build the library into `dist/` (ES modules, `.d.ts` types and one CSS file) |

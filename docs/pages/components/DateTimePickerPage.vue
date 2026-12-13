@@ -29,10 +29,17 @@ const apiProps: ApiRow[] = [
     name: 'displayFormat',
     type: 'string',
     default: "'DD/MM/YYYY HH:mm'",
-    description: 'Display format (date/time tokens).',
+    description:
+      "Display format (date/time tokens). Defaults to the app's dateTimeFormat, which follows timeFormat.",
   },
   { name: 'min', type: 'Date | string', description: 'Earliest selectable date.' },
   { name: 'max', type: 'Date | string', description: 'Latest selectable date.' },
+  {
+    name: 'disabledDate',
+    type: '(date: Date) => boolean',
+    since: '0.13.0',
+    description: "Return true for a day that can't be picked, e.g. a weekend or a holiday.",
+  },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button.' },
   { name: 'rules', type: 'ValidationRule[]', description: 'Validation rules.' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show a skeleton.' },

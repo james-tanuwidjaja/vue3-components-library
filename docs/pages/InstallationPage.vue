@@ -62,6 +62,7 @@ const optionsCode = `createJt({
   },
   locale: {
     dateFormat: 'DD/MM/YYYY',
+    timeFormat: 'HH:mm',            // since 0.13.0; 'hh:mm a' for AM/PM, in date-times too
     money: { thousands: '.', decimal: ',', precision: 2 },
   },
   defaults: {
