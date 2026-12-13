@@ -20,7 +20,7 @@ export default defineConfig({
       tsconfigPath: './tsconfig.json',
       entryRoot: 'src',
       include: ['src/**/*.ts', 'src/**/*.vue'],
-      exclude: ['src/**/*.stories.ts', 'src/**/*.spec.ts', 'src/test/**'],
+      exclude: ['src/**/*.stories.ts'],
       insertTypesEntry: true,
     }),
   ],

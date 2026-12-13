@@ -7,9 +7,9 @@ These are the ground rules for any AI assistant working in this repository (Clau
 `@james-tanuwidjaja/vue3-components` is an open-source Vue 3 component library published on npm (MIT). Components are `Jt`-prefixed and installed through the `createJt()` plugin; styles are Tailwind 4 tokens precompiled to one CSS file (`@james-tanuwidjaja/vue3-components/styles`).
 
 - `src/`: the library. `src/index.ts` is the public entry point.
-  - `components/JtX/JtX.vue` with its spec `JtX.spec.ts` beside it; private building blocks live in `components/internal/` and are not exported.
+  - `components/JtX/JtX.vue`; private building blocks live in `components/internal/` and are not exported.
   - `composables/` (`*.composable.ts`), `utils/` (`*.util.ts`), `types/` (`*.type.ts`), `constants/` (`*.constant.ts`), `plugin/` (`createJt()`), `services/`, `assets/styles/` (tokens and component CSS). Each folder has a barrel `index.ts`.
-  - `test/setup.ts`: the Vitest setup.
+- `tests/`: the Vitest specs, in the same folders as the code in `src/`: `src/composables/confirm.composable.ts` is tested in `tests/composables/confirm.composable.spec.ts`, `src/components/JtX/JtX.vue` in `tests/components/JtX/JtX.spec.ts`. `tests/setup.ts` is the Vitest setup. Never put a spec in `src/`: Vitest only runs `tests/`.
 - `docs/`: the documentation site (Vue 3 + vue-router, built with `vite.docs.config.ts`), deployed to GitHub Pages. Pages are in `docs/pages/`, live examples in `docs/examples/<component>/`.
 - Stack: Vue 3.5, TypeScript, Vite 8 (library build with `vite-plugin-dts`), Vitest + `@vue/test-utils` (jsdom), ESLint, Prettier. Node >= 24.
 
@@ -25,7 +25,7 @@ These are the ground rules for any AI assistant working in this repository (Clau
 - **CHANGELOG.md:** a change library users would notice gets one plain-words line under `## Unreleased` (add that heading above the latest release if it isn't there). Write it for users ("`JtSelect` no longer closes when you scroll its list"), not for maintainers ("Fix handler in JtSelect.vue"). Code cleanups, tests and docs-only changes don't need a line. Never rename `## Unreleased` to a version yourself.
 - **Docs:** a new or changed prop, event, slot, composable or token updates its page in `docs/pages/` and its example in `docs/examples/`, with `since` set to the version it will ship in so the docs mark it **Unreleased** until then (see CONTRIBUTING.md, "Unreleased features in the docs").
 - **README.md:** adding or removing a component updates the component list.
-- **Tests:** a fix or a feature comes with a Vitest spec beside the code (`JtX.spec.ts`, `name.util.spec.ts`).
+- **Tests:** a fix or a feature comes with a Vitest spec in `tests/`, at the same path as the code in `src/` (`tests/components/JtX/JtX.spec.ts`, `tests/utils/name.util.spec.ts`). Import the code under test through the `@/` alias, not a relative path.
 
 ## Before you say you're done
 
