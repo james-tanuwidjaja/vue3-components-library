@@ -54,6 +54,8 @@
     "format:check": "prettier --check \"{src,docs,tests}/**/*.{ts,vue,css,json,md}\"",
     "test": "vitest run",
     "test:watch": "vitest",
+    "bench": "vitest bench --run",
+    "size": "node scripts/size.mjs",
     "docs:dev": "vite --config vite.docs.config.ts",
     "docs:build": "vite build --config vite.docs.config.ts",
     "docs:preview": "vite preview --config vite.docs.config.ts",

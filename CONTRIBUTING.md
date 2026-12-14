@@ -66,7 +66,8 @@ The repository's `.npmrc` sets `ignore-scripts=true`, so installing never runs a
 | [`src/types/`](src/types/), [`src/constants/`](src/constants/), [`src/utils/`](src/utils/), [`src/services/`](src/services/) | `*.type.ts`, `*.constant.ts`, `*.util.ts` and services, each folder with a barrel `index.ts` |
 | [`src/plugin/`](src/plugin/) | `createJt()`: registers the components, provides the config and applies the theme |
 | [`src/assets/styles/`](src/assets/styles/) | `tokens.css` (Tailwind 4 theme tokens backed by `--jt-*` variables) and `components.css` (every component's classes). The build precompiles them into one CSS file, `@james-tanuwidjaja/vue3-components/styles`. |
-| [`tests/`](tests/) | The Vitest specs, in the same folders as the code in `src/`: `src/utils/date.util.ts` is tested in `tests/utils/date.util.spec.ts`. [`tests/setup.ts`](tests/setup.ts) is the Vitest setup (jsdom stubs). |
+| [`tests/`](tests/) | The Vitest specs, in the same folders as the code in `src/`: `src/utils/date.util.ts` is tested in `tests/utils/date.util.spec.ts`. [`tests/setup.ts`](tests/setup.ts) is the Vitest setup (jsdom stubs). Two folders don't mirror `src/`: `tests/leaks/` (mount/unmount leak guards across components) and `tests/bench/` (benchmarks, see [Performance and size](#performance-and-size)). |
+| [`scripts/`](scripts/) | `size.mjs` and its budgets in `size-budgets.json` (see [Performance and size](#performance-and-size)) |
 | [`docs/`](docs/) | The documentation site (Vue 3 + vue-router), deployed to GitHub Pages: pages in `docs/pages/`, live examples in `docs/examples/<component>/`, navigation and routes in `docs/router.ts` |
 | [`.github/`](.github/) | Issue forms, the pull request template, CODEOWNERS, Copilot's instructions and the workflows: CI, CodeQL, docs deployment and the npm release |
 
@@ -107,7 +108,17 @@ While `since` is newer than `version` in `package.json`, the docs show an **Unre
 | `npm run typecheck` | Type-check the library with `vue-tsc` |
 | `npm run typecheck:docs` | Type-check the docs site |
 | `npm run build` | Type-check and build the library into `dist/` (ES modules, `.d.ts` types and one CSS file) |
+| `npm run bench` | Mount, update and unmount benchmarks in `tests/bench/` (not part of `npm test`) |
+| `npm run size` | Gzipped size of every export after tree-shaking, and of the CSS, checked against `scripts/size-budgets.json` (run `npm run build` first) |
 | `npm run docs:build` / `npm run docs:preview` | Build the docs site into `dist-docs/` / serve that build. Set `DOCS_BASE=/vue3-components-library/` to build it as GitHub Pages serves it. |
+
+### Performance and size
+
+Three checks, none with extra dependencies:
+
+- **Size:** `npm run build && npm run size` bundles each export of `dist/` on its own, the way an app's bundler would, and prints its minified + gzipped size. The `lib` column counts this package's code only; `+deps` adds the date-fns and Floating UI code it pulls in (`vue` is always left out). The script fails when a `+deps` size is over its budget in [`scripts/size-budgets.json`](scripts/size-budgets.json) (kB). A small component that costs as much as a big one usually means something in the library can't be tree-shaken.
+- **Speed:** `npm run bench` runs [`tests/bench/`](tests/bench/) with Vitest's benchmark mode in jsdom. jsdom has no layout or paint, so compare the numbers between versions and components; for what a user sees, record the docs site in the browser's Performance panel.
+- **Leaks:** [`tests/leaks/mount-unmount.spec.ts`](tests/leaks/mount-unmount.spec.ts) runs with `npm test`. It mounts each component that touches globals (document and window listeners, media queries, timers, teleports), opens it, unmounts it, and checks that every global listener is removed, no timer is pending, nothing is left in `<body>`, and the instance is garbage-collected. A new component that adds a global listener, a timer or a teleport gets a case there.
 
 ## Before you open a pull request
 
