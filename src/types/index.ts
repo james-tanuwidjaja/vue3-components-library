@@ -11,3 +11,6 @@ export * from './feedback.type';
 export * from './action-menu.type';
 export * from './surface.type';
 export * from './date.type';
+export * from './drawer.type';
+export * from './description-list.type';
+export * from './avatar.type';
