@@ -3,7 +3,7 @@
     <button
       type="button"
       class="jt-pagination__btn jt-pagination__btn--text"
-      :disabled="current <= 1"
+      :disabled="disabled || current <= 1"
       @click="go(1)"
     >
       First
@@ -16,6 +16,9 @@
         type="button"
         class="jt-pagination__btn"
         :class="{ 'jt-pagination__btn--active': item === current }"
+        :aria-current="item === current ? 'page' : undefined"
+        :aria-label="`Page ${item}`"
+        :disabled="disabled"
         @click="go(item)"
       >
         {{ item }}
@@ -25,7 +28,7 @@
     <button
       type="button"
       class="jt-pagination__btn jt-pagination__btn--text"
-      :disabled="current >= totalPages"
+      :disabled="disabled || current >= totalPages"
       @click="go(totalPages)"
     >
       Last
@@ -39,6 +42,7 @@ import { computed } from 'vue';
 const props = defineProps<{
   modelValue: number;
   totalPages: number;
+  disabled?: boolean;
 }>();
 
 const emit = defineEmits<{ 'update:modelValue': [value: number] }>();

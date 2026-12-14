@@ -968,6 +968,36 @@
     color: var(--color-jt-muted);
   }
 
+  /* JtPagination: range text, page size picker and the page buttons in one row. */
+  .jt-pagination-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-pagination-bar > .jt-pagination {
+    margin-inline-start: auto;
+  }
+
+  .jt-pagination-bar__size {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .jt-pagination-bar__select {
+    height: 2rem;
+    padding: 0 0.375rem;
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt-sm);
+    background: var(--color-jt-surface);
+    color: var(--color-jt-on-surface);
+    font: inherit;
+  }
+
   /* ---------------------------------------------------------------- */
   /* Checkbox / radio / switch                                        */
   /* ---------------------------------------------------------------- */
@@ -1022,8 +1052,10 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-jt-primary) 22%, transparent);
   }
 
-  .jt-choice__input:checked + .jt-choice__box,
-  .jt-choice:not(.jt-choice--disabled):hover .jt-choice__input:checked + .jt-choice__box {
+  .jt-choice__input:is(:checked, :indeterminate) + .jt-choice__box,
+  .jt-choice:not(.jt-choice--disabled):hover
+    .jt-choice__input:is(:checked, :indeterminate)
+    + .jt-choice__box {
     background-color: var(--color-jt-primary);
     border-color: var(--color-jt-primary);
   }
@@ -1046,14 +1078,21 @@
     transform: scale(1);
   }
 
-  .jt-radio-group {
+  .jt-radio-group,
+  .jt-checkbox-group {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 1.25rem;
   }
 
-  .jt-radio-group--column {
+  .jt-radio-group--column,
+  .jt-checkbox-group--column {
     flex-direction: column;
+  }
+
+  /* "Select all" sits on its own line above the options. */
+  .jt-checkbox-group__all {
+    flex-basis: 100%;
   }
 
   /* Switch */
@@ -3707,5 +3746,31 @@
     font-size: max(0.625rem, calc(var(--_progress-size) * 0.25));
     font-weight: 600;
     color: var(--color-jt-on-surface);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Infinite scroll                                                  */
+  /* ---------------------------------------------------------------- */
+  .jt-infinite-scroll--box {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .jt-infinite-scroll__sentinel {
+    height: 1px;
+  }
+
+  .jt-infinite-scroll__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-infinite-scroll__status:empty {
+    display: none;
   }
 }

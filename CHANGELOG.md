@@ -9,6 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - **`JtProgress`**: a bar, or a ring with `variant="circular"`, that fills up to `value` out of `max` (100 by default) for uploads, imports and other long tasks. Without a `value` it moves on its own until the task's length is known. `show-value` prints the percentage, and the default slot shows your own text instead, such as "3 of 10 files". Six colors, three sizes or any pixel size; `label` tells screen readers what is in progress.
 - **`JtSpinner`**: a spinning ring for something that is loading. It takes the color of the text around it unless you set `color`, comes in three sizes or any pixel size, and screen readers announce "Loading" (or your `label`; `label=""` hides it from them when the text next to it already says so).
+- **`JtPagination`**: the tables' page buttons as a component of its own, for lists you page yourself, such as results from your API. Bind `v-model:page` and pass the `total` number of items; it shows "1–10 of 250" (`show-range`, or the `range` slot for your own text) and, with `page-size-options`, a Per page picker bound with `v-model:page-size`. The `change` event fires once for any page or page size change, with both values.
+- **`JtCheckboxGroup`**: several checkboxes bound to one array value, with the same `items`, `item-value` and `item-label` as `JtRadioGroup`. The value keeps the order of the items, and objects are compared by content. `select-all` adds a Select all checkbox that shows a dash when only some are checked. Works in a `JtForm` with rules, reset and the dirty check.
+- **`JtInfiniteScroll`**: loads more items as you scroll near the end of a list. It emits `load` with a `done` function and shows a spinner until you call it; `done('empty')` shows that there is nothing more and `done('error')` offers Try again (all three can be replaced with slots). Give it a `height` to scroll on its own, or let the page scroll. `reset()` starts over after a new search.
+
+### Fixed
+- The page buttons of `JtDataTable` and `JtSmartTable` now tell screen readers which page each button goes to and which one is the current page.
 
 ## [0.13.0] - 2026-12-14
 

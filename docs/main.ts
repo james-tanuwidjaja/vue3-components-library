@@ -9,14 +9,13 @@ import './assets/docs.css';
 
 import App from './App.vue';
 import { routes } from './router';
+import { installMainScroll } from './scroll.util';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior(to) {
-    if (to.hash) return { el: to.hash, top: 80 };
-    return { top: 0 };
-  },
 });
+// The layout scrolls its main area, not the window; see scroll.util.ts.
+installMainScroll(router);
 
 createApp(App).use(createJt()).use(router).mount('#app');
