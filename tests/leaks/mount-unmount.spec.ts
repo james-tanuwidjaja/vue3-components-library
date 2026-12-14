@@ -1,7 +1,7 @@
 // Leak guards: mount each component that touches globals (document/window listeners, media
 // queries, timers, teleports), open it, unmount it, and check that it left nothing behind:
-// every global listener removed, no pending timer, no teleported node in <body>, and the
-// component instance garbage-collected.
+// every global listener removed, no pending timer, no teleported node in <body>, the <body>
+// style (scroll lock) restored, and the component instance garbage-collected.
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import v8 from 'node:v8';
@@ -15,6 +15,7 @@ import JtDateRangePicker from '@/components/JtDateRangePicker/JtDateRangePicker.
 import JtDateTimePicker from '@/components/JtDateTimePicker/JtDateTimePicker.vue';
 import JtDateTimeRangePicker from '@/components/JtDateTimeRangePicker/JtDateTimeRangePicker.vue';
 import JtDialogProvider from '@/components/JtDialogProvider/JtDialogProvider.vue';
+import JtDrawer from '@/components/JtDrawer/JtDrawer.vue';
 import JtLayout from '@/components/JtLayout/JtLayout.vue';
 import JtSelect from '@/components/JtSelect/JtSelect.vue';
 import JtSidebar from '@/components/JtSidebar/JtSidebar.vue';
@@ -198,6 +199,18 @@ const cases: Case[] = [
   },
   { name: 'JtDialogProvider', component: JtDialogProvider },
   {
+    name: 'JtDrawer (open, modal: scroll lock and focus trap)',
+    component: JtDrawer,
+    props: { open: true, title: 'Customer' },
+    slots: { default: () => h('input'), footer: () => h('button', 'Save') },
+  },
+  {
+    name: 'JtDrawer (open, non-modal)',
+    component: JtDrawer,
+    props: { open: true, title: 'Customer', modal: false },
+    slots: { default: () => h('input') },
+  },
+  {
     name: 'JtToastProvider (toast with a running timer)',
     component: JtToastProvider,
     open: async () => {
@@ -234,6 +247,7 @@ async function collect(): Promise<void> {
 describe('mount + unmount leaves nothing behind', () => {
   it.each(cases)('$name', async (entry) => {
     const bodyBefore = document.body.childElementCount;
+    const bodyStyleBefore = document.body.getAttribute('style') ?? '';
 
     const wrapper = await mountCase(entry);
     wrapper.unmount();
@@ -242,6 +256,10 @@ describe('mount + unmount leaves nothing behind', () => {
     expect(describeListeners(), 'global listeners still attached').toEqual([]);
     expect(vi.getTimerCount(), 'timers still pending').toBe(0);
     expect(document.body.childElementCount, 'nodes left in <body>').toBe(bodyBefore);
+    // Scroll locks (a modal drawer) must give the page its overflow and padding back.
+    expect(document.body.getAttribute('style') ?? '', '<body> style left changed').toBe(
+      bodyStyleBefore,
+    );
   });
 
   it.each(cases)('$name is garbage-collected', async (entry) => {

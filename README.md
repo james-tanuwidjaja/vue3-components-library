@@ -38,9 +38,9 @@ Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()
 | Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` |
 | Pickers | `JtDatePicker` · `JtDateTimePicker` · `JtTimePicker` · `JtDateRangePicker` · `JtDateTimeRangePicker` |
 | Forms | `JtForm` |
-| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtBadge` · `JtStatusChip` |
+| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` |
 | Navigation | `JtTabs` · `JtTabPanel` |
-| Feedback | `JtAlert` · `JtEmptyState` · `JtDialog` · `JtDialogProvider` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` |
+| Feedback | `JtAlert` · `JtEmptyState` · `JtDialog` · `JtDialogProvider` · `JtDrawer` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` |
 | Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` · `JtPageHeader` · `JtCard` · `JtActionBar` |
 
 What's coming next is in the [roadmap](ROADMAP.md); what changed is in the [changelog](CHANGELOG.md).

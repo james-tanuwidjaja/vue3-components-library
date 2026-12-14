@@ -36,3 +36,7 @@ export { default as JtTabPanel } from './JtTabPanel/JtTabPanel.vue';
 export { default as JtCard } from './JtCard/JtCard.vue';
 export { default as JtPageHeader } from './JtPageHeader/JtPageHeader.vue';
 export { default as JtActionBar } from './JtActionBar/JtActionBar.vue';
+export { default as JtDrawer } from './JtDrawer/JtDrawer.vue';
+export { default as JtDescriptionList } from './JtDescriptionList/JtDescriptionList.vue';
+export { default as JtAvatar } from './JtAvatar/JtAvatar.vue';
+export { default as JtAvatarGroup } from './JtAvatarGroup/JtAvatarGroup.vue';

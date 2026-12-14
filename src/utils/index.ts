@@ -5,3 +5,6 @@ export * from './money.util';
 export * from './object.util';
 export * from './table.util';
 export * from './time.util';
+export * from './focus.util';
+export * from './scroll-lock.util';
+export * from './avatar.util';
