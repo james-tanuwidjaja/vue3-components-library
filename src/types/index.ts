@@ -15,3 +15,4 @@ export * from './drawer.type';
 export * from './description-list.type';
 export * from './avatar.type';
 export * from './progress.type';
+export * from './infinite-scroll.type';

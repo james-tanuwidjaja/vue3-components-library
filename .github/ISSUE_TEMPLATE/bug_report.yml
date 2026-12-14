@@ -61,10 +61,13 @@ body:
         - JtDateTimePicker
         - JtTimePicker
         - JtDateRangePicker or JtDateTimeRangePicker
+        - JtCheckboxGroup
         - JtDataTable
         - JtSmartTable
         - JtActionMenu or JtActionMenuItem
         - JtDescriptionList
+        - JtPagination
+        - JtInfiniteScroll
         - JtBadge or JtStatusChip
         - JtAvatar or JtAvatarGroup
         - JtDialog, JtDialogProvider or confirm()

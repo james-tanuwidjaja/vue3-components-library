@@ -1,6 +1,6 @@
 // Leak guards: mount each component that touches globals (document/window listeners, media
 // queries, timers, teleports), open it, unmount it, and check that it left nothing behind:
-// every global listener removed, no pending timer, no teleported node in <body>, the <body>
+// every global listener removed, every IntersectionObserver disconnected, no pending timer, no teleported node in <body>, the <body>
 // style (scroll lock) restored, and the component instance garbage-collected.
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
@@ -16,6 +16,7 @@ import JtDateTimePicker from '@/components/JtDateTimePicker/JtDateTimePicker.vue
 import JtDateTimeRangePicker from '@/components/JtDateTimeRangePicker/JtDateTimeRangePicker.vue';
 import JtDialogProvider from '@/components/JtDialogProvider/JtDialogProvider.vue';
 import JtDrawer from '@/components/JtDrawer/JtDrawer.vue';
+import JtInfiniteScroll from '@/components/JtInfiniteScroll/JtInfiniteScroll.vue';
 import JtLayout from '@/components/JtLayout/JtLayout.vue';
 import JtSelect from '@/components/JtSelect/JtSelect.vue';
 import JtSidebar from '@/components/JtSidebar/JtSidebar.vue';
@@ -49,12 +50,30 @@ function matchMediaStub(query: string): MediaQueryList {
   return list;
 }
 
+/** Observers that were created and not yet disconnected. */
+const liveObservers = new Set<object>();
+
+/** An IntersectionObserver stub (jsdom has none) that reports the end as visible. */
+class TrackedObserver {
+  constructor(private callback: IntersectionObserverCallback) {
+    liveObservers.add(this);
+  }
+  observe(target: Element) {
+    this.callback([{ target, isIntersecting: true }] as never, this as never);
+  }
+  unobserve() {}
+  disconnect() {
+    liveObservers.delete(this);
+  }
+}
+
 const originalAdd = EventTarget.prototype.addEventListener;
 const originalRemove = EventTarget.prototype.removeEventListener;
 
 beforeEach(() => {
   active = [];
   vi.stubGlobal('matchMedia', matchMediaStub);
+  vi.stubGlobal('IntersectionObserver', TrackedObserver);
   // Only setTimeout: the library uses no intervals, and jsdom runs its own setInterval after a
   // focus change, which would be counted against the component.
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
@@ -91,6 +110,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
   mediaQueries.clear();
+  liveObservers.clear();
   document.body.innerHTML = '';
 });
 
@@ -219,6 +239,16 @@ const cases: Case[] = [
     },
   },
   {
+    name: 'JtInfiniteScroll (load pending)',
+    component: JtInfiniteScroll,
+    slots: { default: () => h('ul', [h('li', 'Row')]) },
+  },
+  {
+    name: 'JtInfiniteScroll (own scroll box)',
+    component: JtInfiniteScroll,
+    props: { height: 200 },
+  },
+  {
     name: 'JtToast (running timer)',
     component: JtToast,
     props: { message: 'Saved', duration: 5000 },
@@ -254,6 +284,7 @@ describe('mount + unmount leaves nothing behind', () => {
     await flushPromises();
 
     expect(describeListeners(), 'global listeners still attached').toEqual([]);
+    expect(liveObservers.size, 'IntersectionObservers still connected').toBe(0);
     expect(vi.getTimerCount(), 'timers still pending').toBe(0);
     expect(document.body.childElementCount, 'nodes left in <body>').toBe(bodyBefore);
     // Scroll locks (a modal drawer) must give the page its overflow and padding back.

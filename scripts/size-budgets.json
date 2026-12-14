@@ -1,7 +1,7 @@
 {
-  "(everything)": 55,
+  "(everything)": 57,
   "(styles.css)": 13,
-  "createJt": 54,
+  "createJt": 56,
   "JtButton": 5.5,
   "JtDataTable": 33,
   "JtSmartTable": 34,
@@ -12,5 +12,8 @@
   "JtDescriptionList": 16,
   "JtAvatarGroup": 6.5,
   "JtProgress": 6,
-  "JtSpinner": 5.5
+  "JtSpinner": 5.5,
+  "JtPagination": 6.5,
+  "JtCheckboxGroup": 6,
+  "JtInfiniteScroll": 6.5
 }

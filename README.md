@@ -35,11 +35,11 @@ Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()
 | Group | Components |
 | --- | --- |
 | Form inputs | `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect` |
-| Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` |
+| Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` · `JtCheckboxGroup` |
 | Pickers | `JtDatePicker` · `JtDateTimePicker` · `JtTimePicker` · `JtDateRangePicker` · `JtDateTimeRangePicker` |
 | Forms | `JtForm` |
-| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` |
-| Navigation | `JtTabs` · `JtTabPanel` |
+| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` · `JtInfiniteScroll` |
+| Navigation | `JtTabs` · `JtTabPanel` · `JtPagination` |
 | Feedback | `JtAlert` · `JtEmptyState` · `JtDialog` · `JtDialogProvider` · `JtDrawer` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` · `JtProgress` · `JtSpinner` |
 | Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` · `JtPageHeader` · `JtCard` · `JtActionBar` |
 

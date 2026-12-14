@@ -49,6 +49,12 @@ export const nav: DocNavSection[] = [
       { label: 'Checkbox', to: '/components/checkbox', icon: 'mdi mdi-checkbox-marked-outline' },
       { label: 'Switch', to: '/components/switch', icon: 'mdi mdi-toggle-switch-outline' },
       { label: 'Radio Group', to: '/components/radio-group', icon: 'mdi mdi-radiobox-marked' },
+      {
+        label: 'Checkbox Group',
+        to: '/components/checkbox-group',
+        icon: 'mdi mdi-checkbox-multiple-marked-outline',
+        since: '0.14.0',
+      },
     ],
   },
   {
@@ -105,6 +111,12 @@ export const nav: DocNavSection[] = [
         icon: 'mdi mdi-account-circle-outline',
         since: '0.13.0',
       },
+      {
+        label: 'Infinite Scroll',
+        to: '/components/infinite-scroll',
+        icon: 'mdi mdi-arrow-down-bold-box-outline',
+        since: '0.14.0',
+      },
     ],
   },
   {
@@ -112,6 +124,12 @@ export const nav: DocNavSection[] = [
     items: [
       { label: 'Sidebar', to: '/components/sidebar', icon: 'mdi mdi-dock-left' },
       { label: 'Tabs', to: '/components/tabs', icon: 'mdi mdi-tab' },
+      {
+        label: 'Pagination',
+        to: '/components/pagination',
+        icon: 'mdi mdi-page-next-outline',
+        since: '0.14.0',
+      },
     ],
   },
   {
@@ -204,6 +222,10 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('./pages/components/RadioGroupPage.vue'),
   },
   {
+    path: '/components/checkbox-group',
+    component: () => import('./pages/components/CheckboxGroupPage.vue'),
+  },
+  {
     path: '/components/date-picker',
     component: () => import('./pages/components/DatePickerPage.vue'),
   },
@@ -269,5 +291,13 @@ export const routes: RouteRecordRaw[] = [
   { path: '/components/skeleton', component: () => import('./pages/components/SkeletonPage.vue') },
   { path: '/components/progress', component: () => import('./pages/components/ProgressPage.vue') },
   { path: '/components/spinner', component: () => import('./pages/components/SpinnerPage.vue') },
+  {
+    path: '/components/pagination',
+    component: () => import('./pages/components/PaginationPage.vue'),
+  },
+  {
+    path: '/components/infinite-scroll',
+    component: () => import('./pages/components/InfiniteScrollPage.vue'),
+  },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];
