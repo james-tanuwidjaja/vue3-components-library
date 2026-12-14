@@ -40,7 +40,7 @@ Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()
 | Forms | `JtForm` |
 | Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` |
 | Navigation | `JtTabs` · `JtTabPanel` |
-| Feedback | `JtAlert` · `JtEmptyState` · `JtDialog` · `JtDialogProvider` · `JtDrawer` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` |
+| Feedback | `JtAlert` · `JtEmptyState` · `JtDialog` · `JtDialogProvider` · `JtDrawer` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` · `JtProgress` · `JtSpinner` |
 | Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` · `JtPageHeader` · `JtCard` · `JtActionBar` |
 
 What's coming next is in the [roadmap](ROADMAP.md); what changed is in the [changelog](CHANGELOG.md).

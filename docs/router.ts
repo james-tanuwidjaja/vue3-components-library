@@ -158,6 +158,18 @@ export const nav: DocNavSection[] = [
       { label: 'Toast', to: '/components/toast', icon: 'mdi mdi-bell-outline' },
       { label: 'Tooltip', to: '/components/tooltip', icon: 'mdi mdi-tooltip-text-outline' },
       { label: 'Skeleton', to: '/components/skeleton', icon: 'mdi mdi-image-outline' },
+      {
+        label: 'Progress',
+        to: '/components/progress',
+        icon: 'mdi mdi-progress-helper',
+        since: '0.14.0',
+      },
+      {
+        label: 'Spinner',
+        to: '/components/spinner',
+        icon: 'mdi mdi-loading',
+        since: '0.14.0',
+      },
     ],
   },
 ];
@@ -255,5 +267,7 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('./pages/components/ActionBarPage.vue'),
   },
   { path: '/components/skeleton', component: () => import('./pages/components/SkeletonPage.vue') },
+  { path: '/components/progress', component: () => import('./pages/components/ProgressPage.vue') },
+  { path: '/components/spinner', component: () => import('./pages/components/SpinnerPage.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];

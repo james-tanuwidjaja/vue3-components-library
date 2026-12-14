@@ -10,5 +10,7 @@
   "JtSidebar": 9.5,
   "JtDrawer": 7,
   "JtDescriptionList": 16,
-  "JtAvatarGroup": 6.5
+  "JtAvatarGroup": 6.5,
+  "JtProgress": 6,
+  "JtSpinner": 5.5
 }
