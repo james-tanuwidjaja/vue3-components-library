@@ -16,5 +16,8 @@ export default defineConfig({
     include: ['tests/**/*.{test,spec}.ts'],
     setupFiles: ['tests/setup.ts'],
     css: false,
+    benchmark: {
+      include: ['tests/bench/**/*.bench.ts'],
+    },
   },
 });
