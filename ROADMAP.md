@@ -11,7 +11,6 @@ Inputs and views that larger forms and detail pages need.
 - **`JtAutocomplete`**: search-as-you-type with options loaded from your API, for picking a person, customer or product from a long list.
 - **`JtFileUpload`**: drag and drop or browse, with file type and size rules, upload progress and a list of attached files.
 - **`JtCheckboxGroup`**: several checkboxes bound to one array value.
-- **`JtProgress` and `JtSpinner`**: linear and circular progress for loading and long tasks.
 - **`JtPagination`**: the table's pagination as a standalone component.
 
 ## Data table

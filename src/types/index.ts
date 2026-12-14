@@ -14,3 +14,4 @@ export * from './date.type';
 export * from './drawer.type';
 export * from './description-list.type';
 export * from './avatar.type';
+export * from './progress.type';

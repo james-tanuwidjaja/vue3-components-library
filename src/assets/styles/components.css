@@ -3477,4 +3477,235 @@
   .jt-avatar.jt-avatar-group__overflow {
     font-size: calc(var(--_avatar-size) * 0.34);
   }
+
+  /* ---------------------------------------------------------------- */
+  /* Spinner (the JtSpinner component; the bare .jt-spinner is above)  */
+  /* ---------------------------------------------------------------- */
+  .jt-spinner--sm,
+  .jt-spinner--md,
+  .jt-spinner--lg,
+  .jt-spinner--custom {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--_spinner-size);
+    height: var(--_spinner-size);
+    border-width: max(2px, calc(var(--_spinner-size) / 12));
+    vertical-align: middle;
+  }
+
+  .jt-spinner--sm {
+    --_spinner-size: 1rem;
+  }
+
+  .jt-spinner--md {
+    --_spinner-size: 1.5rem;
+  }
+
+  .jt-spinner--lg {
+    --_spinner-size: 2.5rem;
+  }
+
+  .jt-spinner--primary {
+    color: var(--color-jt-primary);
+  }
+
+  .jt-spinner--secondary {
+    color: var(--color-jt-secondary);
+  }
+
+  .jt-spinner--success {
+    color: var(--color-jt-success);
+  }
+
+  .jt-spinner--danger {
+    color: var(--color-jt-danger);
+  }
+
+  .jt-spinner--warning {
+    color: var(--color-jt-warning);
+  }
+
+  .jt-spinner--info {
+    color: var(--color-jt-info);
+  }
+
+  /* Screen-reader text (the label prop). */
+  .jt-spinner__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Progress                                                          */
+  /* ---------------------------------------------------------------- */
+  .jt-progress {
+    --_progress-color: var(--color-jt-primary);
+    --_progress-track: var(--color-jt-surface-muted);
+  }
+
+  .jt-progress--secondary {
+    --_progress-color: var(--color-jt-secondary);
+  }
+
+  .jt-progress--success {
+    --_progress-color: var(--color-jt-success);
+  }
+
+  .jt-progress--danger {
+    --_progress-color: var(--color-jt-danger);
+  }
+
+  .jt-progress--warning {
+    --_progress-color: var(--color-jt-warning);
+  }
+
+  .jt-progress--info {
+    --_progress-color: var(--color-jt-info);
+  }
+
+  .jt-progress__value {
+    flex: none;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--color-jt-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Linear: a bar that fills from the start; --_progress-size is its thickness. */
+  .jt-progress--linear {
+    --_progress-size: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .jt-progress--linear.jt-progress--sm {
+    --_progress-size: 2px;
+  }
+
+  .jt-progress--linear.jt-progress--lg {
+    --_progress-size: 8px;
+  }
+
+  .jt-progress--linear .jt-progress__track {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--_progress-size);
+    overflow: hidden;
+    border-radius: var(--radius-jt-full);
+    background: var(--_progress-track);
+  }
+
+  .jt-progress--linear .jt-progress__bar {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--_progress-color);
+    transition: width var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-progress--linear.jt-progress--indeterminate .jt-progress__bar {
+    width: 40%;
+    animation: jt-progress-slide 1.4s ease-in-out infinite;
+  }
+
+  @keyframes jt-progress-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+
+  /* Circular: a ring drawn clockwise from the top; --_progress-size is its diameter. */
+  .jt-progress--circular {
+    --_progress-size: 48px;
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--_progress-size);
+    height: var(--_progress-size);
+    vertical-align: middle;
+  }
+
+  .jt-progress--circular.jt-progress--sm {
+    --_progress-size: 32px;
+  }
+
+  .jt-progress--circular.jt-progress--lg {
+    --_progress-size: 64px;
+  }
+
+  .jt-progress__ring {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .jt-progress--circular .jt-progress__track,
+  .jt-progress--circular .jt-progress__bar {
+    fill: none;
+    stroke-width: 4;
+  }
+
+  .jt-progress--circular .jt-progress__track {
+    stroke: var(--_progress-track);
+  }
+
+  /* The circle has pathLength="100", so the dash values are percentages of the ring. */
+  .jt-progress--circular .jt-progress__bar {
+    stroke: var(--_progress-color);
+    stroke-dasharray: 100;
+    transition: stroke-dashoffset var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-progress--circular.jt-progress--indeterminate .jt-progress__ring {
+    animation: jt-spin 1.4s linear infinite;
+  }
+
+  .jt-progress--circular.jt-progress--indeterminate .jt-progress__bar {
+    stroke-linecap: round;
+    animation: jt-progress-dash 1.4s ease-in-out infinite;
+  }
+
+  @keyframes jt-progress-dash {
+    0% {
+      stroke-dasharray: 1 150;
+      stroke-dashoffset: 0;
+    }
+    50% {
+      stroke-dasharray: 70 150;
+      stroke-dashoffset: -15;
+    }
+    100% {
+      stroke-dasharray: 70 150;
+      stroke-dashoffset: -99;
+    }
+  }
+
+  .jt-progress--circular .jt-progress__value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: max(0.625rem, calc(var(--_progress-size) * 0.25));
+    font-weight: 600;
+    color: var(--color-jt-on-surface);
+  }
 }

@@ -4,6 +4,12 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- **`JtProgress`**: a bar, or a ring with `variant="circular"`, that fills up to `value` out of `max` (100 by default) for uploads, imports and other long tasks. Without a `value` it moves on its own until the task's length is known. `show-value` prints the percentage, and the default slot shows your own text instead, such as "3 of 10 files". Six colors, three sizes or any pixel size; `label` tells screen readers what is in progress.
+- **`JtSpinner`**: a spinning ring for something that is loading. It takes the color of the text around it unless you set `color`, comes in three sizes or any pixel size, and screen readers announce "Loading" (or your `label`; `label=""` hides it from them when the text next to it already says so).
+
 ## [0.13.0] - 2026-12-14
 
 ### Added

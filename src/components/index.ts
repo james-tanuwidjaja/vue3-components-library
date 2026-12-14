@@ -40,3 +40,5 @@ export { default as JtDrawer } from './JtDrawer/JtDrawer.vue';
 export { default as JtDescriptionList } from './JtDescriptionList/JtDescriptionList.vue';
 export { default as JtAvatar } from './JtAvatar/JtAvatar.vue';
 export { default as JtAvatarGroup } from './JtAvatarGroup/JtAvatarGroup.vue';
+export { default as JtProgress } from './JtProgress/JtProgress.vue';
+export { default as JtSpinner } from './JtSpinner/JtSpinner.vue';
