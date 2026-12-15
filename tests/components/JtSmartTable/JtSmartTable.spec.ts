@@ -25,7 +25,7 @@ describe('JtSmartTable', () => {
     const header = () => wrapper.findAll('thead th')[0];
     const icon = () => header().find('.jt-table__sort-icon svg');
 
-    // No text glyphs (iOS draws "↕" as a color emoji).
+    // No text glyphs (iOS draws the up-down arrow U+2195 as a color emoji).
     expect(header().find('.jt-table__sort-icon').text()).toBe('');
     expect(icon().attributes('data-direction')).toBe('none');
     expect(
@@ -116,5 +116,11 @@ describe('JtSmartTable', () => {
       },
     });
     expect(wrapper.find('.jt-table__empty .state').text()).toBe('false');
+  });
+
+  it('shows every row with pagination: false', () => {
+    const many = Array.from({ length: 12 }, (_, i) => ({ ...items[0], id: i }));
+    const wrapper = mount(JtSmartTable, { props: { columns, items: many, pagination: false } });
+    expect(wrapper.findAll('tbody tr')).toHaveLength(12);
   });
 });

@@ -1,5 +1,5 @@
 import { formatISODate, parseISODate } from './date.util';
-import type { JtColumnType, JtTableColumn, JtSortDirection } from '@/types';
+import type { JtColumnType, JtCsvOptions, JtTableColumn, JtSortDirection } from '@/types';
 
 const isObject = (item: unknown): item is Record<string, unknown> =>
   typeof item === 'object' && item !== null;
@@ -93,9 +93,48 @@ export function compareValues(a: unknown, b: unknown, type: JtColumnType): numbe
   return String(a).localeCompare(String(b));
 }
 
-/** Cycle a sort direction: null → asc → desc → null. */
+/** Cycle a sort direction: null -> asc -> desc -> null. */
 export function nextSortDirection(current: JtSortDirection): JtSortDirection {
   if (current === null) return 'asc';
   if (current === 'asc') return 'desc';
   return null;
+}
+
+/** Quote a CSV field when needed, and neutralize text a spreadsheet would run as a formula. */
+function csvField(text: string, separator: string): string {
+  let value = text;
+  if (/^[=+\-@\t\r]/.test(value) && Number.isNaN(Number(value))) value = `'${value}`;
+  return value.includes(separator) || /["\r\n]/.test(value) || value !== value.trim()
+    ? `"${value.replace(/"/g, '""')}"`
+    : value;
+}
+
+/**
+ * Build CSV text (RFC 4180, CRLF line ends) from table columns and rows: a header row of column
+ * labels, then each row's values as the table displays them (`formatCellValue`).
+ */
+export function toCsv(
+  columns: JtTableColumn[],
+  rows: unknown[],
+  options: JtCsvOptions = {},
+): string {
+  const separator = options.separator ?? ',';
+  const line = (fields: string[]) => fields.map((f) => csvField(f, separator)).join(separator);
+  const lines = [line(columns.map((c) => c.label))];
+  for (const row of rows) {
+    const record = (isObject(row) ? row : {}) as Record<string, unknown>;
+    lines.push(line(columns.map((c) => formatCellValue(record[c.key], c, row))));
+  }
+  return lines.join('\r\n');
+}
+
+/** Download CSV text as a file. A byte order mark lets Excel read it as UTF-8. */
+export function downloadCsv(csv: string, filename: string): void {
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  // Revoked on the next tick: some browsers start the download after click() returns.
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 }

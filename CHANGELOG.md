@@ -4,6 +4,20 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- `JtDataTable` rows can open a details area under them: give the `#expanded` slot (it gets the `row`) and a click on the row, or on its chevron, opens it. Clicks on buttons, links and fields in the row still do their own thing. `v-model:expanded` holds the open rows' keys, and `single-expand` keeps one open at a time.
+- `JtDataTable` row selection: `selectable` adds a checkbox column, and `v-model:selected` holds the checked rows' keys. The header checkbox selects every filtered row on all pages. While rows are selected, the `#bulk-actions` slot shows above the table with the selected rows and a way to clear them.
+- `JtDataTable` server-side mode: with `server`, `items` is one page your API already filtered and sorted. The table emits `update:options` with `{ page, pageSize, sort, filters }` when it mounts and whenever one of them changes (filters wait for a pause in typing, `filter-debounce`), and `total-items` sets the page count.
+- `JtDataTable` column picker: `column-toggle` adds a Columns menu above the table, bound with `v-model:hidden-columns` so you can save the choice.
+- `JtDataTable` CSV export: `exportable` adds an Export CSV button, and the table's `exportCsv()` method exports all filtered rows or only the selected ones, with the visible columns and the values as shown. `toCsv(columns, rows)` builds the same text for your own use.
+- `JtDataTable` sticky header and first column: `sticky-header` with a `max-height` keeps the header in view while the rows scroll, and `sticky-first-column` keeps the first column in view while scrolling sideways.
+- `useTableData()` takes an optional fourth argument for `pagination` and server mode, and returns `total`.
+
+### Fixed
+- `JtDataTable` and `JtSmartTable` with `:pagination="false"` now show every row instead of only the first page.
+
 ## [0.14.0] - 2026-12-15
 
 ### Added

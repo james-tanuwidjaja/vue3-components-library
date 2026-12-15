@@ -4,15 +4,6 @@ Components and features planned for `@james-tanuwidjaja/vue3-components`, groupe
 
 When something ships it moves to the [changelog](CHANGELOG.md).
 
-## Data table
-
-- Row selection with bulk actions.
-- Server-side mode: paging, sorting and filtering done by your API.
-- Showing and hiding columns.
-- Sticky header and first column.
-- Expandable rows for details.
-- Export to CSV.
-
 ## Later
 
 - **`JtTreeView`**: nested, expandable lists for hierarchies such as departments or categories.

@@ -38,3 +38,30 @@ export interface JtTableColumn<T = any> {
   /** Whether the column is editable in SmartTable. Defaults to `true`. */
   editable?: boolean;
 }
+
+/** A row's `itemKey` value (or its position in `items` when it has none). */
+export type JtRowKey = string | number;
+
+/** What a server-mode `JtDataTable` asks your API for, emitted as `update:options`. */
+export interface JtTableOptions {
+  /** 1-based page number. */
+  page: number;
+  pageSize: number;
+  sort: JtSortState;
+  /** Filter values by column key, as the filter row holds them. */
+  filters: Record<string, unknown>;
+}
+
+export interface JtTableExportOptions {
+  /** `'all'` (default): every filtered row in sort order; `'selected'`: the selected rows. */
+  rows?: 'all' | 'selected';
+  /** Defaults to the table's `exportFilename`. */
+  filename?: string;
+  /** Set `false` to only return the CSV text. Defaults to `true`. */
+  download?: boolean;
+}
+
+export interface JtCsvOptions {
+  /** Field separator. Defaults to `','`. */
+  separator?: string;
+}
