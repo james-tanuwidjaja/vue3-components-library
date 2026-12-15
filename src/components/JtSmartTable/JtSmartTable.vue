@@ -479,7 +479,10 @@ import {
   toCsv,
 } from '@/utils';
 import type {
+  JtImportHandler,
   JtImportIssue,
+  JtImportMode,
+  JtImportOptions,
   JtImportResult,
   JtRowErrors,
   JtRowKey,
@@ -548,6 +551,13 @@ const props = withDefaults(
     exportable?: boolean;
     /** Show an Import CSV button above the table. */
     importable?: boolean;
+    /** How an import matches rows by `item-key`: update or add (default), add only, or update only. */
+    importMode?: JtImportMode;
+    /**
+     * Take over imports: gets the rows read from the CSV instead of the table importing them.
+     * `context.apply()` runs the built-in import.
+     */
+    importHandler?: JtImportHandler;
     /** File name for the Export CSV button and `exportCsv()`. */
     exportFilename?: string;
     /** Keep the header row in view while the table scrolls (set `maxHeight`). */
@@ -589,12 +599,14 @@ const props = withDefaults(
     /** `{count}` is replaced with the number of rows. */
     deleteSelectedText?: string;
     revertText?: string;
-    /** `{count}` is replaced with the number of existing rows the import would replace. */
+    /** `{count}` is replaced with the number of existing rows the import would update. */
     importReplaceText?: string;
     /** Heading of the list of lines an import skipped; `{count}` is their number. */
     importIssuesText?: string;
     /** `{column}` and `{value}` are replaced. */
     importInvalidText?: string;
+    /** For a row an update-only import skipped; `{value}` is replaced with its key. */
+    importUnknownText?: string;
     /** `{line}` is replaced with the line number. */
     lineLabel?: string;
     /** `{count}` is replaced with the number of rows (the Undo toast). */
@@ -648,9 +660,11 @@ const props = withDefaults(
     deleteText: 'Delete this row?',
     deleteSelectedText: 'Delete {count} rows?',
     revertText: 'Undo your changes to this row?',
-    importReplaceText: '{count} imported rows have the same key as existing rows. Replace them?',
+    importMode: 'upsert',
+    importReplaceText: '{count} imported rows have the same key as existing rows. Update them?',
     importIssuesText: '{count} lines were not imported',
     importInvalidText: '{column}: "{value}" is not valid',
+    importUnknownText: 'No row has the key "{value}"',
     lineLabel: 'Line {line}',
     deletedText: '{count} deleted',
     errorText: 'Something went wrong. Please try again.',
@@ -664,7 +678,7 @@ const emit = defineEmits<{
   delete: [row: any];
   /** Server mode: the page, page size, sort or filters changed; load `items` for them. */
   'update:options': [options: JtTableOptions];
-  /** A CSV import finished (also when lines were skipped). */
+  /** An import finished (also when lines were skipped, and when a handler took it over). */
   import: [result: JtImportResult];
 }>();
 
@@ -836,13 +850,14 @@ const rowError = ref('');
 const saving = ref(false);
 const savingAll = ref(false);
 const deleting = ref(false);
+const importing = ref(false);
 const tableError = ref('');
 /** Errors per row from a failed Save all. */
 const rowErrors = reactive(new Map<JtRowKey, JtRowErrors>());
 const body = useTemplateRef<HTMLElement>('body');
 
 const isEditing = computed(() => editingKey.value !== null || isAdding.value);
-const busy = computed(() => saving.value || savingAll.value || deleting.value);
+const busy = computed(() => saving.value || savingAll.value || deleting.value || importing.value);
 const isEditingRow = (row: any): boolean =>
   editingKey.value !== null && keyOf(row) === editingKey.value;
 const isDirty = computed(() => isEditing.value && !deepEqual({ ...draft }, baseline));
@@ -1337,17 +1352,19 @@ async function onFilePicked(event: Event): Promise<void> {
   if (file) await importCsv(file);
 }
 
-/**
- * Import rows from CSV text or a file. The header row is matched to the columns by label or
- * key; each line is read by its column types and checked against the column rules. Valid rows
- * become pending changes (a row whose key matches an existing row replaces it, after asking);
- * the other lines are listed above the table.
- */
-async function importCsv(source: string | Blob): Promise<JtImportResult> {
-  const result: JtImportResult = { added: 0, updated: 0, issues: [], cancelled: false };
-  if (!(await askedFirst())) return { ...result, cancelled: true };
+/** The rows of a CSV, with only the columns in its header, and the lines that couldn't be read. */
+interface ReadCsv {
+  rows: Record<string, any>[];
+  lines: number[];
+  issues: JtImportIssue[];
+}
 
-  const text = typeof source === 'string' ? source : await source.text();
+/**
+ * Read CSV text: the header row is matched to the columns by label or key (and to `item-key`),
+ * and each value is read by its column type. A line with a value of the wrong type is an issue.
+ */
+function readCsv(text: string): ReadCsv {
+  const read: ReadCsv = { rows: [], lines: [], issues: [] };
   const [header = [], ...lines] = parseCsv(text);
   const normalize = (value: string) => value.trim().toLowerCase();
   const mapping = header.map((name) => {
@@ -1358,10 +1375,9 @@ async function importCsv(source: string | Blob): Promise<JtImportResult> {
     );
   });
 
-  const valid: Record<string, any>[] = [];
   lines.forEach((fields, index) => {
     const line = index + 2;
-    const row = emptyRow();
+    const row: Record<string, any> = {};
     const problems: string[] = [];
     mapping.forEach((column, i) => {
       if (column === null) return;
@@ -1377,42 +1393,152 @@ async function importCsv(source: string | Blob): Promise<JtImportResult> {
           props.importInvalidText.replace('{column}', column.label).replace('{value}', raw),
         );
     });
-    for (const column of columns.value) {
-      if (column.editable === false || problems.length) continue;
-      for (const rule of column.rules ?? []) {
-        const check = rule(row[column.key]);
-        if (check !== true) {
-          problems.push(`${column.label}: ${check}`);
-          break;
-        }
+    if (problems.length) read.issues.push({ line, message: problems.join('; ') });
+    else {
+      read.rows.push(row);
+      read.lines.push(line);
+    }
+  });
+  return read;
+}
+
+/** The first rule a row breaks in each column, as messages. */
+function ruleProblems(row: Record<string, any>): string[] {
+  const problems: string[] = [];
+  for (const column of columns.value) {
+    if (column.editable === false) continue;
+    for (const rule of column.rules ?? []) {
+      const check = rule(row[column.key]);
+      if (check !== true) {
+        problems.push(`${column.label}: ${check}`);
+        break;
       }
     }
-    if (problems.length) result.issues.push({ line, message: problems.join('; ') });
-    else valid.push(row);
-  });
+  }
+  return problems;
+}
 
+/**
+ * The built-in import: match rows to the table's rows by `item-key` (see `JtImportMode`), check
+ * them against the column rules and keep the valid ones as pending changes. An update merges the
+ * imported values into the row, so columns the imported row doesn't have keep their values.
+ */
+async function applyImport(
+  rows: Partial<Record<string, any>>[],
+  options: JtImportOptions,
+  lines: number[] | undefined,
+  readIssues: JtImportIssue[],
+): Promise<JtImportResult> {
+  const mode = options.mode ?? props.importMode;
+  const result: JtImportResult = {
+    added: 0,
+    updated: 0,
+    issues: [...readIssues],
+    cancelled: false,
+  };
   const existing = new Set(props.items.map(keyOf));
-  const replacing = valid.filter(
-    (row) => row[props.itemKey] != null && existing.has(row[props.itemKey]),
-  );
-  if (replacing.length) {
-    const message = props.importReplaceText.replace('{count}', String(replacing.length));
+  const taken = new Set<unknown>(existing);
+  const current = (key: JtRowKey) => pending.get(key)?.row ?? savedRow(key);
+
+  const planned: { row: Record<string, any>; key: JtRowKey | null }[] = [];
+  rows.forEach((input, index) => {
+    const line = lines?.[index] ?? index + 1;
+    const values: Record<string, any> = { ...input };
+    const key = values[props.itemKey];
+    const matches = key != null && key !== '' && existing.has(key);
+
+    if (mode === 'update' && !matches) {
+      const message = props.importUnknownText.replace('{value}', String(key ?? ''));
+      result.issues.push({ line, message });
+      return;
+    }
+    let row: Record<string, any>;
+    if (matches && mode !== 'add') {
+      row = { ...current(key), ...values };
+    } else {
+      if (key != null && taken.has(key)) delete values[props.itemKey];
+      row = { ...emptyRow(), ...values };
+    }
+    const problems = ruleProblems(row);
+    if (problems.length) {
+      result.issues.push({ line, message: problems.join('; ') });
+      return;
+    }
+    if (row[props.itemKey] != null) taken.add(row[props.itemKey]);
+    planned.push({ row, key: matches && mode !== 'add' ? key : null });
+  });
+  result.issues.sort((x, y) => x.line - y.line);
+
+  const updating = planned.filter((p) => p.key !== null).length;
+  if (updating && options.confirm !== false) {
+    const message = props.importReplaceText.replace('{count}', String(updating));
     if (!(await confirm(message))) return { ...result, cancelled: true };
   }
 
-  for (const row of valid) {
-    const key = row[props.itemKey];
-    if (key != null && existing.has(key)) {
-      stage(row, key);
-      result.updated++;
-    } else {
-      stage(row, null);
-      result.added++;
-    }
+  for (const { row, key } of planned) {
+    stage(row, key);
+    if (key === null) result.added++;
+    else result.updated++;
   }
   importIssues.value = result.issues;
   emit('import', result);
   return result;
+}
+
+/**
+ * Import rows from CSV text or a file. Lines with values of the wrong type are listed above the
+ * table. With `import-handler`, the rows go to the handler; otherwise the built-in import keeps
+ * the valid ones as pending changes (see `importRows()`).
+ */
+async function importCsv(source: string | Blob): Promise<JtImportResult> {
+  let result: JtImportResult = { added: 0, updated: 0, issues: [], cancelled: false };
+  if (!(await askedFirst())) return { ...result, cancelled: true };
+
+  const text = typeof source === 'string' ? source : await source.text();
+  const read = readCsv(text);
+  const handler = props.importHandler;
+  if (!handler) return applyImport(read.rows, {}, read.lines, read.issues);
+
+  result.issues = read.issues;
+  let applied = false;
+  importing.value = true;
+  tableError.value = '';
+  try {
+    await handler(read.rows, {
+      source,
+      issues: read.issues,
+      lines: read.lines,
+      mode: props.importMode,
+      apply: async (rows = read.rows, options = {}) => {
+        applied = true;
+        const lines = rows === read.rows ? read.lines : undefined;
+        result = await applyImport(rows, options, lines, read.issues);
+        return result;
+      },
+    });
+  } catch (error) {
+    tableError.value = errorMessage(error);
+  } finally {
+    importing.value = false;
+  }
+  if (!applied) {
+    importIssues.value = read.issues;
+    emit('import', result);
+  }
+  return result;
+}
+
+/**
+ * Import rows you read yourself (from an Excel file or an API, say) with the built-in import:
+ * they are matched by `item-key` (`options.mode`, or `import-mode`), checked against the column
+ * rules and kept as pending changes. Rows that break a rule are listed above the table.
+ */
+async function importRows(
+  rows: Partial<Record<string, any>>[],
+  options: JtImportOptions = {},
+): Promise<JtImportResult> {
+  if (!(await askedFirst())) return { added: 0, updated: 0, issues: [], cancelled: true };
+  return applyImport(rows, options, undefined, []);
 }
 
 /**
@@ -1458,6 +1584,7 @@ defineExpose({
   confirmDiscard: discardAll,
   saveAll: saveAllRows,
   importCsv,
+  importRows,
   exportCsv,
   clearSelection,
   clearFilters,

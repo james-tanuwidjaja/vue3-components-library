@@ -17,6 +17,13 @@
       since="0.13.0"
       description="disabled-date gets each day and returns true for the ones that can't be picked."
     />
+    <DocExample
+      :component="MonthYear"
+      :source="MonthYearSrc"
+      title="Month and year"
+      since="0.15.0"
+      description="Click the month or the year in the calendar heading to pick from a month grid or a scrolling year list, instead of paging one month at a time. A year opens the months of that year. Years, months and days outside min and max, and months with no day left by disabled-date, can't be picked. The arrow keys move in the grid and Esc goes back to the days."
+    />
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>
 </template>
@@ -31,6 +38,8 @@ import Basic from '../../examples/date-picker/Basic.vue';
 import BasicSrc from '../../examples/date-picker/Basic.vue?raw';
 import DisabledDates from '../../examples/date-picker/DisabledDates.vue';
 import DisabledDatesSrc from '../../examples/date-picker/DisabledDates.vue?raw';
+import MonthYear from '../../examples/date-picker/MonthYear.vue';
+import MonthYearSrc from '../../examples/date-picker/MonthYear.vue?raw';
 
 const apiProps: ApiRow[] = [
   {

@@ -13,6 +13,18 @@ const day = (label: string) =>
     ),
   ].find((el) => el.textContent?.trim() === label)!;
 
+const button = (selector: string, label: string) =>
+  [...document.querySelectorAll<HTMLButtonElement>(selector)].find(
+    (el) => el.textContent?.trim() === label,
+  )!;
+const title = () =>
+  document.querySelector('.jt-calendar__title')?.textContent?.replace(/\s+/g, ' ').trim();
+
+async function click(element: HTMLElement) {
+  element.click();
+  await flushPromises();
+}
+
 describe('JtDatePicker', () => {
   it('sets a YYYY-MM-DD value on click and closes', async () => {
     const wrapper = mount(JtDatePicker, {
@@ -36,5 +48,47 @@ describe('JtDatePicker', () => {
     expect(day('12').disabled).toBe(false);
     expect(day('13').disabled).toBe(true);
     expect(day('19').disabled).toBe(true);
+  });
+
+  it('jumps to another month and year from the heading, within min and max', async () => {
+    const wrapper = mount(JtDatePicker, {
+      props: { modelValue: '2026-06-10', min: '2019-05-20', max: '2026-12-31' },
+      attachTo: document.body,
+    });
+    await wrapper.find('.jt-field__control').trigger('click');
+    await click(button('.jt-calendar__title-button', '2026'));
+
+    const years = [...document.querySelectorAll('.jt-calendar__period')].map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(years[0]).toBe('2019');
+    expect(years.at(-1)).toBe('2026');
+
+    await click(button('.jt-calendar__period', '2019'));
+    expect(button('.jt-calendar__period', 'Apr').disabled).toBe(true);
+    expect(button('.jt-calendar__period', 'May').disabled).toBe(false);
+    expect(button('.jt-calendar__nav', '\u2039').disabled).toBe(true);
+    await click(button('.jt-calendar__period', 'May'));
+
+    expect(title()).toBe('May 2019');
+    expect(day('19').disabled).toBe(true);
+    day('20').click();
+    await flushPromises();
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['2019-05-20']);
+  });
+
+  it('greys out months that disabledDate leaves no day in', async () => {
+    const wrapper = mount(JtDatePicker, {
+      props: { modelValue: '2026-06-10', disabledDate: (date: Date) => date.getMonth() === 7 },
+      attachTo: document.body,
+    });
+    await wrapper.find('.jt-field__control').trigger('click');
+    await click(button('.jt-calendar__title-button', 'June'));
+    expect(button('.jt-calendar__period', 'Aug').disabled).toBe(true);
+    expect(button('.jt-calendar__period', 'Jun').getAttribute('aria-pressed')).toBe('true');
+
+    // Picking the shown month again goes back to the days unchanged.
+    await click(button('.jt-calendar__period', 'Jun'));
+    expect(title()).toBe('June 2026');
   });
 });

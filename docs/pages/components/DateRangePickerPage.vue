@@ -47,12 +47,20 @@
       title="Limits and your own shortcuts"
       description="min-days and max-days count both ends. A range can include blocked days, but can't start or end on one."
     />
+    <DocExample
+      :component="MonthYear"
+      :source="MonthYearSrc"
+      title="Month and year"
+      since="0.15.0"
+      description="Click a month or a year in either heading to pick from a month grid or a scrolling year list. The picked month takes the place of the one you clicked. Months and years outside min and max can't be picked."
+    />
 
     <h2>Keyboard</h2>
     <p>
       Enter, Space or the down arrow opens the calendar. The arrow keys move by day and week, Page
       Up and Page Down by month, Home and End to the edges of the week. Enter picks a day and Esc
-      closes the calendar without changing the range.
+      closes the calendar without changing the range. In the month grid and the year list, the arrow
+      keys move, Enter picks and Esc goes back to the days.
     </p>
 
     <h2>API</h2>
@@ -75,6 +83,8 @@ import ReportFilter from '../../examples/date-range-picker/ReportFilter.vue';
 import ReportFilterSrc from '../../examples/date-range-picker/ReportFilter.vue?raw';
 import Limits from '../../examples/date-range-picker/Limits.vue';
 import LimitsSrc from '../../examples/date-range-picker/Limits.vue?raw';
+import MonthYear from '../../examples/date-range-picker/MonthYear.vue';
+import MonthYearSrc from '../../examples/date-range-picker/MonthYear.vue?raw';
 
 const apiProps: ApiRow[] = [
   {

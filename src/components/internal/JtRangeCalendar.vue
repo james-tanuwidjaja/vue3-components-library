@@ -23,7 +23,18 @@
           role="group"
           :aria-label="month.title"
         >
-          <div class="jt-calendar__header">
+          <JtMonthYearViews
+            v-if="picker?.index === index"
+            :month="month.date"
+            :view="picker.view"
+            :min="min"
+            :max="max"
+            :disabled-date="disabledDate"
+            @pick="onPickMonth(index, $event)"
+            @close="closeViews(index)"
+          />
+
+          <div v-else class="jt-calendar__header">
             <button
               v-if="index === 0"
               type="button"
@@ -34,7 +45,11 @@
               &lsaquo;
             </button>
             <span v-else class="jt-range__nav-space"></span>
-            <span class="jt-calendar__title" aria-live="polite">{{ month.title }}</span>
+            <JtCalendarTitle
+              :month="month.date"
+              aria-live="polite"
+              @open="picker = { index, view: $event }"
+            />
             <button
               v-if="index === months.length - 1"
               type="button"
@@ -47,13 +62,13 @@
             <span v-else class="jt-range__nav-space"></span>
           </div>
 
-          <div class="jt-range__weekdays" aria-hidden="true">
+          <div v-if="picker?.index !== index" class="jt-range__weekdays" aria-hidden="true">
             <span v-for="weekday in weekdays" :key="weekday" class="jt-calendar__weekday">
               {{ weekday }}
             </span>
           </div>
 
-          <div class="jt-range__days">
+          <div v-if="picker?.index !== index" class="jt-range__days">
             <div v-for="day in month.days" :key="day.key" class="jt-range__cell" :class="day.band">
               <button
                 v-if="day.inMonth"
@@ -100,8 +115,10 @@ import {
   startOfWeek,
 } from 'date-fns';
 
+import JtCalendarTitle from './JtCalendarTitle.vue';
+import JtMonthYearViews from './JtMonthYearViews.vue';
 import { countDays, isDayDisabled, monthDays, weekdayLabels } from '@/utils';
-import type { FittedPreset } from '@/utils';
+import type { CalendarView, FittedPreset } from '@/utils';
 import type { JtDisabledDate } from '@/types';
 
 /**
@@ -192,10 +209,31 @@ function firstMonth(): Date {
   return monthCount.value === 2 && secondIsEmpty ? addMonths(month, -1) : month;
 }
 
+const monthsRef = ref<HTMLElement | null>(null);
 const view = ref(firstMonth());
 
 function moveView(by: number): void {
   view.value = addMonths(view.value, by);
+  picker.value = null;
+}
+
+/** The month grid or year list open in place of one month's days, from its heading. */
+const picker = ref<{ index: number; view: Exclude<CalendarView, 'day'> } | null>(null);
+
+function onPickMonth(index: number, month: Date): void {
+  // The picked month takes the place of the month whose heading was clicked.
+  view.value = addMonths(month, -index);
+  void closeViews(index);
+}
+
+/** Back to the days, with the focus on that month's heading. */
+async function closeViews(index: number): Promise<void> {
+  picker.value = null;
+  await nextTick();
+  monthsRef.value
+    ?.querySelectorAll<HTMLElement>('.jt-range__month')
+    [index]?.querySelector<HTMLElement>('.jt-calendar__title-button')
+    ?.focus();
 }
 
 /** Move the view as little as possible to show a day. */
@@ -209,6 +247,7 @@ const months = computed(() =>
   Array.from({ length: monthCount.value }, (_, i) => {
     const month = addMonths(view.value, i);
     return {
+      date: month,
       title: format(month, 'MMMM yyyy'),
       days: monthDays(month).map((day) => {
         const range = shown.value;
@@ -245,8 +284,6 @@ function onDayFocus(date: Date): void {
   focused.value = date;
   hovered.value = date;
 }
-
-const monthsRef = ref<HTMLElement | null>(null);
 
 async function focusDay(date?: Date): Promise<void> {
   if (date) {

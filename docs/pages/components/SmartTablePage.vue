@@ -39,6 +39,13 @@
       description="With batch, saving a row keeps it as a pending change (marked green, amber or struck through) until Save all, which sends everything to save-all in one call, or Discard. Revert puts one row back. selectable adds checkboxes and Delete selected. importable reads a CSV: lines are checked against the column types and rules, valid ones join as pending changes and the others are listed."
     />
     <DocExample
+      :component="ImportModes"
+      :source="ImportModesSrc"
+      title="Import modes and your own import"
+      since="0.15.0"
+      description="Imports match rows by item-key. import-mode='upsert' (the default) updates rows with a known id and adds the others, 'add' adds every row, and 'update' only updates rows with a known id. An update changes only the columns in the file. import-handler takes over: it gets the rows read from the CSV, and context.apply() runs the built-in import when you want it. importRows(rows) imports rows you read yourself, such as from an Excel file."
+    />
+    <DocExample
       :component="UnsavedDrawer"
       :source="UnsavedDrawerSrc"
       title="Unsaved-changes guard"
@@ -89,6 +96,8 @@ import UndoDelete from '../../examples/smart-table/UndoDelete.vue';
 import UndoDeleteSrc from '../../examples/smart-table/UndoDelete.vue?raw';
 import BatchImport from '../../examples/smart-table/BatchImport.vue';
 import BatchImportSrc from '../../examples/smart-table/BatchImport.vue?raw';
+import ImportModes from '../../examples/smart-table/ImportModes.vue';
+import ImportModesSrc from '../../examples/smart-table/ImportModes.vue?raw';
 import UnsavedDrawer from '../../examples/smart-table/UnsavedDrawer.vue';
 import UnsavedDrawerSrc from '../../examples/smart-table/UnsavedDrawer.vue?raw';
 import TableFeatures from '../../examples/smart-table/TableFeatures.vue';
@@ -178,6 +187,21 @@ const apiProps: ApiRow[] = [
     description: 'Show an Import CSV button.',
   },
   {
+    name: 'importMode',
+    type: "'upsert' | 'add' | 'update'",
+    default: "'upsert'",
+    since: NEW,
+    description:
+      'How an import matches rows by item-key: update known ids and add the others, add every row, or only update known ids. Updates change only the columns in the file.',
+  },
+  {
+    name: 'importHandler',
+    type: '(rows, context) => void | Promise<void>',
+    since: NEW,
+    description:
+      'Take over imports: gets the rows read from the CSV (typed, not yet checked against the rules) and a context with issues, lines, mode, source and apply(rows?, { mode?, confirm? }), which runs the built-in import.',
+  },
+  {
     name: 'exportable',
     type: 'boolean',
     default: 'false',
@@ -236,7 +260,7 @@ const apiTexts: ApiRow[] = [
     description: 'Confirmation questions; {count} is replaced where it applies.',
   },
   {
-    name: 'selectedText, pendingText, deletedText, importIssuesText, importInvalidText, lineLabel, errorText',
+    name: 'selectedText, pendingText, deletedText, importIssuesText, importInvalidText, importUnknownText, lineLabel, errorText',
     type: 'string',
     since: NEW,
     description:
@@ -253,7 +277,8 @@ const apiEvents: ApiRow[] = [
     name: 'import',
     type: 'JtImportResult',
     since: NEW,
-    description: '{ added, updated, issues, cancelled } after a CSV import.',
+    description:
+      '{ added, updated, issues, cancelled } after an import, also when import-handler took it over.',
   },
   {
     name: 'update:options',
@@ -320,6 +345,13 @@ const apiExpose: ApiRow[] = [
     type: '(text | File) => Promise<JtImportResult>',
     since: NEW,
     description: 'Import CSV text or a file, as the Import CSV button does.',
+  },
+  {
+    name: 'importRows(rows, options?)',
+    type: '(rows, { mode?, confirm? }) => Promise<JtImportResult>',
+    since: NEW,
+    description:
+      'Import rows you read yourself with the built-in import: matched by item-key, checked against the rules and kept as pending changes. Issue lines are positions in rows, from 1.',
   },
   {
     name: 'exportCsv(options?)',

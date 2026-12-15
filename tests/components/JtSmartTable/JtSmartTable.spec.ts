@@ -535,6 +535,97 @@ describe('JtSmartTable CSV', () => {
     expect(wrapper.find('.jt-table__row--updated').text()).toContain('Bobby');
   });
 
+  it('updates only the columns in the file, keeping the others', async () => {
+    const wrapper = mountTable({ batch: true });
+    const pending = (wrapper.vm as any).importCsv('id,Age\n1,31\n');
+    await answer(true);
+    await expect(pending).resolves.toMatchObject({ added: 0, updated: 1 });
+    expect(wrapper.find('.jt-table__row--updated').text()).toContain('Bob');
+    expect(wrapper.find('.jt-table__row--updated').text()).toContain('31');
+  });
+
+  it('in update mode, skips rows whose key matches no row', async () => {
+    const wrapper = mountTable({ importMode: 'update' });
+    const pending = (wrapper.vm as any).importCsv('id,Name\n2,Alicia\n9,Zed\n,Nobody\n');
+    await answer(true);
+    const result = await pending;
+    expect(result).toMatchObject({ added: 0, updated: 1 });
+    expect(result.issues).toEqual([
+      { line: 3, message: 'No row has the key "9"' },
+      { line: 4, message: 'No row has the key ""' },
+    ]);
+    expect(wrapper.text()).not.toContain('Zed');
+    expect(wrapper.find('.jt-table__row--updated').text()).toContain('Alicia');
+  });
+
+  it('in add mode, adds every row and drops keys that are taken', async () => {
+    const wrapper = mountTable({ importMode: 'add' });
+    const result = await (wrapper.vm as any).importCsv('id,Name,Age\n1,Bob,30\n7,Gus,50\n');
+    await flushPromises();
+    expect(result).toMatchObject({ added: 2, updated: 0, cancelled: false });
+    expect(dialogStack).toHaveLength(0);
+    expect(wrapper.findAll('.jt-table__row--added')).toHaveLength(2);
+    expect(wrapper.find('.jt-table__row--updated').exists()).toBe(false);
+  });
+
+  it('imports rows from code with importRows(), checking the rules', async () => {
+    const wrapper = mountTable({});
+    const vm = wrapper.vm as any;
+    const result = await vm.importRows([{ id: 2, age: 26 }, { name: 'Dave' }, { name: '' }], {
+      confirm: false,
+    });
+    await flushPromises();
+    expect(result).toMatchObject({ added: 1, updated: 1 });
+    expect(result.issues).toEqual([{ line: 3, message: 'Name: Name required' }]);
+    expect(wrapper.find('.jt-table__row--updated').text()).toContain('Alice');
+    expect(wrapper.find('.jt-table__row--updated').text()).toContain('26');
+    expect(wrapper.find('.jt-table__row--added').text()).toContain('Dave');
+    expect(vm.hasUnsavedChanges).toBe(true);
+  });
+
+  it('hands the rows to import-handler instead of importing them', async () => {
+    const importHandler = vi.fn();
+    const wrapper = mountTable({ importHandler });
+    const result = await (wrapper.vm as any).importCsv('id,Name,Age\n1,Bobby,31\n5,Eve,abc\n');
+    await flushPromises();
+    expect(importHandler).toHaveBeenCalledOnce();
+    const [rows, context] = importHandler.mock.calls[0];
+    expect(rows).toEqual([{ id: 1, name: 'Bobby', age: 31 }]);
+    expect(context).toMatchObject({
+      lines: [2],
+      mode: 'upsert',
+      issues: [{ line: 3, message: 'Age: "abc" is not valid' }],
+    });
+    expect(result).toMatchObject({ added: 0, updated: 0 });
+    expect(wrapper.find('.jt-table__row--updated').exists()).toBe(false);
+    expect(wrapper.find('.jt-table__issues').text()).toContain('Line 3');
+    expect(wrapper.emitted('import')).toHaveLength(1);
+  });
+
+  it('lets import-handler run the built-in import on changed rows', async () => {
+    const wrapper = mountTable({
+      importHandler: (rows: any[], context: any) =>
+        context.apply(
+          rows.map((row) => ({ ...row, name: row.name.toUpperCase() })),
+          { mode: 'add' },
+        ),
+    });
+    const result = await (wrapper.vm as any).importCsv('Name\ndave\n');
+    await flushPromises();
+    expect(result).toMatchObject({ added: 1, updated: 0 });
+    expect(wrapper.find('.jt-table__row--added').text()).toContain('DAVE');
+    expect(wrapper.emitted('import')).toHaveLength(1);
+  });
+
+  it('shows the error when import-handler fails', async () => {
+    const wrapper = mountTable({
+      importHandler: () => Promise.reject(new Error('Server said no')),
+    });
+    await (wrapper.vm as any).importCsv('Name\nDave\n');
+    await flushPromises();
+    expect(wrapper.find('[role="alert"]').text()).toContain('Server said no');
+  });
+
   it('exports the visible columns with unsaved changes', async () => {
     const wrapper = mountTable({ batch: true });
     await findButtonByText(wrapper, 'Edit')!.trigger('click');

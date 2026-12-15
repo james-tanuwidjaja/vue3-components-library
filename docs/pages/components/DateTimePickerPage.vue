@@ -8,7 +8,7 @@
       :component="Basic"
       :source="BasicSrc"
       title="Basic usage"
-      description="Pick a day and time, then press OK to commit."
+      description="Pick a day and time, then press OK to commit. As in the date picker, the month and the year in the heading open a month grid and a year list."
     />
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>

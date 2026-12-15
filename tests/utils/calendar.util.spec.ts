@@ -6,8 +6,11 @@ import {
   countDays,
   fitPreset,
   isDayDisabled,
+  isMonthDisabled,
   monthDays,
   toLimitDate,
+  yearList,
+  yearMonths,
 } from '@/utils/calendar.util';
 import { formatISODate } from '@/utils/date.util';
 
@@ -92,5 +95,74 @@ describe('fitPreset', () => {
     expect(formatISODate(fitted.start)).toBe('2026-06-08');
     expect(formatISODate(fitted.end)).toBe('2026-06-19');
     expect(fitted.disabled).toBe(false);
+  });
+});
+
+describe('isMonthDisabled', () => {
+  it('blocks a month outside min and max', () => {
+    const limits = { min: day(10), max: new Date(2026, 7, 5) };
+    expect(isMonthDisabled(new Date(2026, 4, 1), limits)).toBe(true);
+    expect(isMonthDisabled(new Date(2026, 5, 1), limits)).toBe(false);
+    expect(isMonthDisabled(new Date(2026, 7, 1), limits)).toBe(false);
+    expect(isMonthDisabled(new Date(2026, 8, 1), limits)).toBe(true);
+  });
+
+  it('blocks a month when disabledDate leaves no day in it', () => {
+    const onlyJune = (date: Date) => date.getMonth() !== 5;
+    expect(isMonthDisabled(new Date(2026, 4, 1), { disabledDate: onlyJune })).toBe(true);
+    expect(isMonthDisabled(new Date(2026, 5, 1), { disabledDate: onlyJune })).toBe(false);
+    // Only the days within min and max count.
+    const firstWeekOnly = (date: Date) => date.getDate() > 7;
+    expect(isMonthDisabled(day(1), { min: day(8), disabledDate: firstWeekOnly })).toBe(true);
+  });
+});
+
+describe('yearMonths', () => {
+  it('lists the twelve months, marking this month and the blocked ones', () => {
+    const months = yearMonths(2026, { min: day(10) }, day(15));
+    expect(months.map((m) => m.label)).toEqual([
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ]);
+    expect(months[5]).toMatchObject({ key: '2026-06', name: 'June 2026', isCurrent: true });
+    expect(months.filter((m) => m.disabled).map((m) => m.key)).toEqual([
+      '2026-01',
+      '2026-02',
+      '2026-03',
+      '2026-04',
+      '2026-05',
+    ]);
+  });
+});
+
+describe('yearList', () => {
+  it('goes from the year of min to the year of max', () => {
+    const years = yearList(2026, { min: new Date(2020, 3, 1), max: new Date(2030, 0, 1) }, day(1));
+    expect(years.map((y) => y.key)).toEqual(Array.from({ length: 11 }, (_, i) => String(2020 + i)));
+    expect(years.some((y) => y.disabled)).toBe(false);
+    expect(years.find((y) => y.isCurrent)?.key).toBe('2026');
+  });
+
+  it('without limits, goes 100 years back and 50 ahead, and always includes the shown year', () => {
+    const years = yearList(2026, {}, day(1));
+    expect(years[0].key).toBe('1926');
+    expect(years.at(-1)?.key).toBe('2076');
+    expect(yearList(1800, {}, day(1))[0].key).toBe('1800');
+  });
+
+  it('includes a shown year outside min and max, disabled', () => {
+    const years = yearList(2010, { min: new Date(2020, 0, 1) }, day(1));
+    expect(years[0]).toMatchObject({ key: '2010', disabled: true });
+    expect(years.find((y) => y.key === '2020')?.disabled).toBe(false);
   });
 });

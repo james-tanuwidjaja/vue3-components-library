@@ -27,4 +27,23 @@ describe('JtDateTimePicker', () => {
     await flushPromises();
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([new Date(2026, 5, 12, 8, 30)]);
   });
+
+  it('keeps the time while jumping to another year', async () => {
+    const wrapper = mount(JtDateTimePicker, {
+      props: { modelValue: new Date(2026, 5, 10, 8, 30) },
+      attachTo: document.body,
+    });
+    await wrapper.find('.jt-field__control').trigger('click');
+    button('2026').click();
+    await flushPromises();
+    button('2030').click();
+    await flushPromises();
+    button('Feb').click();
+    await flushPromises();
+    button('14').click();
+    await flushPromises();
+    button('OK').click();
+    await flushPromises();
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([new Date(2030, 1, 14, 8, 30)]);
+  });
 });

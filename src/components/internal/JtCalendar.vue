@@ -1,16 +1,27 @@
 <template>
-  <div class="jt-calendar">
-    <div class="jt-calendar__header">
+  <div ref="rootRef" class="jt-calendar">
+    <JtMonthYearViews
+      v-if="view !== 'day'"
+      :month="viewDate"
+      :view="view"
+      :min="min"
+      :max="max"
+      :disabled-date="disabledDate"
+      @pick="onPickMonth"
+      @close="closeViews"
+    />
+
+    <div v-else class="jt-calendar__header">
       <button type="button" class="jt-calendar__nav" aria-label="Previous month" @click="prevMonth">
         &lsaquo;
       </button>
-      <span class="jt-calendar__title">{{ title }}</span>
+      <JtCalendarTitle :month="viewDate" @open="view = $event" />
       <button type="button" class="jt-calendar__nav" aria-label="Next month" @click="nextMonth">
         &rsaquo;
       </button>
     </div>
 
-    <div class="jt-calendar__grid">
+    <div v-if="view === 'day'" class="jt-calendar__grid">
       <span v-for="weekday in weekdays" :key="weekday" class="jt-calendar__weekday">
         {{ weekday }}
       </span>
@@ -36,10 +47,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import { addMonths, format, isSameDay } from 'date-fns';
+import { computed, nextTick, ref, watch } from 'vue';
+import { addMonths, isSameDay } from 'date-fns';
 
+import JtCalendarTitle from './JtCalendarTitle.vue';
+import JtMonthYearViews from './JtMonthYearViews.vue';
 import { isDayDisabled, monthDays, weekdayLabels } from '@/utils';
+import type { CalendarView } from '@/utils';
 import type { JtDisabledDate } from '@/types';
 
 const props = defineProps<{
@@ -60,7 +74,21 @@ watch(
   },
 );
 
-const title = computed(() => format(viewDate.value, 'MMMM yyyy'));
+/** The days, or the month grid or year list opened from the heading. */
+const view = ref<CalendarView>('day');
+const rootRef = ref<HTMLElement | null>(null);
+
+function onPickMonth(month: Date): void {
+  viewDate.value = month;
+  void closeViews();
+}
+
+/** Back to the days, with the focus on the heading's month. */
+async function closeViews(): Promise<void> {
+  view.value = 'day';
+  await nextTick();
+  rootRef.value?.querySelector<HTMLElement>('.jt-calendar__title-button')?.focus();
+}
 
 const weekdays = weekdayLabels();
 
