@@ -62,6 +62,7 @@ export {
   compareValues,
   nextSortDirection,
   toCsv,
+  parseCsv,
 } from './utils';
 export type { MoneyFormatOptions } from './utils/money.util';
 

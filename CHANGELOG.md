@@ -14,6 +14,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `JtDataTable` CSV export: `exportable` adds an Export CSV button, and the table's `exportCsv()` method exports all filtered rows or only the selected ones, with the visible columns and the values as shown. `toCsv(columns, rows)` builds the same text for your own use.
 - `JtDataTable` sticky header and first column: `sticky-header` with a `max-height` keeps the header in view while the rows scroll, and `sticky-first-column` keeps the first column in view while scrolling sideways, with a soft shadow at its edge only while rows scroll under it.
 - `useTableData()` takes an optional fourth argument for `pagination` and server mode, and returns `total`.
+- Money columns: `type: 'money'` in `JtDataTable` and `JtSmartTable` formats amounts with the `createJt()` money settings, and a column's `money: { symbol, thousands, decimal, precision }` overrides them. Money cells are right-aligned, the filter takes a minimum and a maximum amount, and `JtSmartTable` edits them with a `JtMoneyField`. `JtDescriptionList` items take `type: 'money'` too.
+- `createJt({ locale: { money: { symbol } } })` sets the currency symbol for money columns, and `JtMoneyField` shows it as its prefix unless you set `prefix`.
+- `JtSmartTable` saves through your API: `save(row, { isNew, original })` and `remove(rows)` return promises. The Save button shows a spinner while saving; if your server rejects the row, it stays in edit mode and the errors show on the matching cells, or under the row.
+- `JtSmartTable` batch editing: with `batch`, saved rows stay as marked, pending changes until Save all sends them to `save-all` in one call (errors from your server show on each row) or Discard throws them away. Revert puts one changed row back.
+- `JtSmartTable` row selection with Delete selected (`selectable`, `v-model:selected`, `#bulk-actions`), CSV export (`exportable`, `exportCsv()`) and CSV import (`importable`, `importCsv()`): each imported line is checked against the column types and rules, valid lines join as unsaved changes for review, a line with an existing row's key replaces that row after asking, and skipped lines are listed with the reason.
+- `JtSmartTable` edits any column with your own input through an `#edit:<column key>` slot, starts new rows with `default-row` values, locks rows with `can-edit` and `can-delete`, and copies a row into the Add form with `duplicable`.
+- `JtSmartTable` keyboard editing: double-click a row to edit it, Enter saves and Esc cancels.
+- `JtSmartTable` asks before throwing away unsaved input: Cancel, Esc, paging, sorting, filtering, starting another edit, Revert, Discard and an import while a row is being edited, and the browser asks when the tab is closed. `hasUnsavedChanges` and `confirmDiscard()` let you ask the same when closing a drawer or leaving a page.
+- `JtSmartTable` has the `JtDataTable` options for row details (`#expanded`), the Columns menu, sticky header and first column, and server mode.
+- `parseCsv(text)` reads CSV text into rows, the counterpart of `toCsv()`.
+
+### Changed
+- `JtSmartTable` asks before deleting a row (`confirm.danger()`, so the app needs a `<JtDialogProvider />`). Set `delete-mode="undo"` to delete at once with Undo in a toast instead. Its Add button moved into a toolbar above the table, and the Edit and Delete buttons are no longer disabled while another row is being edited (you are asked first if that would lose changes).
 
 ### Fixed
 - `JtDataTable` date cells stay on one line instead of breaking at a hyphen in narrow columns.

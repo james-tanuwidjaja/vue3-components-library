@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 
 import JtMoneyField from '@/components/JtMoneyField/JtMoneyField.vue';
+import { createJt } from '@/plugin';
 
 describe('JtMoneyField', () => {
   it('formats the initial value with default separators', () => {
@@ -27,5 +28,13 @@ describe('JtMoneyField', () => {
       props: { modelValue: 1234.5, thousands: ',', decimal: '.' },
     });
     expect((wrapper.find('input').element as HTMLInputElement).value).toBe('1,234.50');
+  });
+
+  it('shows the createJt() money symbol as its prefix unless prefix is set', () => {
+    const plugin = createJt({ locale: { money: { symbol: 'Rp ' } } });
+    const wrapper = mount(JtMoneyField, { global: { plugins: [plugin] } });
+    expect(wrapper.find('.jt-field__placeholder').text()).toBe('Rp');
+    const own = mount(JtMoneyField, { props: { prefix: '$' }, global: { plugins: [plugin] } });
+    expect(own.find('.jt-field__placeholder').text()).toBe('$');
   });
 });

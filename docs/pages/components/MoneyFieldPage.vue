@@ -26,7 +26,12 @@ import BasicSrc from '../../examples/money-field/Basic.vue?raw';
 const apiProps: ApiRow[] = [
   { name: 'modelValue', type: 'number | null', description: 'Bound raw value (v-model).' },
   { name: 'label', type: 'string', description: 'Field label.' },
-  { name: 'prefix', type: 'string', description: 'Leading symbol, e.g. "$" or "Rp".' },
+  {
+    name: 'prefix',
+    type: 'string',
+    description:
+      'Leading symbol, e.g. "$" or "Rp". Since 0.15.0 it defaults to createJt({ locale: { money: { symbol } } }).',
+  },
   {
     name: 'thousands',
     type: 'string',

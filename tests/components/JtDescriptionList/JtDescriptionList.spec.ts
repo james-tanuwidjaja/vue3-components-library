@@ -137,4 +137,16 @@ describe('JtDescriptionList', () => {
     expect(notes.classes()).not.toContain('jt-description-list__value--empty');
     expect(wrapper.find('dt em').text()).toBe('Company');
   });
+
+  it('formats money items like a money table column', () => {
+    const wrapper = mount(JtDescriptionList, {
+      props: {
+        items: [
+          { key: 'price', label: 'Price', type: 'money', money: { symbol: 'Rp ', precision: 0 } },
+        ],
+        data: { price: 15000 },
+      },
+    });
+    expect(wrapper.text()).toContain('Rp 15.000');
+  });
 });

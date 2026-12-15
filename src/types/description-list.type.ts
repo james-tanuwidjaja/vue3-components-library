@@ -1,3 +1,4 @@
+import type { JtMoneyOptions } from './config.type';
 import type { JtColumnType } from './table.type';
 
 /** One label and value in a `JtDescriptionList`. */
@@ -12,6 +13,8 @@ export interface JtDescriptionItem<T = any> {
   type?: JtColumnType;
   /** Options for `type: 'select'`: the value shows as the matching option's label. */
   items?: unknown[];
+  /** Formatting for `type: 'money'`, over `createJt({ locale: { money } })`. */
+  money?: JtMoneyOptions;
   itemValue?: string | ((item: any) => unknown);
   itemLabel?: string | ((item: any) => string);
   /** Custom display formatter; gets the value and the list's `data`. */

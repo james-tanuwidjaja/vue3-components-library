@@ -35,7 +35,7 @@
 <script setup lang="ts">
 import { computed, useSlots } from 'vue';
 
-import { useDefaults } from '@/composables';
+import { useDefaults, useJtConfig } from '@/composables';
 import { formatCellValue } from '@/utils';
 import type { JtDescriptionItem, JtDescriptionListLayout, JtTableColumn } from '@/types';
 
@@ -65,6 +65,7 @@ const props = withDefaults(
 
 const slots = useSlots();
 
+const config = useJtConfig();
 const pick = useDefaults('JtDescriptionList');
 const columns = computed(() => Math.max(1, Math.floor(pick<number>('columns', props.columns, 2))));
 const layout = computed(() => pick<JtDescriptionListLayout>('layout', props.layout, 'vertical'));
@@ -79,7 +80,12 @@ function valueOf(item: JtDescriptionItem): unknown {
 
 function display(item: JtDescriptionItem): string {
   // The same formatting as a table column of that type.
-  return formatCellValue(valueOf(item), item as JtTableColumn, props.data ?? {});
+  return formatCellValue(
+    valueOf(item),
+    item as JtTableColumn,
+    props.data ?? {},
+    config.locale.money,
+  );
 }
 
 function isEmpty(item: JtDescriptionItem): boolean {
