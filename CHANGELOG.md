@@ -12,10 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `JtDataTable` server-side mode: with `server`, `items` is one page your API already filtered and sorted. The table emits `update:options` with `{ page, pageSize, sort, filters }` when it mounts and whenever one of them changes (filters wait for a pause in typing, `filter-debounce`), and `total-items` sets the page count.
 - `JtDataTable` column picker: `column-toggle` adds a Columns menu above the table, bound with `v-model:hidden-columns` so you can save the choice.
 - `JtDataTable` CSV export: `exportable` adds an Export CSV button, and the table's `exportCsv()` method exports all filtered rows or only the selected ones, with the visible columns and the values as shown. `toCsv(columns, rows)` builds the same text for your own use.
-- `JtDataTable` sticky header and first column: `sticky-header` with a `max-height` keeps the header in view while the rows scroll, and `sticky-first-column` keeps the first column in view while scrolling sideways.
+- `JtDataTable` sticky header and first column: `sticky-header` with a `max-height` keeps the header in view while the rows scroll, and `sticky-first-column` keeps the first column in view while scrolling sideways, with a soft shadow at its edge only while rows scroll under it.
 - `useTableData()` takes an optional fourth argument for `pagination` and server mode, and returns `total`.
 
 ### Fixed
+- `JtDataTable` date cells stay on one line instead of breaking at a hyphen in narrow columns.
 - `JtDataTable` and `JtSmartTable` with `:pagination="false"` now show every row instead of only the first page.
 
 ## [0.14.0] - 2026-12-15

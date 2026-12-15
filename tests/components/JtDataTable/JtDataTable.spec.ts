@@ -425,6 +425,35 @@ describe('JtDataTable columns', () => {
     expect(cells[1].attributes('style')).toContain('left: 3rem');
     expect(cells[2].classes()).not.toContain('jt-table__sticky');
   });
+
+  it('shows the sticky column shadow only while scrolled sideways', async () => {
+    const wrapper = mount(JtDataTable, {
+      props: { columns, items, stickyFirstColumn: true },
+    });
+    const scroller = wrapper.find('.jt-table__wrapper');
+    expect(scroller.classes()).not.toContain('jt-table__wrapper--scrolled-x');
+
+    (scroller.element as HTMLElement).scrollLeft = 40;
+    await scroller.trigger('scroll');
+    expect(scroller.classes()).toContain('jt-table__wrapper--scrolled-x');
+
+    (scroller.element as HTMLElement).scrollLeft = 0;
+    await scroller.trigger('scroll');
+    expect(scroller.classes()).not.toContain('jt-table__wrapper--scrolled-x');
+  });
+
+  it('keeps date cells on one line', () => {
+    const wrapper = mount(JtDataTable, {
+      props: {
+        columns: [...columns, { key: 'joined', label: 'Joined', type: 'date' as const }],
+        items: [{ name: 'Ann', age: 1, joined: '2026-01-15' }],
+        filterable: false,
+      },
+    });
+    const cells = bodyRows(wrapper)[0].findAll('td');
+    expect(cells[2].classes()).toContain('jt-table__cell--nowrap');
+    expect(cells[0].classes()).not.toContain('jt-table__cell--nowrap');
+  });
 });
 
 describe('JtDataTable CSV export', () => {

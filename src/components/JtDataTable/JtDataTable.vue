@@ -53,8 +53,12 @@
 
     <div
       class="jt-table__wrapper"
-      :class="{ 'jt-table__wrapper--sticky': stickyHeader }"
+      :class="{
+        'jt-table__wrapper--sticky': stickyHeader,
+        'jt-table__wrapper--scrolled-x': scrolledX,
+      }"
       :style="maxHeight ? { maxHeight, overflowY: 'auto' } : undefined"
+      @scroll.passive="onWrapperScroll"
     >
       <table class="jt-table">
         <thead>
@@ -164,7 +168,10 @@
                   v-for="(column, i) in visibleColumns"
                   :key="column.key"
                   :style="i === 0 ? firstColumnStyle : undefined"
-                  :class="i === 0 ? firstColumnClass : undefined"
+                  :class="[
+                    i === 0 ? firstColumnClass : undefined,
+                    { 'jt-table__cell--nowrap': column.type === 'date' },
+                  ]"
                 >
                   <slot
                     :name="column.key"
@@ -401,6 +408,14 @@ const firstColumnClass = computed(() =>
 const firstColumnStyle = computed(() =>
   props.stickyFirstColumn ? { left: `${controlCount.value * CONTROL_WIDTH}rem` } : undefined,
 );
+
+// The sticky column shows its edge shadow only once rows scroll under it.
+const scrolledX = ref(false);
+
+function onWrapperScroll(event: Event): void {
+  if (!props.stickyFirstColumn) return;
+  scrolledX.value = (event.target as HTMLElement).scrollLeft > 0;
+}
 
 // ---- Rows -------------------------------------------------------------------------------------
 
