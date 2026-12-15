@@ -16,3 +16,5 @@ export * from './description-list.type';
 export * from './avatar.type';
 export * from './progress.type';
 export * from './infinite-scroll.type';
+export * from './autocomplete.type';
+export * from './file-upload.type';

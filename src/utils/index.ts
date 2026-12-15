@@ -8,3 +8,4 @@ export * from './time.util';
 export * from './focus.util';
 export * from './scroll-lock.util';
 export * from './avatar.util';
+export * from './file.util';

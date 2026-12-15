@@ -34,7 +34,7 @@ Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()
 
 | Group | Components |
 | --- | --- |
-| Form inputs | `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect` |
+| Form inputs | `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect` · `JtAutocomplete` · `JtFileUpload` |
 | Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` · `JtCheckboxGroup` |
 | Pickers | `JtDatePicker` · `JtDateTimePicker` · `JtTimePicker` · `JtDateRangePicker` · `JtDateTimeRangePicker` |
 | Forms | `JtForm` |

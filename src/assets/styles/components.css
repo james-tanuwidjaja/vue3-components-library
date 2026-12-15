@@ -1174,6 +1174,127 @@
   }
 
   /* ---------------------------------------------------------------- */
+  /* Autocomplete                                                     */
+  /* ---------------------------------------------------------------- */
+  .jt-autocomplete__input {
+    flex: 1 0 4rem;
+    width: auto;
+    align-self: stretch;
+  }
+
+  .jt-autocomplete__retry,
+  .jt-file-upload__browse {
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--color-jt-primary);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* File upload                                                      */
+  /* ---------------------------------------------------------------- */
+  .jt-file-upload {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .jt-file-upload__drop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    border: 1px dashed var(--color-jt-border);
+    border-radius: var(--radius-jt);
+    color: var(--color-jt-muted);
+    font-size: 0.875rem;
+    text-align: center;
+    transition:
+      border-color var(--jt-duration) var(--jt-ease),
+      background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-file-upload__drop--active {
+    border-color: var(--color-jt-primary);
+    background: color-mix(in srgb, var(--color-jt-primary) 6%, transparent);
+  }
+
+  .jt-file-upload__drop--error {
+    border-color: var(--color-jt-danger);
+  }
+
+  .jt-file-upload__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .jt-file-upload__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .jt-file-upload__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt);
+    font-size: 0.875rem;
+  }
+
+  .jt-file-upload__item--error {
+    border-color: var(--color-jt-danger);
+  }
+
+  .jt-file-upload__info {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .jt-file-upload__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit;
+  }
+
+  .jt-file-upload__meta {
+    font-size: 0.75rem;
+    color: var(--color-jt-muted);
+  }
+
+  .jt-file-upload__item--error .jt-file-upload__meta {
+    color: var(--color-jt-danger);
+  }
+
+  .jt-file-upload__action {
+    flex: none;
+    border: none;
+    background: none;
+    padding: 0.25rem;
+    color: var(--color-jt-muted);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .jt-file-upload__action:hover {
+    color: var(--color-jt-on-surface);
+  }
+
+  /* ---------------------------------------------------------------- */
   /* Tooltip                                                          */
   /* ---------------------------------------------------------------- */
   /* A single line reads as a pill; longer text wraps into a rounded box. */

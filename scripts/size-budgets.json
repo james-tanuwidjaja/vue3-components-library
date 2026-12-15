@@ -1,7 +1,7 @@
 {
-  "(everything)": 57,
-  "(styles.css)": 13,
-  "createJt": 56,
+  "(everything)": 61,
+  "(styles.css)": 14,
+  "createJt": 60,
   "JtButton": 5.5,
   "JtDataTable": 33,
   "JtSmartTable": 34,
@@ -15,5 +15,7 @@
   "JtSpinner": 5.5,
   "JtPagination": 6.5,
   "JtCheckboxGroup": 6,
-  "JtInfiniteScroll": 6.5
+  "JtInfiniteScroll": 6.5,
+  "JtAutocomplete": 16,
+  "JtFileUpload": 8.5
 }
