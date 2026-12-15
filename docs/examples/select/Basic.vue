@@ -3,11 +3,13 @@
     <JtSelect
       v-model="country"
       label="Country"
-      placeholder="Select…"
+      placeholder="Select&hellip;"
       :items="countries"
       clearable
     />
-    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">Value: {{ country ?? '—' }}</p>
+    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
+      Value: {{ country ?? '\u2014' }}
+    </p>
   </div>
 </template>
 

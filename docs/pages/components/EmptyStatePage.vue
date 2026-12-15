@@ -21,7 +21,7 @@
       <code>#empty</code>
       slot; its
       <code>filtered</code>
-      prop tells “no data” from “no results”.
+      prop tells &ldquo;no data&rdquo; from &ldquo;no results&rdquo;.
     </p>
 
     <DocExample

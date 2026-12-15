@@ -2,7 +2,7 @@
   <div class="doc-stack">
     <JtDatePicker v-model="iso" v-model:formatted="formatted" label="Birth date" clearable />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      modelValue: {{ iso ?? '—' }} · formatted: {{ formatted || '—' }}
+      modelValue: {{ iso ?? '\u2014' }} &middot; formatted: {{ formatted || '\u2014' }}
     </p>
   </div>
 </template>

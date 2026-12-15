@@ -2,7 +2,7 @@
   <div class="doc-row">
     <JtActionMenu :items="actions" @select="picked = $event.label ?? ''" />
     <JtActionMenu :items="actions" size="sm" placement="bottom-start" label="Small menu" />
-    <span style="font-size: 0.875rem">Picked: {{ picked || '—' }}</span>
+    <span style="font-size: 0.875rem">Picked: {{ picked || '\u2014' }}</span>
   </div>
 </template>
 

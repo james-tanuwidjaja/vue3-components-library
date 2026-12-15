@@ -14,7 +14,7 @@
       <code>true</code>
       when the user confirms, or
       <code>false</code>
-      on Cancel, the × button, Escape or a click on the backdrop.
+      on Cancel, the &times; button, Escape or a click on the backdrop.
       <code>confirm.danger()</code>
       is the same with the danger color, a Delete button, and focus on Cancel so a stray Enter
       doesn't delete anything.

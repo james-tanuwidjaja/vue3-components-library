@@ -46,7 +46,7 @@ describe('JtDescriptionList', () => {
       ['Status', 'Active'],
       ['Created', '2024-03-05'],
       ['VIP', 'No'],
-      ['Notes', '—'],
+      ['Notes', '\u2014'],
       ['Employees', '0'],
     ]);
     expect(wrapper.findAll('dd')[4].classes()).toContain('jt-description-list__value--empty');
@@ -83,7 +83,7 @@ describe('JtDescriptionList', () => {
     });
     expect(rows(wrapper)).toEqual([
       ['A', 'one'],
-      ['B', '—'],
+      ['B', '\u2014'],
     ]);
   });
 

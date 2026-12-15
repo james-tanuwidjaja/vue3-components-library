@@ -45,9 +45,9 @@ describe('formatISODate', () => {
 
 describe('formatRange', () => {
   it('joins two dates and marks a missing one', () => {
-    expect(formatRange('01/06/2026', '05/06/2026')).toBe('01/06/2026 – 05/06/2026');
-    expect(formatRange('01/06/2026', '')).toBe('01/06/2026 – …');
-    expect(formatRange('', '05/06/2026')).toBe('… – 05/06/2026');
+    expect(formatRange('01/06/2026', '05/06/2026')).toBe('01/06/2026 \u2013 05/06/2026');
+    expect(formatRange('01/06/2026', '')).toBe('01/06/2026 \u2013 \u2026');
+    expect(formatRange('', '05/06/2026')).toBe('\u2026 \u2013 05/06/2026');
     expect(formatRange('', '')).toBe('');
   });
 });

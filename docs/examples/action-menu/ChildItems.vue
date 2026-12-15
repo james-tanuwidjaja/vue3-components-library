@@ -33,7 +33,7 @@
     </JtActionMenu>
     <JtSwitch v-model="canArchive" label="Can archive" />
     <span style="font-size: 0.875rem">
-      Last action: {{ last || '—' }}{{ cancelled ? ' (order cancelled)' : '' }}
+      Last action: {{ last || '\u2014' }}{{ cancelled ? ' (order cancelled)' : '' }}
     </span>
   </div>
 </template>

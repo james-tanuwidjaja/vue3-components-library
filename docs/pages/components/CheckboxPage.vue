@@ -8,7 +8,7 @@
     <p>
       For a "must be checked" rule use
       <code>(v) =&gt; v || 'message'</code>
-      — the
+      &mdash; the
       <code>required()</code>
       helper treats
       <code>false</code>

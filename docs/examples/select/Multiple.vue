@@ -3,7 +3,7 @@
     <JtSelect
       v-model="tags"
       label="Tags"
-      placeholder="Pick several…"
+      placeholder="Pick several&hellip;"
       :items="options"
       multiple
       clearable

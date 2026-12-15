@@ -15,7 +15,7 @@
       <code>reset()</code>
       and the
       <code>isDirty</code>
-      flag — empty for create, the loaded record for edit.
+      flag &mdash; empty for create, the loaded record for edit.
     </p>
 
     <DocExample
@@ -28,7 +28,7 @@
       :component="EditFormDemo"
       :source="EditFormDemoSrc"
       title="Edit form (load data + dirty check)"
-      description="Fetch data first, then anchor the form's initial state — isDirty only becomes true after the user changes something. Save re-anchors the baseline so dirty resets after a successful submit."
+      description="Fetch data first, then anchor the form's initial state &mdash; isDirty only becomes true after the user changes something. Save re-anchors the baseline so dirty resets after a successful submit."
     />
 
     <p>

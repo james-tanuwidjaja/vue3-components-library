@@ -3,7 +3,7 @@
     <div class="doc-row">
       <JtSwitch v-model="hasData" label="Customers exist" />
       <span style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-        Type in a filter that matches nothing to see the “no results” state.
+        Type in a filter that matches nothing to see the &ldquo;no results&rdquo; state.
       </span>
     </div>
 

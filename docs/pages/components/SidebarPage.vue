@@ -200,15 +200,15 @@ const apiEvents: ApiRow[] = [
 ];
 
 const apiSlots: ApiRow[] = [
-  { name: 'top / bottom', type: '—', description: 'Content above and below the menu.' },
-  { name: 'default', type: '—', description: 'Replaces the whole menu area.' },
+  { name: 'top / bottom', type: '\u2014', description: 'Content above and below the menu.' },
+  { name: 'default', type: '\u2014', description: 'Replaces the whole menu area.' },
   { name: 'icon', type: '{ item }', description: 'Custom icon per item.' },
   {
     name: 'search',
     type: '{ query, setQuery, clear, searching }',
     description: 'Replaces the search bar.',
   },
-  { name: 'loading', type: '—', description: 'Replaces the skeleton.' },
+  { name: 'loading', type: '\u2014', description: 'Replaces the skeleton.' },
   { name: 'empty', type: '{ query }', description: 'Replaces the no-results text.' },
   {
     name: 'error',

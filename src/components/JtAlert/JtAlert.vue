@@ -45,7 +45,7 @@ const props = withDefaults(
     title?: string;
     /** Show the icon for the color. The `icon` slot replaces it. */
     icon?: boolean;
-    /** Show a close (×) button that emits `close`; hide the alert with your own `v-if`. */
+    /** Show a close (x) button that emits `close`; hide the alert with your own `v-if`. */
     closable?: boolean;
     /** Accessible label of the close button. */
     closeLabel?: string;

@@ -16,7 +16,7 @@
 
     <div style="display: flex; height: 20rem">
       <JtSidebar ref="sidebar" :load="loadMenu" @select="selected = $event.label">
-        <template #bottom>Selected: {{ selected ?? '—' }}</template>
+        <template #bottom>Selected: {{ selected ?? '\u2014' }}</template>
       </JtSidebar>
     </div>
   </div>

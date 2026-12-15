@@ -27,6 +27,6 @@ export default defineConfigWithVueTs(
     },
   },
 
-  // Keep ESLint out of formatting decisions — Prettier owns those.
+  // Keep ESLint out of formatting decisions - Prettier owns those.
   skipFormatting,
 );

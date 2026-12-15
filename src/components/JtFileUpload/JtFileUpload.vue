@@ -76,9 +76,9 @@
               <span v-else class="jt-file-upload__name">{{ item.name }}</span>
               <span class="jt-file-upload__meta">
                 {{ formatFileSize(item.size) }}
-                <template v-if="item.status === 'error'">· {{ item.error }}</template>
+                <template v-if="item.status === 'error'">&middot; {{ item.error }}</template>
                 <template v-else-if="item.status === 'uploading'">
-                  · {{ Math.round(item.progress ?? 0) }}%
+                  &middot; {{ Math.round(item.progress ?? 0) }}%
                 </template>
               </span>
               <JtProgress

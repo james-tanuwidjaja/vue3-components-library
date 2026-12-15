@@ -33,7 +33,7 @@ export function parseISODate(value: string | null | undefined): Date | null {
   return parseDate(value, ISO_DATE);
 }
 
-/** Join two formatted dates for display. A missing one shows as `…`, and two missing as `''`. */
+/** Join two formatted dates for display. A missing one shows as `...`, and two missing as `''`. */
 export function formatRange(start: string, end: string): string {
-  return start || end ? `${start || '…'} – ${end || '…'}` : '';
+  return start || end ? `${start || '\u2026'} \u2013 ${end || '\u2026'}` : '';
 }

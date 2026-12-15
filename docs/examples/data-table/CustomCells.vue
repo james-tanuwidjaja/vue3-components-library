@@ -2,7 +2,7 @@
   <JtDataTable :columns="columns" :items="rows" :pagination="false" :filterable="false">
     <template #active="{ value }">
       <span :style="{ color: value ? '#16a34a' : '#dc2626' }">
-        {{ value ? '● Active' : '○ Inactive' }}
+        {{ value ? '\u25cf Active' : '\u25cb Inactive' }}
       </span>
     </template>
     <template #actions="{ row }">
@@ -10,7 +10,7 @@
     </template>
   </JtDataTable>
   <p style="margin-top: 0.75rem; font-size: 0.8125rem; color: var(--color-jt-muted)">
-    Last viewed: {{ selected || '—' }}
+    Last viewed: {{ selected || '\u2014' }}
   </p>
 </template>
 

@@ -17,7 +17,7 @@
       </template>
       <template #defaultValue="{ value }">
         <code v-if="value" class="doc-api__default">{{ value }}</code>
-        <span v-else class="doc-api__muted">—</span>
+        <span v-else class="doc-api__muted">&mdash;</span>
       </template>
     </JtDataTable>
   </div>

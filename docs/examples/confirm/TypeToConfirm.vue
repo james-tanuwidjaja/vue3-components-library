@@ -10,7 +10,7 @@ import { ref } from 'vue';
 
 import { JtButton, confirm } from '@james-tanuwidjaja/vue3-components';
 
-const result = ref('—');
+const result = ref('\u2014');
 
 async function removeProject(): Promise<void> {
   const ok = await confirm.danger('This deletes the project, its orders and its history.', {

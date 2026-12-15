@@ -1,7 +1,7 @@
 <template>
   <div class="doc-stack">
     <JtTextField v-model="name" label="Full name" placeholder="Jane Doe" hint="As on your ID" />
-    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">Value: {{ name || '—' }}</p>
+    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">Value: {{ name || '\u2014' }}</p>
   </div>
 </template>
 

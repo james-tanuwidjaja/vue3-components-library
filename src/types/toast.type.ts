@@ -10,7 +10,7 @@ export type JtToastColor = JtButtonColor;
 /**
  * Why a toast closed:
  * - `timeout`: its `duration` ran out
- * - `close`: the user clicked its close (×) button
+ * - `close`: the user clicked its close (x) button
  * - `action`: the user clicked its action button
  * - `dismiss`: closed from code (`handle.close()`, `closeToast()`, `clearToasts()`) or pushed
  *   out by newer toasts over the provider's `max`
@@ -34,7 +34,7 @@ export interface JtToastOptions {
   position?: JtToastPosition;
   /** Label of an action button, e.g. `'Undo'`. Clicking it closes the toast with reason `'action'`. */
   action?: string;
-  /** Show the close (×) button. Defaults to `true`. */
+  /** Show the close (x) button. Defaults to `true`. */
   closable?: boolean;
   /** Show the icon for `success`, `info`, `warning` and `danger`. Defaults to `true`. */
   icon?: boolean;

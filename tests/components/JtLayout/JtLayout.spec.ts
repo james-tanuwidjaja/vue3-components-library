@@ -9,7 +9,7 @@ import JtSidebar from '@/components/JtSidebar/JtSidebar.vue';
 import type { JtMenuItem } from '@/types';
 
 describe('JtLayout + JtHeader', () => {
-  it('toggles collapsed via the header button and swaps brand → submark', async () => {
+  it('toggles collapsed via the header button and swaps brand \u2192 submark', async () => {
     const Harness = defineComponent({
       components: { JtLayout, JtHeader },
       template: `

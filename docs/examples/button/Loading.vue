@@ -1,6 +1,8 @@
 <template>
   <div class="doc-row">
-    <JtButton :loading="loading" @click="run">{{ loading ? 'Saving…' : 'Click to load' }}</JtButton>
+    <JtButton :loading="loading" @click="run">
+      {{ loading ? 'Saving\u2026' : 'Click to load' }}
+    </JtButton>
   </div>
 </template>
 

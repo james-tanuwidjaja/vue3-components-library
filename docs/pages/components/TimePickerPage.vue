@@ -72,7 +72,7 @@ const apiProps: ApiRow[] = [
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button.' },
   { name: 'rules', type: 'ValidationRule[]', description: 'Validation rules.' },
   {
-    name: 'label · placeholder · hint · name · required · errorMessages',
+    name: 'label \u00b7 placeholder \u00b7 hint \u00b7 name \u00b7 required \u00b7 errorMessages',
     type: 'props',
     description: 'The same as on the other fields.',
   },

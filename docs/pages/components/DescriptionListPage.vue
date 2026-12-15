@@ -23,7 +23,7 @@
       . An item with a
       <code>value</code>
       doesn't need a record. Empty values show
-      <code>—</code>
+      <code>&mdash;</code>
       . In a narrow container, such as a phone or a drawer, the list falls back to one column.
     </p>
 
@@ -90,7 +90,7 @@ const apiProps: ApiRow[] = [
   {
     name: 'emptyText',
     type: 'string',
-    default: "'—'",
+    default: "'\u2014'",
     description: "What an empty value (null, undefined, '') shows.",
   },
 ];

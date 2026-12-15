@@ -18,7 +18,7 @@
     </div>
 
     <footer class="doc-page__foot">
-      <a :href="repoUrl" target="_blank" rel="noopener">Edit on GitHub ↗</a>
+      <a :href="repoUrl" target="_blank" rel="noopener">Edit on GitHub &#x2197;</a>
     </footer>
   </article>
 </template>

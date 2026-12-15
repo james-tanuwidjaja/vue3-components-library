@@ -43,7 +43,7 @@
           <code>await confirm(...)</code>
           and
           <code>notify.success(...)</code>
-          — even modal-on-modal stacking.
+          &mdash; even modal-on-modal stacking.
         </p>
       </div>
       <div class="doc-feature">

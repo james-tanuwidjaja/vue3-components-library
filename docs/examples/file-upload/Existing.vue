@@ -8,7 +8,7 @@
       @remove="onRemove"
     />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      To detach on save: {{ removed.join(', ') || '—' }}
+      To detach on save: {{ removed.join(', ') || '\u2014' }}
     </p>
   </div>
 </template>

@@ -19,7 +19,9 @@
     <DocCode :code="setupCode" lang="typescript" />
 
     <h2>3. Import the styles</h2>
-    <p>The library ships one precompiled stylesheet — import it once (already shown above):</p>
+    <p>
+      The library ships one precompiled stylesheet &mdash; import it once (already shown above):
+    </p>
     <DocCode :code="stylesCode" lang="typescript" />
 
     <h2>Plugin options</h2>

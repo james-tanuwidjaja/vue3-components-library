@@ -2,7 +2,7 @@
   <DocPage
     eyebrow="Selection controls"
     title="Switch"
-    lead="A toggle for boolean values — same field API as the checkbox, different presentation."
+    lead="A toggle for boolean values &mdash; same field API as the checkbox, different presentation."
   >
     <DocExample :component="Basic" :source="BasicSrc" title="Basic usage" />
     <DocApiTable title="Props" :rows="apiProps" />

@@ -3,7 +3,7 @@
     <JtMoneyField v-model="amount" label="Amount" prefix="Rp" />
     <JtMoneyField v-model="usd" label="US dollars" prefix="$" thousands="," decimal="." />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      Raw values: {{ amount ?? '—' }} / {{ usd ?? '—' }}
+      Raw values: {{ amount ?? '\u2014' }} / {{ usd ?? '\u2014' }}
     </p>
   </div>
 </template>

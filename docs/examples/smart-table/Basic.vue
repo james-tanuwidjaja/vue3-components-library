@@ -2,7 +2,7 @@
   <div>
     <JtSmartTable v-model:items="rows" :columns="columns" :page-size="5" />
     <p style="margin-top: 0.75rem; font-size: 0.8125rem; color: var(--color-jt-muted)">
-      Add, edit, or delete rows — edits are validated against the column rules.
+      Add, edit, or delete rows &mdash; edits are validated against the column rules.
     </p>
   </div>
 </template>

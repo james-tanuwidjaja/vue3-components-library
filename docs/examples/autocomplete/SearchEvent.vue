@@ -2,7 +2,7 @@
   <JtAutocomplete
     v-model="product"
     label="Product"
-    placeholder="Search products…"
+    placeholder="Search products&hellip;"
     :items="results"
     :searching="searching"
     item-value="sku"

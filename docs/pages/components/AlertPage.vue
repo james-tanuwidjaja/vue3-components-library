@@ -28,7 +28,7 @@
       :component="TitleActions"
       :source="TitleActionsSrc"
       title="Title, actions and closing"
-      description="closable adds a × button that emits close; hide the alert with your own v-if."
+      description="closable adds a &times; button that emits close; hide the alert with your own v-if."
     />
     <DocExample
       :component="FormFeedback"
@@ -79,18 +79,18 @@ const apiProps: ApiRow[] = [
     name: 'closable',
     type: 'boolean',
     default: 'false',
-    description: 'Show a × button that emits close.',
+    description: 'Show a \u00d7 button that emits close.',
   },
   {
     name: 'closeLabel',
     type: 'string',
     default: "'Close'",
-    description: 'Accessible label of the × button.',
+    description: 'Accessible label of the \u00d7 button.',
   },
 ];
 
 const apiEvents: ApiRow[] = [
-  { name: 'close', type: '() => void', description: 'The × button was clicked.' },
+  { name: 'close', type: '() => void', description: 'The \u00d7 button was clicked.' },
   { name: '#default', type: 'slot', description: 'The message.' },
   { name: '#title', type: 'slot', description: 'Replaces the title.' },
   { name: '#icon', type: 'slot', description: 'Replaces the icon.' },

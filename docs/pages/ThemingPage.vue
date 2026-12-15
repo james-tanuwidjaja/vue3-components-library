@@ -2,7 +2,7 @@
   <DocPage
     eyebrow="Getting started"
     title="Theming"
-    lead="Theme colors are CSS variables written by createJt() — configurable at install or at runtime."
+    lead="Theme colors are CSS variables written by createJt() &mdash; configurable at install or at runtime."
   >
     <h2>Configure at install</h2>
     <DocCode :code="configCode" lang="typescript" />
@@ -15,7 +15,7 @@
       <code>jt-theme-dark</code>
       class on
       <code>&lt;html&gt;</code>
-      . The ☾/☀︎ button in this site's header does exactly that.
+      . The &#x263E;/&#x2600;&#xFE0E; button in this site's header does exactly that.
     </p>
     <DocCode :code="darkCode" lang="typescript" />
 
@@ -175,19 +175,19 @@ const radiusTokens: ApiRow[] = [
   {
     name: '--radius-jt-sm',
     type: 'length',
-    default: 'base × 0.5',
+    default: 'base \u00d7 0.5',
     description: 'Checkboxes and small inputs.',
   },
   {
     name: '--radius-jt-lg',
     type: 'length',
-    default: 'base × 1.5',
+    default: 'base \u00d7 1.5',
     description: 'Dialogs, popovers and the table frame.',
   },
   {
     name: '--radius-jt-full',
     type: 'length',
-    default: 'base × 1000',
+    default: 'base \u00d7 1000',
     description: 'Pills: buttons, chips, pagination and calendar days.',
   },
 ];

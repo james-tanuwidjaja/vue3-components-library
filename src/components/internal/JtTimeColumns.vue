@@ -36,7 +36,7 @@ const props = defineProps<{
   min?: string;
   max?: string;
   minuteStep?: number;
-  /** Show hours 12, 1–11 with an AM/PM column. */
+  /** Show hours 12, 1-11 with an AM/PM column. */
   hour12?: boolean;
 }>();
 

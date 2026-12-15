@@ -31,7 +31,7 @@ import { JT_DIALOG_KEY } from '@/constants';
 const props = withDefaults(
   defineProps<{
     title?: string;
-    /** Hide the header close (×) button. */
+    /** Hide the header close (x) button. */
     hideClose?: boolean;
     /** Max width (CSS). */
     width?: string;

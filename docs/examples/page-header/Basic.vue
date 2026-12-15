@@ -9,7 +9,7 @@
     >
       <template #subtitle>
         <JtStatusChip color="warning" dot size="sm">Pending approval</JtStatusChip>
-        &nbsp;Acme Ltd · due 31 Dec 2026
+        &nbsp;Acme Ltd &middot; due 31 Dec 2026
       </template>
       <template #actions>
         <JtButton variant="tonal" color="secondary">Download PDF</JtButton>

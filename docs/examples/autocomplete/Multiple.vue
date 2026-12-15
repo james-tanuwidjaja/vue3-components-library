@@ -3,7 +3,7 @@
     <JtAutocomplete
       v-model="reviewers"
       label="Reviewers"
-      placeholder="Add people…"
+      placeholder="Add people&hellip;"
       :items="people"
       item-value="id"
       item-label="name"
@@ -12,7 +12,7 @@
       clearable
     />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      Selected: {{ reviewers.map((person) => person.name).join(', ') || '—' }}
+      Selected: {{ reviewers.map((person) => person.name).join(', ') || '\u2014' }}
     </p>
   </div>
 </template>

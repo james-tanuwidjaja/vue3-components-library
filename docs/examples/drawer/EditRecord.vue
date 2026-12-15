@@ -1,7 +1,7 @@
 <template>
   <div class="doc-row">
     <JtButton @click="edit">Edit customer</JtButton>
-    <span style="font-size: 0.875rem">{{ customer.name }} · {{ customer.email }}</span>
+    <span style="font-size: 0.875rem">{{ customer.name }} &middot; {{ customer.email }}</span>
   </div>
 
   <JtDrawer v-model:open="show" title="Edit customer" :before-close="beforeClose">
@@ -47,7 +47,7 @@ function edit(): void {
   show.value = true;
 }
 
-// Runs for ×, Esc, the dimmed page and Cancel. Saving sets `show` directly, so it isn't asked.
+// Runs for x, Esc, the dimmed page and Cancel. Saving sets `show` directly, so it isn't asked.
 async function beforeClose(): Promise<boolean> {
   if (!dirty.value) return true;
   return confirm('Your changes to this customer will be lost.', {

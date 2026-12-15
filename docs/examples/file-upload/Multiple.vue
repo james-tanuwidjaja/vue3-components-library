@@ -2,7 +2,7 @@
   <div class="doc-stack">
     <JtFileUpload v-model="files" label="Documents" multiple />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      Files: {{ files.map((f) => f.name).join(', ') || '—' }}
+      Files: {{ files.map((f) => f.name).join(', ') || '\u2014' }}
     </p>
   </div>
 </template>

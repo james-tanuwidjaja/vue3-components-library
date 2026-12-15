@@ -14,7 +14,7 @@ function groupThousands(intPart: string, separator: string): string {
 /**
  * Format a number into a money string using the given separators and precision.
  * Example: `formatMoney(1234567.5, { thousands: '.', decimal: ',', precision: 2 })`
- * → `'1.234.567,50'`.
+ * -> `'1.234.567,50'`.
  */
 export function formatMoney(
   value: number | string | null | undefined,

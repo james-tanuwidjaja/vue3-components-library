@@ -399,7 +399,7 @@ interface SearchResults {
 }
 
 function fromHits(hits: MenuSearchHit[]): SearchResults {
-  const paths = new Map(hits.map((hit) => [hit.item, hit.path.join(' › ')]));
+  const paths = new Map(hits.map((hit) => [hit.item, hit.path.join(' \u203a ')]));
   return { items: hits.map((hit) => hit.item), hint: (item) => paths.get(item) || undefined };
 }
 

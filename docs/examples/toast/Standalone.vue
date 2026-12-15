@@ -19,7 +19,7 @@ import { ref } from 'vue';
 import { JtButton, JtToast } from '@james-tanuwidjaja/vue3-components';
 
 const visible = ref(true);
-const lastReason = ref('—');
+const lastReason = ref('\u2014');
 
 function onClose(reason: string): void {
   lastReason.value = reason;

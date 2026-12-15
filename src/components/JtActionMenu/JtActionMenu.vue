@@ -99,7 +99,7 @@ const emit = defineEmits<{
 }>();
 
 defineSlots<{
-  /** Replaces the ⋮ button. Bind `attrs` to your button for its ARIA state. */
+  /** Replaces the three-dot (U+22EE) button. Bind `attrs` to your button for its ARIA state. */
   trigger?: (props: { open: boolean; attrs: Record<string, string | boolean> }) => unknown;
   /** Content of each `items` action; defaults to its label. */
   item?: (props: { action: JtActionMenuAction }) => unknown;

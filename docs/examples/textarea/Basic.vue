@@ -1,6 +1,6 @@
 <template>
   <div class="doc-stack">
-    <JtTextarea v-model="text" label="Description" placeholder="Tell us more…" :rows="4" />
+    <JtTextarea v-model="text" label="Description" placeholder="Tell us more&hellip;" :rows="4" />
   </div>
 </template>
 

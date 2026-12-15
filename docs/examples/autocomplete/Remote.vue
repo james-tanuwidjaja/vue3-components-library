@@ -3,7 +3,7 @@
     <JtAutocomplete
       v-model="customerId"
       label="Customer"
-      placeholder="Type a name…"
+      placeholder="Type a name&hellip;"
       :search="searchCustomers"
       :initial-items="[{ id: 7, name: 'Grace Hopper' }]"
       item-value="id"
@@ -12,10 +12,12 @@
     >
       <template #option="{ item }">
         <strong>{{ (item as Customer).name }}</strong>
-        <span style="color: var(--color-jt-muted)">· {{ (item as Customer).city }}</span>
+        <span style="color: var(--color-jt-muted)">&middot; {{ (item as Customer).city }}</span>
       </template>
     </JtAutocomplete>
-    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">Value: {{ customerId ?? '—' }}</p>
+    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
+      Value: {{ customerId ?? '\u2014' }}
+    </p>
   </div>
 </template>
 

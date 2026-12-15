@@ -2,7 +2,7 @@
 export type JtDrawerSide = 'left' | 'right';
 
 /**
- * Why a `JtDrawer` is closing: its × button (`close`), a click on the dimmed page (`backdrop`),
+ * Why a `JtDrawer` is closing: its x button (`close`), a click on the dimmed page (`backdrop`),
  * the Esc key (`escape`), or the `close()` method and the footer slot's `close` (`api`).
  */
 export type JtDrawerCloseReason = 'close' | 'backdrop' | 'escape' | 'api';

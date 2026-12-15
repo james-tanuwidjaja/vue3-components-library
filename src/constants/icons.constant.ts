@@ -1,6 +1,6 @@
 import type { JtButtonColor, JtEmptyStateType } from '@/types';
 
-/** SVG paths (24×24, stroked) of the icons toasts and confirm dialogs show for each status color. */
+/** SVG paths (24x24, stroked) of the icons toasts and confirm dialogs show for each status color. */
 export const STATUS_ICON_PATHS: Partial<Record<JtButtonColor, string[]>> = {
   success: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', 'm8.5 12.5 2.5 2.5 4.5-5'],
   info: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', 'M12 11v5', 'M12 8h.01'],
@@ -12,7 +12,7 @@ export const STATUS_ICON_PATHS: Partial<Record<JtButtonColor, string[]>> = {
   danger: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', 'M12 7.5v5', 'M12 16h.01'],
 };
 
-/** SVG paths (24×24, stroked) of `JtEmptyState`'s built-in icons. */
+/** SVG paths (24x24, stroked) of `JtEmptyState`'s built-in icons. */
 export const EMPTY_STATE_ICON_PATHS: Record<JtEmptyStateType, string[]> = {
   empty: [
     'M22 12h-6l-2 3h-4l-2-3H2',

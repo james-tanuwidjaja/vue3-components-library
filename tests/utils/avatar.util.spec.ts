@@ -19,8 +19,8 @@ describe('getInitials', () => {
 
   it('skips punctuation and keeps characters outside the basic plane whole', () => {
     expect(getInitials('"Bob" (Robert) Smith')).toBe('BS');
-    expect(getInitials('𝒜da Lovelace')).toBe('𝒜L');
-    expect(getInitials('élodie durand')).toBe('ÉD');
+    expect(getInitials('\u{1d49c}da Lovelace')).toBe('\u{1d49c}L');
+    expect(getInitials('\u00e9lodie durand')).toBe('\u00c9D');
   });
 });
 

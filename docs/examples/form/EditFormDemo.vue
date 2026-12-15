@@ -72,7 +72,7 @@ const status = ref('click "Load data" to fetch the record');
 
 function loadData(): void {
   loading.value = true;
-  status.value = 'loading…';
+  status.value = 'loading\u2026';
   setTimeout(() => {
     const data = { name: 'Alice Smith', email: 'alice@example.com', role: 'editor' };
     // Set initialValues first so isDirty baseline is anchored before model updates.
@@ -81,7 +81,7 @@ function loadData(): void {
     model.email = data.email;
     model.role = data.role;
     loading.value = false;
-    status.value = 'loaded — edit a field to see isDirty';
+    status.value = 'loaded \u2014 edit a field to see isDirty';
   }, 1500);
 }
 
@@ -89,9 +89,9 @@ function onSubmit({ valid }: { valid: boolean }): void {
   if (valid) {
     // Re-anchor baseline so isDirty resets to false after a successful save.
     initialValues.value = { name: model.name, email: model.email, role: model.role };
-    status.value = 'saved ✅';
+    status.value = 'saved \u2705';
   } else {
-    status.value = 'has errors ❌';
+    status.value = 'has errors \u274c';
   }
 }
 </script>

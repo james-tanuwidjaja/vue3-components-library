@@ -11,7 +11,7 @@ import { ref } from 'vue';
 
 import { JtButton, confirm } from '@james-tanuwidjaja/vue3-components';
 
-const result = ref('—');
+const result = ref('\u2014');
 
 async function leave(): Promise<void> {
   const ok = await confirm('Your changes will be lost.', {

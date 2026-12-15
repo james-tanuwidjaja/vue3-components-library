@@ -139,7 +139,7 @@ const apiProps: ApiRow[] = [
   },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button.' },
   { name: 'noDataText', type: 'string', default: "'No results'", description: '' },
-  { name: 'searchingText', type: 'string', default: "'Searching…'", description: '' },
+  { name: 'searchingText', type: 'string', default: "'Searching\u2026'", description: '' },
   {
     name: 'errorText',
     type: 'string',

@@ -66,7 +66,7 @@ const apiProps: ApiRow[] = [
   {
     name: 'value',
     type: 'number | null',
-    description: 'Progress from 0 to max. Leave it out while the length isn’t known.',
+    description: 'Progress from 0 to max. Leave it out while the length isn\u2019t known.',
   },
   { name: 'max', type: 'number', default: '100', description: 'The value that means done.' },
   {
