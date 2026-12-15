@@ -4,7 +4,7 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
-## Unreleased
+## [0.14.0] - 2026-12-15
 
 ### Added
 - **`JtProgress`**: a bar, or a ring with `variant="circular"`, that fills up to `value` out of `max` (100 by default) for uploads, imports and other long tasks. Without a `value` it moves on its own until the task's length is known. `show-value` prints the percentage, and the default slot shows your own text instead, such as "3 of 10 files". Six colors, three sizes or any pixel size; `label` tells screen readers what is in progress.
