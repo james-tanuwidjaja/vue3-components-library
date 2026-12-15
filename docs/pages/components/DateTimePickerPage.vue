@@ -8,7 +8,7 @@
       :component="Basic"
       :source="BasicSrc"
       title="Basic usage"
-      description="Pick a day and time, then press OK to commit. As in the date picker, the month and the year in the heading open a month grid and a year list."
+      description="Pick a day and time, then press OK to commit. Today moves the day to today and keeps the time, also waiting for OK. As in the date picker, the month and the year in the heading open a month grid and a year list."
     />
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>
@@ -41,6 +41,21 @@ const apiProps: ApiRow[] = [
     description: "Return true for a day that can't be picked, e.g. a weekend or a holiday.",
   },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button.' },
+  {
+    name: 'todayButton',
+    type: 'boolean',
+    default: 'true',
+    since: '0.16.0',
+    description:
+      'Show a Today button in the calendar; it sets the day to today, keeps the time and waits for OK. Set false to hide it.',
+  },
+  {
+    name: 'todayLabel',
+    type: 'string',
+    default: "'Today'",
+    since: '0.16.0',
+    description: 'Text of the Today button.',
+  },
   { name: 'rules', type: 'ValidationRule[]', description: 'Validation rules.' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show a skeleton.' },
 ];

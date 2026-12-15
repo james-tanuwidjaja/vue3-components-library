@@ -4,6 +4,11 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- `JtDatePicker` and `JtDateTimePicker` have a Today button under the calendar, so getting back to today's date after paging to an old month is one click. In `JtDatePicker` it picks today and closes; in `JtDateTimePicker` it moves the day to today, keeps the time and waits for OK. It's disabled when `min`, `max` or `disabled-date` rule out today. It shows by default: `:today-button="false"` hides it (or `createJt({ defaults: { JtDatePicker: { todayButton: false } } })` everywhere), and `today-label` changes its text.
+
 ## [0.15.0] - 2026-12-15
 
 ### Added

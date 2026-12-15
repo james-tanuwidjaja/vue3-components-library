@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
 import { isWeekend } from 'date-fns';
 
@@ -45,5 +45,35 @@ describe('JtDateTimePicker', () => {
     button('OK').click();
     await flushPromises();
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([new Date(2030, 1, 14, 8, 30)]);
+  });
+
+  it('Today sets the day to today, keeps the time, and waits for OK', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 15, 14, 30));
+    try {
+      const wrapper = mount(JtDateTimePicker, {
+        props: { modelValue: new Date(2020, 1, 3, 8, 30) },
+        attachTo: document.body,
+      });
+      await wrapper.find('.jt-field__control').trigger('click');
+      button('Today').click();
+      await flushPromises();
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+      expect(document.querySelector('.jt-calendar__title')?.textContent).toContain('December');
+      button('OK').click();
+      await flushPromises();
+      expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([new Date(2026, 11, 15, 8, 30)]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('hides Today with today-button false', async () => {
+    const wrapper = mount(JtDateTimePicker, {
+      props: { todayButton: false },
+      attachTo: document.body,
+    });
+    await wrapper.find('.jt-field__control').trigger('click');
+    expect(document.querySelector('.jt-calendar__today')).toBeNull();
   });
 });
