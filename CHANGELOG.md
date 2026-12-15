@@ -4,7 +4,7 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
-## Unreleased
+## [0.15.0] - 2026-12-15
 
 ### Added
 - `JtDataTable` rows can open a details area under them: give the `#expanded` slot (it gets the `row`) and a click on the row, or on its chevron, opens it. Clicks on buttons, links and fields in the row still do their own thing. `v-model:expanded` holds the open rows' keys, and `single-expand` keeps one open at a time.
