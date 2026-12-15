@@ -21,6 +21,10 @@ When something ships it moves to the [changelog](CHANGELOG.md).
 - `JtSmartTable` batch editing: change several rows, then Save all (through your API too, with errors shown per row) or Discard.
 - `JtSmartTable` revert: put a changed row back to how it was before the edit, after a confirmation dialog so a misclick doesn't lose work.
 
+## Date pickers
+
+- Month and year views: click the month or year in the calendar header to pick a month from a grid, or a year from a scrolling list, instead of paging one month at a time. In `JtDatePicker`, `JtDateTimePicker` and the range pickers, and respecting `min`, `max` and `disabled-date`.
+
 ## Later
 
 - **`JtTreeView`**: nested, expandable lists for hierarchies such as departments or categories.
