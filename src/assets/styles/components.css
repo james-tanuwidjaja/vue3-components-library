@@ -1046,8 +1046,18 @@
     );
   }
 
+  /* No divider at rest; a soft shadow shows only while rows are scrolled under the column. */
   .jt-table__sticky--edge {
-    box-shadow: inset -1px 0 var(--color-jt-border);
+    transition: box-shadow var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-table__wrapper--scrolled-x .jt-table__sticky--edge {
+    box-shadow: 6px 0 8px -6px color-mix(in srgb, var(--color-jt-on-surface) 25%, transparent);
+  }
+
+  /* Dates stay on one line instead of breaking at a hyphen. */
+  .jt-table td.jt-table__cell--nowrap {
+    white-space: nowrap;
   }
 
   .jt-table__footer {
