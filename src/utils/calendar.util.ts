@@ -1,5 +1,6 @@
 import {
   addDays,
+  addMonths,
   differenceInCalendarDays,
   eachDayOfInterval,
   endOfDay,
@@ -131,4 +132,78 @@ export function fitPreset(preset: ResolvedPreset, limits: RangeLimits): FittedPr
   const disabled =
     start > end || days < (limits.minDays ?? 1) || days > (limits.maxDays ?? Infinity);
   return { label, start, end, disabled };
+}
+
+/** Which view a calendar shows: its days, the month grid or the year list. */
+export type CalendarView = 'day' | 'month' | 'year';
+
+/** A month in the month grid or a year in the year list. */
+export interface CalendarPeriod {
+  key: string;
+  /** The first day of the month, or 1 January of the year. */
+  date: Date;
+  label: string;
+  /** Full name, for screen readers: "December 2026", "2026". */
+  name: string;
+  isCurrent: boolean;
+  disabled: boolean;
+}
+
+/** Whether no day of a month can be picked. */
+export function isMonthDisabled(month: Date, limits: DayLimits): boolean {
+  let from = startOfMonth(month);
+  let to = endOfMonth(month);
+  if (limits.min && isAfter(startOfDay(limits.min), from)) from = startOfDay(limits.min);
+  if (limits.max && isBefore(limits.max, to)) to = limits.max;
+  if (isAfter(from, to)) return true;
+  if (!limits.disabledDate) return false;
+  for (let date = from; !isAfter(date, to); date = addDays(date, 1)) {
+    if (!limits.disabledDate(date)) return false;
+  }
+  return true;
+}
+
+/** The twelve months of a year, for a three-column grid. */
+export function yearMonths(year: number, limits: DayLimits, now = new Date()): CalendarPeriod[] {
+  const start = new Date(year, 0, 1);
+  return Array.from({ length: 12 }, (_, i) => {
+    const date = addMonths(start, i);
+    return {
+      key: format(date, 'yyyy-MM'),
+      date,
+      label: format(date, 'MMM'),
+      name: format(date, 'MMMM yyyy'),
+      isCurrent: isSameMonth(date, now),
+      disabled: isMonthDisabled(date, limits),
+    };
+  });
+}
+
+/** Years shown before and after this year when `min` or `max` is not set. */
+export const YEARS_BEFORE = 100;
+export const YEARS_AFTER = 50;
+
+/**
+ * The years for the year list: from the year of `min` to the year of `max`, or 100 years back and
+ * 50 ahead when they aren't set, always including `shown`. Only `min` and `max` disable a year;
+ * the month grid then shows which of its months `disabledDate` leaves.
+ */
+export function yearList(shown: number, limits: DayLimits, now = new Date()): CalendarPeriod[] {
+  const thisYear = now.getFullYear();
+  const minYear = limits.min?.getFullYear();
+  const maxYear = limits.max?.getFullYear();
+  const first = Math.min(minYear ?? thisYear - YEARS_BEFORE, shown);
+  const last = Math.max(maxYear ?? thisYear + YEARS_AFTER, shown);
+  return Array.from({ length: last - first + 1 }, (_, i) => {
+    const year = first + i;
+    return {
+      key: String(year),
+      date: new Date(year, 0, 1),
+      label: String(year),
+      name: String(year),
+      isCurrent: year === thisYear,
+      disabled:
+        (minYear !== undefined && year < minYear) || (maxYear !== undefined && year > maxYear),
+    };
+  });
 }

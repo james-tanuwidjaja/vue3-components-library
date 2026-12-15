@@ -37,7 +37,20 @@ async function open(wrapper: ReturnType<typeof mountPicker>) {
 const panel = () => document.querySelector('[role="dialog"]');
 const day = (date: string) => document.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)!;
 const months = () =>
-  [...document.querySelectorAll('.jt-calendar__title')].map((el) => el.textContent);
+  [...document.querySelectorAll('.jt-calendar__title')].map((el) =>
+    el.textContent?.replace(/\s+/g, ' ').trim(),
+  );
+const titleButton = (label: string) =>
+  [...document.querySelectorAll<HTMLButtonElement>('.jt-calendar__title-button')].find(
+    (el) => el.textContent?.trim() === label,
+  )!;
+const titleButtons = () => [
+  ...document.querySelectorAll<HTMLButtonElement>('.jt-calendar__title-button'),
+];
+const period = (label: string) =>
+  [...document.querySelectorAll<HTMLButtonElement>('.jt-calendar__period')].find(
+    (el) => el.textContent?.trim() === label,
+  )!;
 const inRange = () =>
   [...document.querySelectorAll<HTMLElement>('.jt-range__cell--in button')].map(
     (el) => el.dataset.date,
@@ -292,5 +305,42 @@ describe('JtDateRangePicker', () => {
     await nextTick();
     expect(model).toEqual(record);
     expect(form.isDirty).toBe(false);
+  });
+
+  it('picks a month and a year from a heading, in the place of that month', async () => {
+    const wrapper = mountPicker({ min: '2025-03-15' });
+    await open(wrapper);
+    expect(months()).toEqual(['June 2026', 'July 2026']);
+
+    // The second month's year: the year list, then the month grid of the picked year.
+    await click(titleButtons()[3]!);
+    expect(document.querySelector('.jt-calendar__periods--years')).not.toBeNull();
+    expect(period('2024')).toBeUndefined();
+    await click(period('2025'));
+    expect(period('Feb').disabled).toBe(true);
+    expect(period('Mar').disabled).toBe(false);
+    await click(period('Mar'));
+    // The picked month stays on the right.
+    expect(months()).toEqual(['February 2025', 'March 2025']);
+    expect(day('2025-03-14').disabled).toBe(true);
+
+    // The first month's name: the month grid of its year.
+    await click(titleButtons()[0]!);
+    await click(period('Dec'));
+    expect(months()).toEqual(['December 2025', 'January 2026']);
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+  });
+
+  it('goes back to the days on Esc without closing', async () => {
+    const wrapper = mountPicker();
+    await open(wrapper);
+    await click(titleButton('June'));
+    expect(document.activeElement?.textContent?.trim()).toBe('Jun');
+    await press('ArrowRight');
+    expect(document.activeElement?.textContent?.trim()).toBe('Jul');
+    await press('Escape');
+    expect(panel()).not.toBeNull();
+    expect(months()).toEqual(['June 2026', 'July 2026']);
+    expect(document.activeElement?.textContent?.trim()).toBe('June');
   });
 });

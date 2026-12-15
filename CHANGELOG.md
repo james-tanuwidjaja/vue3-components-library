@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `JtSmartTable` asks before throwing away unsaved input: Cancel, Esc, paging, sorting, filtering, starting another edit, Revert, Discard and an import while a row is being edited, and the browser asks when the tab is closed. `hasUnsavedChanges` and `confirmDiscard()` let you ask the same when closing a drawer or leaving a page.
 - `JtSmartTable` has the `JtDataTable` options for row details (`#expanded`), the Columns menu, sticky header and first column, and server mode.
 - `parseCsv(text)` reads CSV text into rows, the counterpart of `toCsv()`.
+- Date pickers jump to far-off months: click the month or the year in the calendar heading of `JtDatePicker`, `JtDateTimePicker`, `JtDateRangePicker` or `JtDateTimeRangePicker` to pick from a month grid or a scrolling year list (a year then shows its months). Months and years outside `min` and `max`, and months where `disabled-date` blocks every day, can't be picked. The arrow keys move in the grid and Esc goes back to the days.
 
 ### Changed
 - `JtSmartTable` asks before deleting a row (`confirm.danger()`, so the app needs a `<JtDialogProvider />`). Set `delete-mode="undo"` to delete at once with Undo in a toast instead. Its Add button moved into a toolbar above the table, and the Edit and Delete buttons are no longer disabled while another row is being edited (you are asked first if that would lose changes).

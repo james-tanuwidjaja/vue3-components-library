@@ -4,10 +4,6 @@ Components and features planned for `@james-tanuwidjaja/vue3-components`, groupe
 
 When something ships it moves to the [changelog](CHANGELOG.md).
 
-## Date pickers
-
-- Month and year views: click the month or year in the calendar header to pick a month from a grid, or a year from a scrolling list, instead of paging one month at a time. In `JtDatePicker`, `JtDateTimePicker` and the range pickers, and respecting `min`, `max` and `disabled-date`.
-
 ## Later
 
 - **`JtTreeView`**: nested, expandable lists for hierarchies such as departments or categories.
