@@ -5,6 +5,7 @@ import {
   matchesFilter,
   compareValues,
   nextSortDirection,
+  toCsv,
 } from '@/utils/table.util';
 import type { JtTableColumn } from '@/types';
 
@@ -85,5 +86,46 @@ describe('nextSortDirection', () => {
     expect(nextSortDirection(null)).toBe('asc');
     expect(nextSortDirection('asc')).toBe('desc');
     expect(nextSortDirection('desc')).toBe(null);
+  });
+});
+
+describe('toCsv', () => {
+  const cols: JtTableColumn[] = [
+    { key: 'name', label: 'Name' },
+    { key: 'note', label: 'Note, long' },
+    { key: 'active', label: 'Active', type: 'boolean' },
+  ];
+
+  it('writes a header row and the displayed values, CRLF separated', () => {
+    expect(toCsv(cols, [{ name: 'Ann', note: null, active: true }])).toBe(
+      'Name,"Note, long",Active\r\nAnn,,Yes',
+    );
+  });
+
+  it('quotes separators, quotes, line breaks and edge spaces', () => {
+    const csv = toCsv(cols.slice(0, 1), [
+      { name: 'a,b' },
+      { name: 'say "hi"' },
+      { name: 'two\nlines' },
+      { name: ' pad' },
+    ]);
+    expect(csv.split('\r\n').slice(1)).toEqual(['"a,b"', '"say ""hi"""', '"two\nlines"', '" pad"']);
+  });
+
+  it('neutralizes formulas but keeps negative numbers', () => {
+    const csv = toCsv(cols.slice(0, 1), [{ name: '=SUM(A1)' }, { name: '@x' }, { name: '-12.5' }]);
+    expect(csv.split('\r\n').slice(1)).toEqual(["'=SUM(A1)", "'@x", '-12.5']);
+  });
+
+  it('takes a custom separator and the column formatter', () => {
+    const csv = toCsv(
+      [
+        { key: 'a', label: 'A' },
+        { key: 'b', label: 'B', format: (v) => `#${v}` },
+      ],
+      [{ a: 'x;y', b: 1 }],
+      { separator: ';' },
+    );
+    expect(csv).toBe('A;B\r\n"x;y";#1');
   });
 });

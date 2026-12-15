@@ -910,6 +910,146 @@
     white-space: nowrap;
   }
 
+  /* Toolbar above JtDataTable: bulk actions on the left, Columns and Export on the right. */
+  .jt-table__toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0 0.25rem 0.75rem;
+  }
+
+  .jt-table__bulk {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .jt-table__bulk-count {
+    font-weight: 500;
+  }
+
+  .jt-table__tools {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  .jt-table__columns {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .jt-table__column-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .jt-table__check {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    vertical-align: middle;
+    accent-color: var(--color-jt-primary);
+    cursor: pointer;
+  }
+
+  .jt-table th.jt-table__control,
+  .jt-table td.jt-table__control {
+    box-sizing: border-box;
+    width: 3rem;
+    min-width: 3rem;
+    max-width: 3rem;
+    padding: 0;
+    text-align: center;
+  }
+
+  .jt-table__row--expandable {
+    cursor: pointer;
+  }
+
+  .jt-table tbody tr.jt-table__row--selected {
+    background-color: color-mix(in srgb, var(--color-jt-primary) 8%, transparent);
+  }
+
+  .jt-table__expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    border-radius: var(--radius-jt-full);
+    background: transparent;
+    color: var(--color-jt-muted);
+    cursor: pointer;
+  }
+
+  .jt-table__expand:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 7%, transparent);
+  }
+
+  .jt-table__expand svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-table__expand[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+
+  /* An expanded row and its details read as one block. */
+  .jt-table tbody tr.jt-table__row--expanded > td {
+    border-bottom-color: transparent;
+  }
+
+  .jt-table tbody tr.jt-table__details,
+  .jt-table tbody tr.jt-table__details:hover {
+    background-color: color-mix(in srgb, var(--color-jt-surface-muted) 50%, transparent);
+  }
+
+  /* Sticky header: the whole thead sticks, filter row included. */
+  .jt-table__wrapper--sticky thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--color-jt-surface);
+    box-shadow: inset 0 -1px var(--color-jt-border);
+  }
+
+  /* Sticky first column: cells need their own background to cover what scrolls under them. */
+  .jt-table .jt-table__sticky {
+    position: sticky;
+    z-index: 1;
+    background-color: var(--color-jt-surface);
+  }
+
+  .jt-table thead .jt-table__sticky {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--color-jt-surface-muted) 60%, transparent),
+      color-mix(in srgb, var(--color-jt-surface-muted) 60%, transparent)
+    );
+  }
+
+  .jt-table tbody tr:hover > .jt-table__sticky {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--color-jt-on-surface) 3%, transparent),
+      color-mix(in srgb, var(--color-jt-on-surface) 3%, transparent)
+    );
+  }
+
+  .jt-table__sticky--edge {
+    box-shadow: inset -1px 0 var(--color-jt-border);
+  }
+
   .jt-table__footer {
     display: flex;
     align-items: center;

@@ -28,6 +28,7 @@ export {
   applyThemeMode,
 } from './composables';
 export type { UseFieldParams } from './composables/field.composable';
+export type { UseTableDataOptions } from './composables/table.composable';
 
 // Validation rule helpers.
 export {
@@ -60,6 +61,7 @@ export {
   matchesFilter,
   compareValues,
   nextSortDirection,
+  toCsv,
 } from './utils';
 export type { MoneyFormatOptions } from './utils/money.util';
 

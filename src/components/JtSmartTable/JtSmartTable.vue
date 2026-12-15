@@ -217,6 +217,7 @@ const { filters, sort, page, sorted, paged, totalPages, toggleSort, clearFilters
   columns,
   items,
   pageSize,
+  { pagination: () => props.pagination },
 );
 
 // Rows exist but the filters hide them all: "no results" rather than "no data".
@@ -329,6 +330,6 @@ const rangeText = computed(() => {
   const current = Math.min(page.value, totalPages.value);
   const start = (current - 1) * pageSize.value + 1;
   const end = Math.min(start + pageSize.value - 1, total);
-  return `${start}–${end} of ${total}`;
+  return `${start}\u2013${end} of ${total}`;
 });
 </script>
