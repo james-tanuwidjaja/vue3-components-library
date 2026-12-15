@@ -20,7 +20,7 @@
         Discard
       </JtButton>
       <span style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-        dirty: {{ isDirty }} · {{ status }}
+        dirty: {{ isDirty }} &middot; {{ status }}
       </span>
     </div>
   </JtForm>
@@ -43,6 +43,6 @@ const status = ref('not submitted');
 const formRef = ref();
 
 function onSubmit(payload: { valid: boolean }): void {
-  status.value = payload.valid ? 'submitted ✅' : 'has errors ❌';
+  status.value = payload.valid ? 'submitted \u2705' : 'has errors \u274c';
 }
 </script>

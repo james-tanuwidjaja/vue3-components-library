@@ -27,7 +27,7 @@ const apiProps: ApiRow[] = [
   { name: 'text', type: 'string', description: 'Tooltip text (or use the #content slot).' },
   {
     name: 'placement',
-    type: "'top' | 'bottom' | 'left' | 'right' | …",
+    type: "'top' | 'bottom' | 'left' | 'right' | \u2026",
     default: "'top'",
     description: 'Preferred placement.',
   },

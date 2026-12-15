@@ -17,7 +17,7 @@ import type { JtSortDirection } from '@/types';
 /**
  * Sort indicator for table headers: both arrows when unsorted, one arrow when sorted.
  * Drawn as an SVG in `currentColor` instead of text glyphs, because iOS shows the
- * unsorted "↕" character as a color emoji.
+ * unsorted up-down arrow (U+2195) character as a color emoji.
  */
 const props = defineProps<{ direction?: JtSortDirection }>();
 

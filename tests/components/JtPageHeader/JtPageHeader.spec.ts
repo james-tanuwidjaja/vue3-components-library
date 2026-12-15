@@ -89,7 +89,7 @@ describe('JtPageHeader', () => {
       props: { title: 'ignored', breadcrumbs: [{ label: 'A' }] },
       slots: {
         breadcrumbs: '<span class="mine">Crumbs</span>',
-        back: '<button class="my-back">←</button>',
+        back: '<button class="my-back">\u2190</button>',
         title: 'Custom title',
         subtitle: 'Custom subtitle',
         actions: '<button>Save</button>',

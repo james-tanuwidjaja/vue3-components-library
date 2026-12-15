@@ -76,12 +76,12 @@ const props = withDefaults(
      * `false`: the page stays usable, e.g. to pick another row while the drawer shows one.
      */
     modal?: boolean;
-    /** Clicking the dimmed page and pressing Esc don't close it; the × button still does. */
+    /** Clicking the dimmed page and pressing Esc don't close it; the x button still does. */
     persistent?: boolean;
-    /** Hide the header's × button. */
+    /** Hide the header's x button. */
     hideClose?: boolean;
     /**
-     * Called before the drawer closes itself (×, Esc, backdrop or `close()`). Return `false`, or
+     * Called before the drawer closes itself (x, Esc, backdrop or `close()`). Return `false`, or
      * a promise of `false`, to keep it open, e.g. after asking about unsaved changes.
      */
     beforeClose?: JtDrawerBeforeClose;

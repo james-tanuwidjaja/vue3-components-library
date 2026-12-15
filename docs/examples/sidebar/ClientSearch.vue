@@ -38,7 +38,8 @@
       />
     </div>
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      Try “user”, “admin” or “invoice” (a keyword on Billing). Query: {{ query || '—' }}
+      Try &ldquo;user&rdquo;, &ldquo;admin&rdquo; or &ldquo;invoice&rdquo; (a keyword on Billing).
+      Query: {{ query || '\u2014' }}
     </p>
   </div>
 </template>

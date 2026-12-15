@@ -63,7 +63,7 @@
       :component="Upload"
       :source="UploadSrc"
       title="Upload as files are picked"
-      description="Progress, cancel (×) and Retry come built in. Name a file with fail to see an error. The form keeps the ids and waits while anything is uploading."
+      description="Progress, cancel (&times;) and Retry come built in. Name a file with fail to see an error. The form keeps the ids and waits while anything is uploading."
     />
     <DocExample
       :component="FormData"

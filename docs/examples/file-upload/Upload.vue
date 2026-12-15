@@ -11,7 +11,7 @@
       multiple
     />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      Ids to save with the form: {{ ids.join(', ') || '—' }}
+      Ids to save with the form: {{ ids.join(', ') || '\u2014' }}
       <span v-if="busy">(waiting for uploads)</span>
     </p>
   </div>

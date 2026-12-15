@@ -146,7 +146,7 @@ const props = withDefaults(
     debounce: 300,
     minChars: undefined,
     noDataText: 'No results',
-    searchingText: 'Searching…',
+    searchingText: 'Searching\u2026',
     errorText: "Couldn't load results.",
     retryText: 'Try again',
     density: undefined,

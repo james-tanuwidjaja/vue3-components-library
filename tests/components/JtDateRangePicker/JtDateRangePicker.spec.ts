@@ -71,7 +71,7 @@ describe('JtDateRangePicker', () => {
 
     expect(wrapper.props('modelValue')).toEqual({ start: '2026-06-12', end: '2026-07-03' });
     expect(panel()).toBeNull();
-    expect(wrapper.find('[role="combobox"]').text()).toBe('12/06/2026 – 03/07/2026');
+    expect(wrapper.find('[role="combobox"]').text()).toBe('12/06/2026 \u2013 03/07/2026');
     expect(document.activeElement).toBe(wrapper.find('[role="combobox"]').element);
   });
 
@@ -117,7 +117,7 @@ describe('JtDateRangePicker', () => {
       'onUpdate:start': (start: string | null) => wrapper.setProps({ start }),
       'onUpdate:end': (end: string | null) => wrapper.setProps({ end }),
     });
-    expect(wrapper.find('[role="combobox"]').text()).toBe('01/06/2026 – …');
+    expect(wrapper.find('[role="combobox"]').text()).toBe('01/06/2026 \u2013 \u2026');
 
     await open(wrapper);
     await click(day('2026-06-05'));

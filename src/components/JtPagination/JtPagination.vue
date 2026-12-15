@@ -44,7 +44,7 @@ const props = withDefaults(
     pageSizeOptions?: number[];
     /** Label in front of the page size picker. */
     pageSizeLabel?: string;
-    /** Show the "1–10 of 250" text. */
+    /** Show the "1-10 of 250" text. */
     showRange?: boolean;
     disabled?: boolean;
     /** Accessible name of the navigation landmark. */
@@ -81,7 +81,7 @@ const range = computed(() => {
 });
 
 const rangeText = computed(() =>
-  props.total > 0 ? `${range.value.start}–${range.value.end} of ${props.total}` : '0 of 0',
+  props.total > 0 ? `${range.value.start}\u2013${range.value.end} of ${props.total}` : '0 of 0',
 );
 
 // Keep the current page size in the list even when the caller's options leave it out.

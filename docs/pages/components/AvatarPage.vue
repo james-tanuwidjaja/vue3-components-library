@@ -69,12 +69,12 @@ const apiAvatar: ApiRow[] = [
   {
     name: 'name',
     type: 'string',
-    description: 'The person’s name: the initials, the color and what screen readers hear.',
+    description: 'The person\u2019s name: the initials, the color and what screen readers hear.',
   },
   {
     name: 'src',
     type: 'string',
-    description: 'Picture URL. The initials show when it’s missing or fails to load.',
+    description: 'Picture URL. The initials show when it\u2019s missing or fails to load.',
   },
   { name: 'alt', type: 'string', description: 'Text for screen readers in place of name.' },
   {

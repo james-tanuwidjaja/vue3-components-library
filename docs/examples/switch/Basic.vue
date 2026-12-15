@@ -3,7 +3,7 @@
     <JtSwitch v-model="notify" label="Enable notifications" />
     <JtSwitch v-model="beta" label="Join the beta" />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      notify: {{ notify }} · beta: {{ beta }}
+      notify: {{ notify }} &middot; beta: {{ beta }}
     </p>
   </div>
 </template>

@@ -50,7 +50,7 @@ const model = reactive<Record<string, string>>({});
 const status = ref('Scroll: Save stays in view');
 
 function onSubmit({ valid }: { valid: boolean }): void {
-  status.value = valid ? 'Saved ✅' : 'Has errors ❌';
+  status.value = valid ? 'Saved \u2705' : 'Has errors \u274c';
 }
 </script>
 

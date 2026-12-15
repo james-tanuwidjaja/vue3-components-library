@@ -2,7 +2,7 @@
   <DocPage
     eyebrow="Feedback"
     title="Skeleton"
-    lead="The loading placeholder primitive used by every field's loading state — usable on its own."
+    lead="The loading placeholder primitive used by every field's loading state &mdash; usable on its own."
   >
     <DocExample :component="Basic" :source="BasicSrc" title="Variants" />
     <DocApiTable title="Props" :rows="apiProps" />

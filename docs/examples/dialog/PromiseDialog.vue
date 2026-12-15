@@ -11,7 +11,7 @@ import { defineComponent, h, ref } from 'vue';
 
 import { JtButton, JtDialog, openDialog, useDialog } from '@james-tanuwidjaja/vue3-components';
 
-const result = ref('—');
+const result = ref('\u2014');
 
 const ConfirmDialog = defineComponent({
   props: { message: { type: String, default: 'Are you sure?' } },
@@ -38,6 +38,6 @@ const ConfirmDialog = defineComponent({
 
 async function confirmDelete(): Promise<void> {
   const ok = await openDialog<boolean>(ConfirmDialog, { message: 'Delete this item permanently?' });
-  result.value = ok ? 'confirmed ✅' : 'cancelled ❌';
+  result.value = ok ? 'confirmed \u2705' : 'cancelled \u274c';
 }
 </script>

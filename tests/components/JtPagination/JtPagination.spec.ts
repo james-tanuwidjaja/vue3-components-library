@@ -10,7 +10,7 @@ describe('JtPagination', () => {
   it('renders a navigation landmark with the range text', () => {
     const wrapper = mount(JtPagination, { props: { total: 250, page: 3, pageSize: 10 } });
     expect(wrapper.find('nav').attributes('aria-label')).toBe('Pagination');
-    expect(wrapper.find('.jt-pagination-bar__range').text()).toBe('21–30 of 250');
+    expect(wrapper.find('.jt-pagination-bar__range').text()).toBe('21\u201330 of 250');
   });
 
   it('shows 0 of 0 when there are no items, and one page', () => {
@@ -28,7 +28,7 @@ describe('JtPagination', () => {
   it('clamps a page past the end to the last page', () => {
     const wrapper = mount(JtPagination, { props: { total: 25, page: 9, pageSize: 10 } });
     expect(wrapper.find('[aria-current="page"]').text()).toBe('3');
-    expect(wrapper.find('.jt-pagination-bar__range').text()).toBe('21–25 of 25');
+    expect(wrapper.find('.jt-pagination-bar__range').text()).toBe('21\u201325 of 25');
   });
 
   it('emits update:page and change when a page is picked', async () => {

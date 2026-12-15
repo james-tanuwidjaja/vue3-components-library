@@ -3,7 +3,7 @@
     eyebrow="Data"
     title="Action Menu"
     since="0.12.0"
-    lead="A ⋮ button that opens a short list of actions, for row actions in tables and “More” buttons next to a form's main action."
+    lead="A &#x22EE; button that opens a short list of actions, for row actions in tables and &ldquo;More&rdquo; buttons next to a form's main action."
   >
     <p>
       Give the actions as an
@@ -34,7 +34,7 @@
       :component="ChildItems"
       :source="ChildItemsSrc"
       title="Children and a custom trigger"
-      description="JtActionMenuItem children with v-if and rich content, behind your own “More” button. Bind the slot's attrs to it for its ARIA state."
+      description="JtActionMenuItem children with v-if and rich content, behind your own &ldquo;More&rdquo; button. Bind the slot's attrs to it for its ARIA state."
     />
 
     <h2>API</h2>
@@ -81,7 +81,7 @@ const apiProps: ApiRow[] = [
     name: 'size',
     type: "'sm' | 'md'",
     default: "'md'",
-    description: 'Size of the built-in ⋮ button; sm for dense table rows.',
+    description: 'Size of the built-in \u22ee button; sm for dense table rows.',
   },
   {
     name: 'disabled',
@@ -106,7 +106,8 @@ const apiEvents: ApiRow[] = [
   {
     name: '#trigger',
     type: 'slot { open, attrs }',
-    description: 'Replaces the ⋮ button. Bind attrs (aria-haspopup, aria-expanded) to your button.',
+    description:
+      'Replaces the \u22ee button. Bind attrs (aria-haspopup, aria-expanded) to your button.',
   },
   { name: '#item', type: 'slot { action }', description: 'Content of each items action.' },
   { name: '#default', type: 'slot', description: 'JtActionMenuItem children.' },
@@ -141,11 +142,11 @@ const apiAction: ApiRow[] = [
 
 const apiItem: ApiRow[] = [
   {
-    name: 'value · label · icon · color · disabled · divider',
+    name: 'value \u00b7 label \u00b7 icon \u00b7 color \u00b7 disabled \u00b7 divider',
     type: 'props',
     description: 'The same fields as an action.',
   },
   { name: 'click', type: '(event: MouseEvent) => void', description: 'The item was picked.' },
-  { name: '#default · #icon', type: 'slot', description: 'Replace the label or the icon.' },
+  { name: '#default \u00b7 #icon', type: 'slot', description: 'Replace the label or the icon.' },
 ];
 </script>

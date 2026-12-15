@@ -117,7 +117,12 @@ const apiNotify: ApiRow[] = [
     type: 'string',
     description: "Label of an action button, e.g. 'Undo'. Closes the toast with reason 'action'.",
   },
-  { name: 'options.closable', type: 'boolean', default: 'true', description: 'Show the × button.' },
+  {
+    name: 'options.closable',
+    type: 'boolean',
+    default: 'true',
+    description: 'Show the \u00d7 button.',
+  },
   {
     name: 'options.icon',
     type: 'boolean',
@@ -153,7 +158,7 @@ const apiHandle: ApiRow[] = [
     name: 'await handle',
     type: 'Promise<{ reason }>',
     description:
-      "Resolves when the toast closes: 'timeout', 'close' (× button), 'action' or 'dismiss' (from code, or over the provider's max).",
+      "Resolves when the toast closes: 'timeout', 'close' (\u00d7 button), 'action' or 'dismiss' (from code, or over the provider's max).",
   },
   { name: 'id', type: 'number', description: 'The toast id, for closeToast().' },
   { name: 'close()', type: '() => void', description: "Close it now (reason 'dismiss')." },
@@ -197,7 +202,7 @@ const apiToast: ApiRow[] = [
     description: "Milliseconds before it emits close with 'timeout'; 0 never times out.",
   },
   { name: 'action', type: 'string', description: 'Label of an action button.' },
-  { name: 'closable', type: 'boolean', default: 'true', description: 'Show the × button.' },
+  { name: 'closable', type: 'boolean', default: 'true', description: 'Show the \u00d7 button.' },
   { name: 'icon', type: 'boolean', default: 'true', description: 'Show the status icon.' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show a spinner.' },
 ];
@@ -206,7 +211,7 @@ const apiToastEvents: ApiRow[] = [
   {
     name: 'close',
     type: "(reason: 'timeout' | 'close' | 'action') => void",
-    description: 'The timer ran out, or the × or action button was clicked.',
+    description: 'The timer ran out, or the \u00d7 or action button was clicked.',
   },
   { name: '#default', type: 'slot', description: 'Replaces the message.' },
   { name: '#title', type: 'slot', description: 'Replaces the title.' },

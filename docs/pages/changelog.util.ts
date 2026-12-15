@@ -3,7 +3,7 @@
  *
  * Only the subset of Markdown the changelog uses is supported: `## [version] - date` (or
  * `## Unreleased`) release headings, `### Group` headings, `- ` list items, and inline
- * `**bold**`, `` `code` `` and `[text](https://…)` or `[text](/path)` links.
+ * `**bold**`, `` `code` `` and `[text](https://...)` or `[text](/path)` links.
  */
 
 export interface ChangelogGroup {
@@ -28,7 +28,7 @@ function escapeHtml(text: string): string {
 
 /**
  * Render inline Markdown (bold, code, links) to HTML; everything else is escaped. Links must be
- * absolute (`https://…`) or site paths (`/…`).
+ * absolute (`https://...`) or site paths (`/...`).
  */
 export function inlineMarkdown(text: string): string {
   // Code spans are set aside first so their content is never formatted, and so bold text

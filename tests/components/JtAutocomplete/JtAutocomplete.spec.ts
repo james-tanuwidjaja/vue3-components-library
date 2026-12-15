@@ -168,7 +168,7 @@ describe('JtAutocomplete', () => {
       props: { ...base, items: people, multiple: true, modelValue: [1] },
       attachTo: document.body,
     });
-    expect(wrapper.findAll('.jt-chip').map((c) => c.text().replace('×', '').trim())).toEqual([
+    expect(wrapper.findAll('.jt-chip').map((c) => c.text().replace('\u00d7', '').trim())).toEqual([
       'Ada Lovelace',
     ]);
 

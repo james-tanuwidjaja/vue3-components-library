@@ -73,7 +73,7 @@ describe('JtDrawer', () => {
     expect(panel()!.style.width).toBe('40rem');
   });
 
-  it('closes from the × button, the backdrop and Esc, saying why', async () => {
+  it('closes from the \u00d7 button, the backdrop and Esc, saying why', async () => {
     for (const [reason, act] of [
       ['close', () => panel()!.querySelector<HTMLElement>('.jt-drawer__close')!.click()],
       ['backdrop', () => document.querySelector<HTMLElement>('.jt-drawer__overlay')!.click()],
@@ -90,7 +90,7 @@ describe('JtDrawer', () => {
     }
   });
 
-  it('persistent ignores the backdrop and Esc but not the × button', async () => {
+  it('persistent ignores the backdrop and Esc but not the \u00d7 button', async () => {
     const { open } = mountDrawer({ persistent: true });
     await flushPromises();
     document.querySelector<HTMLElement>('.jt-drawer__overlay')!.click();
@@ -238,7 +238,7 @@ describe('JtDrawer', () => {
     expect(isScrollLocked()).toBe(true);
   });
 
-  it('hides the header when there is no title and no × button', async () => {
+  it('hides the header when there is no title and no \u00d7 button', async () => {
     mountDrawer({ title: undefined, hideClose: true }, { default: 'Body' });
     await flushPromises();
     expect(panel()!.querySelector('.jt-drawer__header')).toBeNull();

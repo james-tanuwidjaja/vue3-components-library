@@ -2,7 +2,7 @@
   <DocPage
     eyebrow="Guides"
     title="Layout"
-    lead="JtLayout, JtHeader, and JtSidebar compose an app shell — this very site is built with them."
+    lead="JtLayout, JtHeader, and JtSidebar compose an app shell &mdash; this very site is built with them."
   >
     <p>
       <code>JtLayout</code>
@@ -52,17 +52,17 @@
     <p>
       Collapsed shows icons only (rail); with
       <code>expand-on-hover</code>
-      , hovering the rail expands it over the content to reveal labels. Try the ☰ button in the
-      header.
+      , hovering the rail expands it over the content to reveal labels. Try the &#x2630; button in
+      the header.
     </p>
 
     <h2>Small screens</h2>
     <p>
       Below
       <code>mobile-breakpoint</code>
-      (768px by default) the sidebar becomes a drawer: it starts hidden, the ☰ button slides it in
-      over the content, and tapping outside it, pressing Esc or picking a page closes it. The rail
-      and
+      (768px by default) the sidebar becomes a drawer: it starts hidden, the &#x2630; button slides
+      it in over the content, and tapping outside it, pressing Esc or picking a page closes it. The
+      rail and
       <code>expand-on-hover</code>
       apply only above the breakpoint. Set
       <code>:mobile-breakpoint="0"</code>
@@ -103,13 +103,13 @@ const shellCode = `<!-- Pinned shell: header + sidebar stay put, only the main a
 
   <!-- Static by default; add \`fixed-footer\` on JtLayout to pin it. -->
   <template #footer>
-    <JtFooter>© 2026 Acme · MIT</JtFooter>
+    <JtFooter>\u00a9 2026 Acme \u00b7 MIT</JtFooter>
   </template>
 </JtLayout>`;
 
 const mobileCode = `<!-- Switch to the drawer below 1024px instead of 768px. -->
 <JtLayout :mobile-breakpoint="1024">
-  …
+  \u2026
 </JtLayout>`;
 
 const itemsCode = `const items: JtMenuItem[] = [

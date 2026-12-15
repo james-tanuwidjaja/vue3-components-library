@@ -114,7 +114,7 @@ describe('JtToastProvider / notify', () => {
   it('closes and updates a toast through its handle', async () => {
     const wrapper = mount(JtToastProvider, { attachTo: document.body });
 
-    const handle = notify('Saving…', { duration: 0 });
+    const handle = notify('Saving\u2026', { duration: 0 });
     expect(handle.id).toBeTypeOf('number');
     await nextTick();
 
@@ -150,7 +150,7 @@ describe('JtToastProvider / notify', () => {
 
     let finish!: (value: number) => void;
     const result = notify.promise(new Promise<number>((done) => (finish = done)), {
-      loading: 'Saving…',
+      loading: 'Saving\u2026',
       success: (count) => `Saved ${count} rows`,
       error: 'Failed',
     });
@@ -171,7 +171,7 @@ describe('JtToastProvider / notify', () => {
 
     const failure = new Error('offline');
     const result = notify.promise(() => Promise.reject(failure), {
-      loading: 'Saving…',
+      loading: 'Saving\u2026',
       success: 'Saved',
       error: (reason) => `Couldn't save: ${(reason as Error).message}`,
     });

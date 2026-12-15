@@ -69,7 +69,7 @@ const pick = useDefaults('JtDescriptionList');
 const columns = computed(() => Math.max(1, Math.floor(pick<number>('columns', props.columns, 2))));
 const layout = computed(() => pick<JtDescriptionListLayout>('layout', props.layout, 'vertical'));
 const divided = computed(() => pick<boolean>('divided', props.divided, false));
-const emptyText = computed(() => pick<string>('emptyText', props.emptyText, '—'));
+const emptyText = computed(() => pick<string>('emptyText', props.emptyText, '\u2014'));
 
 const visibleItems = computed(() => props.items.filter((item) => !item.hidden));
 

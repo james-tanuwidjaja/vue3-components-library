@@ -83,7 +83,7 @@ const apiProps: ApiRow[] = [
     description: '{ start, end } as YYYY-MM-DD strings (v-model). null while either is missing.',
   },
   {
-    name: 'start · end',
+    name: 'start \u00b7 end',
     type: 'string | null',
     description: 'The two days on their own (v-model:start and v-model:end).',
   },
@@ -115,7 +115,7 @@ const apiProps: ApiRow[] = [
     description: "Key of the { start, end } object in the form's initialValues.",
   },
   {
-    name: 'startName · endName',
+    name: 'startName \u00b7 endName',
     type: 'string',
     description: "Keys of the two days in the form's initialValues, with v-model:start and :end.",
   },
@@ -126,7 +126,7 @@ const apiProps: ApiRow[] = [
   },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button.' },
   {
-    name: 'label · placeholder · hint · required · errorMessages',
+    name: 'label \u00b7 placeholder \u00b7 hint \u00b7 required \u00b7 errorMessages',
     type: 'props',
     description: 'The same as on the other fields.',
   },

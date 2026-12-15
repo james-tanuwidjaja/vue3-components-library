@@ -8,7 +8,7 @@
     <JtEmptyState
       type="search"
       title="No results"
-      description="Nothing matches “acme ltd”. Check the spelling or try fewer words."
+      description="Nothing matches &ldquo;acme ltd&rdquo;. Check the spelling or try fewer words."
     />
     <JtEmptyState
       type="error"

@@ -77,7 +77,7 @@ const apiProps: ApiRow[] = [
     name: 'showRange',
     type: 'boolean',
     default: 'true',
-    description: 'Show the "1–10 of 250" line.',
+    description: 'Show the "1\u201310 of 250" line.',
   },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable every control.' },
   {
@@ -99,7 +99,7 @@ const apiEvents: ApiRow[] = [
   {
     name: '#range',
     type: '{ start, end, total }',
-    description: 'Replaces the "1–10 of 250" text.',
+    description: 'Replaces the "1\u201310 of 250" text.',
   },
 ];
 </script>

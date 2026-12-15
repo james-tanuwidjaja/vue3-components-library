@@ -123,7 +123,7 @@ const apiEvents: ApiRow[] = [
 ];
 
 const apiSlots: ApiRow[] = [
-  { name: 'default', type: '—', description: 'The JtTabPanel components.' },
+  { name: 'default', type: '\u2014', description: 'The JtTabPanel components.' },
   {
     name: 'tab',
     type: '{ panel, index, active, completed, errorCount }',
@@ -177,7 +177,12 @@ const apiPanel: ApiRow[] = [
     description:
       'Tab icon: an icon-font class or a component. Linear mode shows the step number instead.',
   },
-  { name: 'disabled', type: 'boolean', default: 'false', description: 'The tab can’t be opened.' },
+  {
+    name: 'disabled',
+    type: 'boolean',
+    default: 'false',
+    description: 'The tab can\u2019t be opened.',
+  },
 ];
 
 const apiCss: ApiRow[] = [

@@ -10,7 +10,7 @@
             :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
             @click="toggleDark"
           >
-            {{ dark ? '☀︎' : '☾' }}
+            {{ dark ? '\u2600\ufe0e' : '\u263e' }}
           </button>
           <a
             class="doc-icon-btn"
@@ -57,7 +57,7 @@
           <RouterLink to="/" class="doc-brand">{{ collapsed ? 'Jt' : 'Jt Components' }}</RouterLink>
         </template>
         <template #bottom>
-          <a :href="repoUrl" target="_blank" rel="noopener">GitHub ↗</a>
+          <a :href="repoUrl" target="_blank" rel="noopener">GitHub &#x2197;</a>
         </template>
       </JtSidebar>
     </template>
@@ -69,8 +69,8 @@
     <template #footer>
       <JtFooter>
         <div class="doc-footer">
-          <span>© {{ year }} James Tanuwidjaja · MIT licensed</span>
-          <a :href="repoUrl" target="_blank" rel="noopener">GitHub ↗</a>
+          <span>&copy; {{ year }} James Tanuwidjaja &middot; MIT licensed</span>
+          <a :href="repoUrl" target="_blank" rel="noopener">GitHub &#x2197;</a>
         </div>
       </JtFooter>
     </template>

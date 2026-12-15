@@ -109,7 +109,7 @@ describe('JtToast', () => {
   });
 
   it('starts the timer again when the message changes', async () => {
-    const wrapper = mount(JtToast, { props: { message: 'Saving…', duration: 3000 } });
+    const wrapper = mount(JtToast, { props: { message: 'Saving\u2026', duration: 3000 } });
 
     vi.advanceTimersByTime(2500);
     await wrapper.setProps({ message: 'Saved' });

@@ -11,7 +11,7 @@
       required
       clearable
     />
-    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">Value: {{ time ?? '—' }}</p>
+    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">Value: {{ time ?? '\u2014' }}</p>
   </div>
 </template>
 

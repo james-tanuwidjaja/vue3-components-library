@@ -55,7 +55,7 @@ const props = withDefaults(
     duration?: number;
     /** Label of an action button; clicking it emits `close` with `'action'`. */
     action?: string;
-    /** Show the close (×) button. */
+    /** Show the close (x) button. */
     closable?: boolean;
     /** Show the icon for `success`, `info`, `warning` and `danger`. */
     icon?: boolean;
@@ -134,7 +134,7 @@ function onFocusOut(event: FocusEvent): void {
   setFocused(!!root.value?.contains(event.relatedTarget as Node | null));
 }
 
-// New content gets the full duration again, e.g. "Saving…" turning into "Saved".
+// New content gets the full duration again, e.g. "Saving..." turning into "Saved".
 watch(
   () => [props.message, props.title, props.color, props.duration, props.loading, props.action],
   restart,

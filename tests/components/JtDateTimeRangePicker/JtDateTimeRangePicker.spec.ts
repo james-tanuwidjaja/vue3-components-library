@@ -71,7 +71,9 @@ describe('JtDateTimeRangePicker', () => {
 
     await click(button('OK'));
     expect(wrapper.props('modelValue')).toEqual({ start: at(12), end: at(15, 23, 59) });
-    expect(wrapper.find('[role="combobox"]').text()).toBe('12/06/2026 00:00 – 15/06/2026 23:59');
+    expect(wrapper.find('[role="combobox"]').text()).toBe(
+      '12/06/2026 00:00 \u2013 15/06/2026 23:59',
+    );
     expect(panel()).toBeNull();
   });
 
@@ -179,7 +181,7 @@ describe('JtDateTimeRangePicker', () => {
     const modelValue = { start: at(5, 8), end: at(5, 20, 30) };
     const wrapper = mountPicker({ modelValue, ...props }, global);
     expect(wrapper.find('[role="combobox"]').text()).toBe(
-      '05/06/2026 08:00 AM – 05/06/2026 08:30 PM',
+      '05/06/2026 08:00 AM \u2013 05/06/2026 08:30 PM',
     );
     await open(wrapper);
     expect(time('End').value).toBe('08:30 PM');

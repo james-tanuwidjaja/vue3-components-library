@@ -22,7 +22,7 @@
       :component="PromiseDialog"
       :source="PromiseDialogSrc"
       title="Confirm dialog"
-      description="Click delete, then confirm or cancel — the button resolves the awaited promise."
+      description="Click delete, then confirm or cancel &mdash; the button resolves the awaited promise."
     />
 
     <h2>API</h2>
@@ -67,7 +67,7 @@ const apiDialog: ApiRow[] = [
     name: 'hideClose',
     type: 'boolean',
     default: 'false',
-    description: 'Hide the header × button.',
+    description: 'Hide the header \u00d7 button.',
   },
   { name: 'width', type: 'string', description: 'Max width (CSS).' },
 ];

@@ -13,7 +13,7 @@ export function useJtConfig(): JtResolvedConfig {
 
 /**
  * Returns a `pick` helper that resolves a prop value against the configured defaults:
- * explicit prop → component default → global default → built-in fallback.
+ * explicit prop -> component default -> global default -> built-in fallback.
  *
  * Call it inside a `computed` to stay reactive to config changes.
  */

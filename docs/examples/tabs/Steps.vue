@@ -7,7 +7,7 @@
             v-model="model.username"
             name="username"
             label="Username"
-            hint="Try “admin” to see the server check fail."
+            hint="Try &ldquo;admin&rdquo; to see the server check fail."
             required
             :rules="[required()]"
             :error-messages="usernameError"
@@ -50,7 +50,7 @@
         <dl class="doc-stack" style="margin: 0">
           <div v-for="(value, key) in model" :key="key">
             <dt style="font-size: 0.75rem; color: var(--color-jt-muted)">{{ key }}</dt>
-            <dd style="margin: 0">{{ value || '—' }}</dd>
+            <dd style="margin: 0">{{ value || '\u2014' }}</dd>
           </div>
         </dl>
       </JtTabPanel>
@@ -98,6 +98,6 @@ async function checkStep({ from }: JtTabsStepChange): Promise<boolean> {
 }
 
 function onSubmit({ valid }: { valid: boolean }): void {
-  status.value = valid ? 'account created ✅' : 'has errors ❌';
+  status.value = valid ? 'account created \u2705' : 'has errors \u274c';
 }
 </script>

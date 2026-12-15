@@ -64,7 +64,7 @@ const lines = [
 function onSubmit({ valid }: { valid: boolean }): void {
   // Open the folded section when its fields have errors, so they can be seen.
   if (!valid && !model.street) addressOpen.value = true;
-  status.value = valid ? 'saved ✅' : 'has errors ❌';
+  status.value = valid ? 'saved \u2705' : 'has errors \u274c';
 }
 </script>
 

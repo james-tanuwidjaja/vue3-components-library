@@ -18,7 +18,7 @@
     </div>
     <p class="doc-row" style="gap: 0.5rem; margin: 0; color: var(--color-jt-muted)">
       <JtSpinner size="sm" label="" />
-      Saving draft…
+      Saving draft&hellip;
     </p>
   </div>
 </template>

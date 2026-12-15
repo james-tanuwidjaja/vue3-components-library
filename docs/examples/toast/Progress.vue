@@ -22,7 +22,7 @@ function save(): Promise<number> {
 async function saveWithPromise(): Promise<void> {
   try {
     await notify.promise(save, {
-      loading: 'Saving…',
+      loading: 'Saving\u2026',
       success: (rows) => `Saved ${rows} rows`,
       error: (error) => `Couldn't save: ${(error as Error).message}`,
     });
@@ -32,7 +32,7 @@ async function saveWithPromise(): Promise<void> {
 }
 
 async function saveWithHandle(): Promise<void> {
-  const toast = notify('Saving…', { loading: true, duration: 0 });
+  const toast = notify('Saving\u2026', { loading: true, duration: 0 });
   try {
     await save();
     toast.update({ message: 'Saved', color: 'success', loading: false, duration: 3000 });

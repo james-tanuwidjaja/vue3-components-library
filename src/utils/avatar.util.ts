@@ -2,8 +2,8 @@
 export const AVATAR_HUES = 8;
 
 /**
- * Initials for a name: the first letter of the first and last words (`'Ada Lovelace'` → `'AL'`),
- * or of the only word (`'Ada'` → `'A'`). Brackets and punctuation are skipped, and letters
+ * Initials for a name: the first letter of the first and last words (`'Ada Lovelace'` -> `'AL'`),
+ * or of the only word (`'Ada'` -> `'A'`). Brackets and punctuation are skipped, and letters
  * outside the basic plane (emoji, some scripts) are kept whole.
  */
 export function getInitials(name: string | undefined | null): string {

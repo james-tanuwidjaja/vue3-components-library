@@ -3,7 +3,7 @@
     <JtTimePicker v-model="start" label="Shift starts" placeholder="Type 0830 or pick" clearable />
     <JtTimePicker v-model="end" label="Shift ends" display-format="hh:mm a" clearable />
     <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
-      Values: {{ start ?? '—' }} · {{ end ?? '—' }}
+      Values: {{ start ?? '\u2014' }} &middot; {{ end ?? '\u2014' }}
     </p>
   </div>
 </template>

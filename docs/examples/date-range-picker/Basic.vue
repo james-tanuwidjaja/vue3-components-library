@@ -1,7 +1,9 @@
 <template>
   <div class="doc-stack">
     <JtDateRangePicker v-model="period" label="Period" placeholder="Pick two days" clearable />
-    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">Value: {{ period ?? '—' }}</p>
+    <p style="font-size: 0.8125rem; color: var(--color-jt-muted)">
+      Value: {{ period ?? '\u2014' }}
+    </p>
   </div>
 </template>
 

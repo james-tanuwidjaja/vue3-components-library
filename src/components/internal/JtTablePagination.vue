@@ -10,7 +10,7 @@
     </button>
 
     <template v-for="(item, index) in pages" :key="index">
-      <span v-if="item === '...'" class="jt-pagination__ellipsis">…</span>
+      <span v-if="item === '...'" class="jt-pagination__ellipsis">&hellip;</span>
       <button
         v-else
         type="button"

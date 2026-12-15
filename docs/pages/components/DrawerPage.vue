@@ -9,7 +9,7 @@
       Bind it with
       <code>v-model:open</code>
       . It is teleported to the body, so it can live next to the list it belongs to. By default it
-      is modal: the page is dimmed and doesn't scroll, Tab stays inside the drawer, and the ×
+      is modal: the page is dimmed and doesn't scroll, Tab stays inside the drawer, and the &times;
       button, Esc or a click on the dimmed page close it. Focus moves into the drawer when it opens
       and goes back to the button that opened it when it closes.
     </p>
@@ -86,9 +86,9 @@ const apiProps: ApiRow[] = [
     name: 'persistent',
     type: 'boolean',
     default: 'false',
-    description: "Clicking the dimmed page and Esc don't close it; the × button still does.",
+    description: "Clicking the dimmed page and Esc don't close it; the \u00d7 button still does.",
   },
-  { name: 'hideClose', type: 'boolean', default: 'false', description: 'Hide the × button.' },
+  { name: 'hideClose', type: 'boolean', default: 'false', description: 'Hide the \u00d7 button.' },
   {
     name: 'beforeClose',
     type: '(reason) => boolean | Promise<boolean>',
@@ -116,7 +116,7 @@ const apiSlots: ApiRow[] = [
   {
     name: '#actions',
     type: '{ close }',
-    description: 'Buttons or a JtActionMenu in the header, next to ×.',
+    description: 'Buttons or a JtActionMenu in the header, next to \u00d7.',
   },
   {
     name: '#footer',

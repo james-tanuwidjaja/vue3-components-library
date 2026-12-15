@@ -80,6 +80,6 @@ const tab = ref('personal');
 const status = ref('not submitted');
 
 function onSubmit({ valid }: { valid: boolean }): void {
-  status.value = valid ? 'saved ✅' : 'fix the tabs marked in red ❌';
+  status.value = valid ? 'saved \u2705' : 'fix the tabs marked in red \u274c';
 }
 </script>
