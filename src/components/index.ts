@@ -45,3 +45,5 @@ export { default as JtProgress } from './JtProgress/JtProgress.vue';
 export { default as JtSpinner } from './JtSpinner/JtSpinner.vue';
 export { default as JtPagination } from './JtPagination/JtPagination.vue';
 export { default as JtInfiniteScroll } from './JtInfiniteScroll/JtInfiniteScroll.vue';
+export { default as JtAutocomplete } from './JtAutocomplete/JtAutocomplete.vue';
+export { default as JtFileUpload } from './JtFileUpload/JtFileUpload.vue';

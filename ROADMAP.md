@@ -4,13 +4,6 @@ Components and features planned for `@james-tanuwidjaja/vue3-components`, groupe
 
 When something ships it moves to the [changelog](CHANGELOG.md).
 
-## Next
-
-Inputs and views that larger forms and detail pages need.
-
-- **`JtAutocomplete`**: search-as-you-type with options loaded from your API, for picking a person, customer or product from a long list.
-- **`JtFileUpload`**: drag and drop or browse, with file type and size rules, upload progress and a list of attached files.
-
 ## Data table
 
 - Row selection with bulk actions.

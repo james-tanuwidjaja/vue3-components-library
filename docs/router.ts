@@ -41,6 +41,18 @@ export const nav: DocNavSection[] = [
       { label: 'Number Field', to: '/components/number-field', icon: 'mdi mdi-numeric' },
       { label: 'Money Field', to: '/components/money-field', icon: 'mdi mdi-currency-usd' },
       { label: 'Select', to: '/components/select', icon: 'mdi mdi-menu-down-outline' },
+      {
+        label: 'Autocomplete',
+        to: '/components/autocomplete',
+        icon: 'mdi mdi-magnify',
+        since: '0.14.0',
+      },
+      {
+        label: 'File Upload',
+        to: '/components/file-upload',
+        icon: 'mdi mdi-paperclip',
+        since: '0.14.0',
+      },
     ],
   },
   {
@@ -215,6 +227,14 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('./pages/components/MoneyFieldPage.vue'),
   },
   { path: '/components/select', component: () => import('./pages/components/SelectPage.vue') },
+  {
+    path: '/components/autocomplete',
+    component: () => import('./pages/components/AutocompletePage.vue'),
+  },
+  {
+    path: '/components/file-upload',
+    component: () => import('./pages/components/FileUploadPage.vue'),
+  },
   { path: '/components/checkbox', component: () => import('./pages/components/CheckboxPage.vue') },
   { path: '/components/switch', component: () => import('./pages/components/SwitchPage.vue') },
   {

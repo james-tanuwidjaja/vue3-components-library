@@ -9,6 +9,7 @@ import vm from 'node:vm';
 import { defineComponent, h, onMounted, type Component } from 'vue';
 
 import JtActionMenu from '@/components/JtActionMenu/JtActionMenu.vue';
+import JtAutocomplete from '@/components/JtAutocomplete/JtAutocomplete.vue';
 import JtDataTable from '@/components/JtDataTable/JtDataTable.vue';
 import JtDatePicker from '@/components/JtDatePicker/JtDatePicker.vue';
 import JtDateRangePicker from '@/components/JtDateRangePicker/JtDateRangePicker.vue';
@@ -150,6 +151,17 @@ const click = (selector: string) => async (wrapper: VueWrapper) => {
 };
 
 const cases: Case[] = [
+  {
+    name: 'JtAutocomplete (open, search pending)',
+    component: JtAutocomplete,
+    props: { search: async () => ['a', 'b'] },
+    open: async (wrapper) => {
+      const input = wrapper.find('input');
+      await input.trigger('focus');
+      await input.setValue('a');
+      await flushPromises();
+    },
+  },
   {
     name: 'JtSelect (open)',
     component: JtSelect,
