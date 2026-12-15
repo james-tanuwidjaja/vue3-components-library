@@ -123,24 +123,73 @@ export interface JtSmartTableBatchError {
   message?: string;
 }
 
-/** A CSV line that `JtSmartTable` did not import, and why. */
+/** A CSV line or imported row that `JtSmartTable` did not import, and why. */
 export interface JtImportIssue {
-  /** Line number in the file (the header is line 1). */
+  /**
+   * Line number in the file (the header is line 1). For rows passed to `importRows()`, their
+   * position in the array, counting from 1.
+   */
   line: number;
   message: string;
 }
 
-/** The outcome of a `JtSmartTable` CSV import. */
+/** The outcome of a `JtSmartTable` import. */
 export interface JtImportResult {
   /** Rows added as unsaved new rows. */
   added: number;
-  /** Existing rows replaced by imported rows with the same key (unsaved until Save all). */
+  /** Existing rows changed by imported rows with the same key (unsaved until Save all). */
   updated: number;
   /** Lines that were skipped. */
   issues: JtImportIssue[];
-  /** `true` when the user cancelled (unsaved edit kept, or replacing rows declined). */
+  /** `true` when the user cancelled (unsaved edit kept, or updating rows declined). */
   cancelled: boolean;
 }
+
+/**
+ * How `JtSmartTable` matches imported rows to its rows by `item-key`:
+ * - `'upsert'`: a row with the key of an existing row updates it; the others are added.
+ * - `'add'`: every row is added as a new row (a key that is already taken is dropped).
+ * - `'update'`: only rows with the key of an existing row are imported; the others are skipped.
+ *
+ * An update changes only the columns the imported row has; the other columns keep their values.
+ */
+export type JtImportMode = 'upsert' | 'add' | 'update';
+
+/** Options for `JtSmartTable`'s `importRows()` and the `apply()` of an import handler. */
+export interface JtImportOptions {
+  /** Defaults to the table's `import-mode`. */
+  mode?: JtImportMode;
+  /** Ask before updating existing rows. Defaults to `true`. */
+  confirm?: boolean;
+}
+
+/** What a `JtSmartTable` import handler gets beside the rows read from the file. */
+export interface JtImportContext<T = any> {
+  /** The file, or the text passed to `importCsv()`. */
+  source: string | Blob;
+  /** Lines that could not be read (a value of the wrong type). They are not in `rows`. */
+  issues: JtImportIssue[];
+  /** The line number in the file of each row, at the same positions as `rows`. */
+  lines: number[];
+  /** The table's `import-mode`. */
+  mode: JtImportMode;
+  /**
+   * Run the built-in import: check the rows against the column rules, match them by key and keep
+   * them as unsaved changes. Pass other rows (such as changed copies) or leave it out for the rows
+   * that were read; the reading issues are listed with the result.
+   */
+  apply: (rows?: Partial<T>[], options?: JtImportOptions) => Promise<JtImportResult>;
+}
+
+/**
+ * Takes over a `JtSmartTable` import: gets the rows read from the CSV (only the columns in the
+ * file, with their values typed, not yet checked against the rules) instead of the table
+ * importing them. Call `context.apply()` to use the built-in import, or save them yourself.
+ */
+export type JtImportHandler<T = any> = (
+  rows: Partial<T>[],
+  context: JtImportContext<T>,
+) => void | Promise<void>;
 
 /** How `JtSmartTable` deletes: ask first (`'confirm'`), or delete at once with Undo in a toast. */
 export type JtSmartTableDeleteMode = 'confirm' | 'undo';

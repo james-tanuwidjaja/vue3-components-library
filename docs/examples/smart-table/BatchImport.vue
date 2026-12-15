@@ -13,8 +13,9 @@
   />
   <p class="note">
     Edit, add or delete a few rows, then Save all or Discard. Export CSV, change the file and import
-    it back: rows with an existing id replace those rows, the others are added, and lines that fail
-    a rule are listed. A quantity under 0 fails on the server.
+    it back: rows with an existing id update those rows (columns left out of the file keep their
+    values), the others are added, and lines that fail a rule are listed. A quantity under 0 fails
+    on the server.
   </p>
 </template>
 
