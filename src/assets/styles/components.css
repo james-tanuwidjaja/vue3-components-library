@@ -634,6 +634,12 @@
     cursor: not-allowed;
   }
 
+  .jt-calendar__today {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
   .jt-calendar__footer {
     display: flex;
     justify-content: flex-end;

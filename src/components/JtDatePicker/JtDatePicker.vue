@@ -51,6 +51,8 @@
         :min="minDate"
         :max="maxDate"
         :disabled-date="disabledDate"
+        :today-button="showToday"
+        :today-label="todayText"
         @update:model-value="onSelect"
       />
     </JtPopover>
@@ -84,6 +86,10 @@ const props = withDefaults(
     hint?: string;
     name?: string;
     clearable?: boolean;
+    /** Show a Today button in the calendar. On by default; `false` hides it. */
+    todayButton?: boolean;
+    /** Text of the Today button. */
+    todayLabel?: string;
     rules?: ValidationRule<string | null>[];
     errorMessages?: string;
     required?: boolean;
@@ -94,6 +100,7 @@ const props = withDefaults(
   {
     modelValue: null,
     density: undefined,
+    todayButton: undefined,
   },
 );
 
@@ -106,6 +113,8 @@ const inputId = useId();
 const config = useJtConfig();
 const pick = useDefaults('JtDatePicker');
 const density = computed(() => pick<JtDensity>('density', props.density, 'comfortable'));
+const showToday = computed(() => pick<boolean>('todayButton', props.todayButton, true));
+const todayText = computed(() => pick<string>('todayLabel', props.todayLabel, 'Today'));
 const displayFormat = computed(() => props.displayFormat ?? config.locale.dateFormat);
 
 const open = ref(false);

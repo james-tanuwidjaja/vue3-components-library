@@ -42,14 +42,21 @@
       </button>
     </div>
 
+    <div v-if="todayButton" class="jt-calendar__today">
+      <JtButton size="sm" variant="text" :disabled="todayDisabled" @click="selectToday">
+        {{ todayLabel }}
+      </JtButton>
+    </div>
+
     <slot name="footer" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import { addMonths, isSameDay } from 'date-fns';
+import { addMonths, isSameDay, startOfDay } from 'date-fns';
 
+import JtButton from '../JtButton/JtButton.vue';
 import JtCalendarTitle from './JtCalendarTitle.vue';
 import JtMonthYearViews from './JtMonthYearViews.vue';
 import { isDayDisabled, monthDays, weekdayLabels } from '@/utils';
@@ -61,6 +68,9 @@ const props = defineProps<{
   min?: Date;
   max?: Date;
   disabledDate?: JtDisabledDate;
+  /** Show a button under the days that picks today and brings the view back to it. */
+  todayButton?: boolean;
+  todayLabel?: string;
 }>();
 
 const emit = defineEmits<{ 'update:modelValue': [value: Date] }>();
@@ -111,5 +121,17 @@ function nextMonth(): void {
 function select(date: Date): void {
   if (isDayDisabled(date, props)) return;
   emit('update:modelValue', date);
+}
+
+// The calendar is mounted each time the popup opens, so "today" is fresh there.
+const todayDisabled = computed(() => isDayDisabled(startOfDay(new Date()), props));
+
+/** Pick today, and bring the days of its month back into view (also from the month or year view). */
+function selectToday(): void {
+  const today = startOfDay(new Date());
+  if (isDayDisabled(today, props)) return;
+  view.value = 'day';
+  viewDate.value = today;
+  emit('update:modelValue', today);
 }
 </script>
