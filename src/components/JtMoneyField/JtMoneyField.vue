@@ -9,7 +9,7 @@
   >
     <div class="jt-field__control" :class="controlClasses">
       <slot name="prepend">
-        <span v-if="prefix" class="jt-field__placeholder">{{ prefix }}</span>
+        <span v-if="prefixText" class="jt-field__placeholder">{{ prefixText }}</span>
       </slot>
       <input
         :id="inputId"
@@ -45,7 +45,7 @@ const props = withDefaults(
     placeholder?: string;
     hint?: string;
     name?: string;
-    /** Optional leading symbol, e.g. '$' or 'Rp'. */
+    /** Optional leading symbol, e.g. '$' or 'Rp'. Defaults to the plugin locale's `symbol`. */
     prefix?: string;
     /** Thousands separator. Defaults to the plugin locale ('.'). */
     thousands?: string;
@@ -79,6 +79,8 @@ const separators = computed(() => ({
   decimal: props.decimal ?? config.locale.money.decimal,
   precision: props.precision ?? config.locale.money.precision,
 }));
+
+const prefixText = computed(() => props.prefix ?? (config.locale.money.symbol?.trim() || ''));
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

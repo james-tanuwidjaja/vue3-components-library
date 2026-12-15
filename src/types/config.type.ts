@@ -38,6 +38,11 @@ export interface JtThemeOptions {
 }
 
 export interface JtMoneyOptions {
+  /**
+   * Text shown before an amount in money table columns and as the `JtMoneyField` prefix, e.g.
+   * `'Rp '` or `'$'` (include a trailing space if you want one). Defaults to `''`.
+   */
+  symbol?: string;
   /** Thousands separator. Defaults to `'.'`. */
   thousands?: string;
   /** Decimal separator. Defaults to `','`. */

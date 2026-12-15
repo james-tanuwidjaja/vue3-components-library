@@ -170,7 +170,10 @@
                   :style="i === 0 ? firstColumnStyle : undefined"
                   :class="[
                     i === 0 ? firstColumnClass : undefined,
-                    { 'jt-table__cell--nowrap': column.type === 'date' },
+                    {
+                      'jt-table__cell--nowrap': column.type === 'date',
+                      'jt-table__cell--money': column.type === 'money',
+                    },
                   ]"
                 >
                   <slot
@@ -187,7 +190,7 @@
                       :column="column"
                       :index="index"
                     >
-                      {{ formatCellValue(row[column.key], column, row) }}
+                      {{ cellText(row, column) }}
                     </slot>
                   </slot>
                 </td>
@@ -229,7 +232,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, toRef, watch } from 'vue';
+import { computed, toRef } from 'vue';
 
 import JtButton from '../JtButton/JtButton.vue';
 import JtSkeleton from '../JtSkeleton/JtSkeleton.vue';
@@ -237,7 +240,17 @@ import JtPopover from '../internal/JtPopover.vue';
 import JtSortIcon from '../internal/JtSortIcon.vue';
 import JtTableFilterCell from '../internal/JtTableFilterCell.vue';
 import JtTablePagination from '../internal/JtTablePagination.vue';
-import { useTableData } from '@/composables';
+import {
+  isPlainRowClick,
+  rangeLabel,
+  useColumnToggle,
+  useJtConfig,
+  useRowDetails,
+  useRowSelection,
+  useServerOptions,
+  useStickyColumns,
+  useTableData,
+} from '@/composables';
 import { downloadCsv, formatCellValue, toCsv } from '@/utils';
 import type {
   JtRowKey,
@@ -345,6 +358,7 @@ const slots = defineSlots<
   } & Record<string, ((props: CellSlotProps) => any) | undefined>
 >();
 
+const config = useJtConfig();
 const columns = toRef(props, 'columns');
 const items = toRef(props, 'items');
 const pageSize = toRef(props, 'pageSize');
@@ -361,24 +375,12 @@ const controlCount = computed(() => Number(props.selectable) + Number(expandable
 
 // ---- Columns ----------------------------------------------------------------------------------
 
-const columnsOpen = ref(false);
-const isHidden = (key: string): boolean => hiddenColumns.value.includes(key);
-const visibleColumns = computed(() => columns.value.filter((c) => !isHidden(c.key)));
-
-function toggleColumn(key: string): void {
-  hiddenColumns.value = isHidden(key)
-    ? hiddenColumns.value.filter((k) => k !== key)
-    : [...hiddenColumns.value, key];
-}
-
-// A hidden column's filter would still hide rows without showing why, so it is cleared.
-watch(
-  hiddenColumns,
-  (keys) => {
-    for (const key of keys) if (key in filters) delete filters[key];
-  },
-  { immediate: true },
-);
+const {
+  open: columnsOpen,
+  isHidden,
+  visibleColumns,
+  toggleColumn,
+} = useColumnToggle(columns, hiddenColumns, filters);
 
 const showFilters = computed(
   () => props.filterable && visibleColumns.value.some((c) => c.filterable !== false),
@@ -392,30 +394,8 @@ const showToolbar = computed(
 
 // ---- Sticky columns ---------------------------------------------------------------------------
 
-// The checkbox and chevron columns are this wide, so the first data column knows its offset.
-const CONTROL_WIDTH = 3;
-
-function controlAttrs(position: number) {
-  return {
-    class: ['jt-table__control', { 'jt-table__sticky': props.stickyFirstColumn }],
-    style: props.stickyFirstColumn ? { left: `${position * CONTROL_WIDTH}rem` } : undefined,
-  };
-}
-
-const firstColumnClass = computed(() =>
-  props.stickyFirstColumn ? 'jt-table__sticky jt-table__sticky--edge' : undefined,
-);
-const firstColumnStyle = computed(() =>
-  props.stickyFirstColumn ? { left: `${controlCount.value * CONTROL_WIDTH}rem` } : undefined,
-);
-
-// The sticky column shows its edge shadow only once rows scroll under it.
-const scrolledX = ref(false);
-
-function onWrapperScroll(event: Event): void {
-  if (!props.stickyFirstColumn) return;
-  scrolledX.value = (event.target as HTMLElement).scrollLeft > 0;
-}
+const { controlAttrs, firstColumnClass, firstColumnStyle, scrolledX, onWrapperScroll } =
+  useStickyColumns(() => props.stickyFirstColumn, controlCount);
 
 // ---- Rows -------------------------------------------------------------------------------------
 
@@ -446,110 +426,56 @@ function ariaSort(key: string) {
   return direction ? (direction === 'asc' ? 'ascending' : 'descending') : undefined;
 }
 
+function cellText(row: any, column: JtTableColumn): string {
+  return formatCellValue(row[column.key], column, row, config.locale.money);
+}
+
 // ---- Selection --------------------------------------------------------------------------------
 
-const selectedSet = computed(() => new Set(selected.value));
-const isSelected = (row: any): boolean => selectedSet.value.has(keyOf(row));
-
 /** Every filtered row (all pages); in server mode, the rows of the loaded page. */
-const selectableKeys = computed(() => sorted.value.map(keyOf));
-const allSelected = computed(
-  () =>
-    selectableKeys.value.length > 0 && selectableKeys.value.every((k) => selectedSet.value.has(k)),
-);
-const someSelected = computed(() => selectableKeys.value.some((k) => selectedSet.value.has(k)));
+const {
+  isSelected,
+  selectableKeys,
+  allSelected,
+  someSelected,
+  toggleSelected,
+  toggleAll,
+  clearSelection,
+  selectedRows,
+} = useRowSelection(sorted, selected, keyOf);
 
-function toggleSelected(row: any): void {
-  const key = keyOf(row);
-  selected.value = selectedSet.value.has(key)
-    ? selected.value.filter((k) => k !== key)
-    : [...selected.value, key];
-}
-
-function toggleAll(): void {
-  if (allSelected.value) {
-    const keys = new Set(selectableKeys.value);
-    selected.value = selected.value.filter((k) => !keys.has(k));
-  } else {
-    selected.value = [
-      ...selected.value,
-      ...selectableKeys.value.filter((k) => !selectedSet.value.has(k)),
-    ];
-  }
-}
-
-function clearSelection(): void {
-  selected.value = [];
-}
-
-/** The selected rows that are in `items`, in table order. */
-const selectedRows = computed(() => sorted.value.filter(isSelected));
 const selectedCountText = computed(() =>
   props.selectedText.replace('{count}', String(selected.value.length)),
 );
 
 // ---- Row details ------------------------------------------------------------------------------
 
-const isExpanded = (row: any): boolean => expanded.value.includes(keyOf(row));
-
-function toggleExpanded(row: any): void {
-  const key = keyOf(row);
-  if (isExpanded(row)) expanded.value = expanded.value.filter((k) => k !== key);
-  else expanded.value = props.singleExpand ? [key] : [...expanded.value, key];
-}
-
-// Clicks on controls inside the row (buttons, links, fields, the checkbox) keep their own meaning.
-const INTERACTIVE = 'a, button, input, select, textarea, label, [role="button"], [tabindex]';
+const { isExpanded, toggleExpanded } = useRowDetails(expanded, keyOf, () => props.singleExpand);
 
 function onRowClick(event: MouseEvent, row: any): void {
-  if (!expandable.value) return;
-  const control = (event.target as Element | null)?.closest(INTERACTIVE);
-  if (control && (event.currentTarget as Element).contains(control)) return;
-  // Selecting text in a cell is not a click on the row.
-  if (window.getSelection?.()?.toString()) return;
+  if (!expandable.value || !isPlainRowClick(event)) return;
   toggleExpanded(row);
 }
 
 // ---- Server mode ------------------------------------------------------------------------------
 
-let timer: ReturnType<typeof setTimeout> | undefined;
-let debouncing = false;
-
-function emitOptions(): void {
-  timer = undefined;
-  debouncing = false;
-  emit('update:options', {
-    page: page.value,
-    pageSize: pageSize.value,
-    sort: { ...sort.value },
-    filters: { ...filters },
-  });
-}
-
-/** Emit once for changes made together; a filter change waits for `filterDebounce`. */
-function schedule(debounce: boolean): void {
-  if (!props.server) return;
-  // A page reset caused by a filter change waits for the filter's debounce.
-  if (!debounce && debouncing) return;
-  clearTimeout(timer);
-  debouncing = debounce;
-  timer = setTimeout(emitOptions, debounce ? props.filterDebounce : 0);
-}
-
-watch([page, sort, pageSize], () => schedule(false));
-watch(filters, () => schedule(true));
-onMounted(() => schedule(false));
-onBeforeUnmount(() => clearTimeout(timer));
+useServerOptions(
+  { page, pageSize, sort, filters },
+  () => props.server,
+  () => props.filterDebounce,
+  (options) => emit('update:options', options),
+);
 
 // ---- Footer and export ------------------------------------------------------------------------
 
-const rangeText = computed(() => {
-  if (total.value === 0 || paged.value.length === 0) return `0 of ${total.value}`;
-  const current = Math.min(page.value, totalPages.value);
-  const start = (current - 1) * pageSize.value + 1;
-  const end = Math.min(start + paged.value.length - 1, total.value);
-  return `${start}\u2013${end} of ${total.value}`;
-});
+const rangeText = computed(() =>
+  rangeLabel(
+    Math.min(page.value, totalPages.value),
+    pageSize.value,
+    paged.value.length,
+    total.value,
+  ),
+);
 
 /**
  * Build a CSV of the visible columns with their displayed values and download it. `rows: 'all'`
@@ -558,7 +484,7 @@ const rangeText = computed(() => {
  */
 function exportCsv(options: JtTableExportOptions = {}): string {
   const rows = options.rows === 'selected' ? selectedRows.value : sorted.value;
-  const csv = toCsv(visibleColumns.value, rows);
+  const csv = toCsv(visibleColumns.value, rows, { money: config.locale.money });
   if (options.download !== false) downloadCsv(csv, options.filename ?? props.exportFilename);
   return csv;
 }

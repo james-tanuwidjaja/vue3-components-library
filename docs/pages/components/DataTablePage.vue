@@ -65,6 +65,13 @@
       since="0.15.0"
       description="column-toggle adds a Columns menu (bound with v-model:hidden-columns, so you can save the choice) and exportable an Export CSV button for the visible columns of the filtered rows. sticky-header with max-height keeps the header in view; sticky-first-column keeps the first column in view while scrolling sideways."
     />
+    <DocExample
+      :component="MoneyColumns"
+      :source="MoneyColumnsSrc"
+      title="Money columns"
+      since="0.15.0"
+      description="type: 'money' formats amounts with the createJt() locale settings (symbol, separators, decimals), and a column's money option overrides them. Money cells are right-aligned, and the filter takes a minimum and a maximum amount."
+    />
     <DocApiTable title="Props" :rows="apiProps" />
     <DocApiTable title="Events" :rows="apiEvents" />
     <DocApiTable title="Slots" :rows="apiSlots" />
@@ -97,6 +104,8 @@ import ServerMode from '../../examples/data-table/ServerMode.vue';
 import ServerModeSrc from '../../examples/data-table/ServerMode.vue?raw';
 import ColumnsExport from '../../examples/data-table/ColumnsExport.vue';
 import ColumnsExportSrc from '../../examples/data-table/ColumnsExport.vue?raw';
+import MoneyColumns from '../../examples/data-table/MoneyColumns.vue';
+import MoneyColumnsSrc from '../../examples/data-table/MoneyColumns.vue?raw';
 
 const apiProps: ApiRow[] = [
   { name: 'columns', type: 'JtTableColumn[]', description: 'Column definitions.' },
@@ -319,9 +328,16 @@ const apiColumn: ApiRow[] = [
   { name: 'label', type: 'string', description: 'Header text.' },
   {
     name: 'type',
-    type: "'string' | 'number' | 'date' | 'boolean' | 'select'",
+    type: "'string' | 'number' | 'date' | 'boolean' | 'select' | 'money'",
     default: "'string'",
-    description: 'Drives the filter input and formatting.',
+    description: "Drives the filter input and formatting. 'money' since 0.15.0.",
+  },
+  {
+    name: 'money',
+    type: '{ symbol?, thousands?, decimal?, precision? }',
+    since: '0.15.0',
+    description:
+      "Formatting of a type 'money' column; unset keys fall back to createJt({ locale: { money } }).",
   },
   { name: 'sortable', type: 'boolean', default: 'true', description: 'Allow sorting this column.' },
   {

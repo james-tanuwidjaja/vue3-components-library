@@ -904,6 +904,24 @@
     white-space: nowrap;
   }
 
+  /* Money cells: right-aligned, with digits of equal width so amounts line up. */
+  .jt-table td.jt-table__cell--money {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jt-table__money-filter {
+    display: flex;
+    gap: 0.25rem;
+    min-width: 12rem;
+  }
+
+  .jt-table__money-filter > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   .jt-table__actions {
     display: flex;
     gap: 0.25rem;
@@ -977,6 +995,73 @@
 
   .jt-table tbody tr.jt-table__row--selected {
     background-color: color-mix(in srgb, var(--color-jt-primary) 8%, transparent);
+  }
+
+  /* JtSmartTable pending changes: new, changed and to-be-deleted rows until Save all. */
+  .jt-table tbody tr.jt-table__row--added > td:first-child,
+  .jt-table tbody tr.jt-table__row--updated > td:first-child,
+  .jt-table tbody tr.jt-table__row--deleted > td:first-child {
+    box-shadow: inset 3px 0 0 var(--jt-table-row-mark);
+  }
+
+  .jt-table tbody tr.jt-table__row--added {
+    --jt-table-row-mark: var(--color-jt-success);
+    background-color: color-mix(in srgb, var(--color-jt-success) 6%, transparent);
+  }
+
+  .jt-table tbody tr.jt-table__row--updated {
+    --jt-table-row-mark: var(--color-jt-warning);
+    background-color: color-mix(in srgb, var(--color-jt-warning) 7%, transparent);
+  }
+
+  .jt-table tbody tr.jt-table__row--deleted {
+    --jt-table-row-mark: var(--color-jt-danger);
+    color: var(--color-jt-muted);
+  }
+
+  .jt-table tbody tr.jt-table__row--deleted > td:not(:last-child) {
+    text-decoration: line-through;
+  }
+
+  .jt-table tbody tr.jt-table__row-error > td {
+    padding-top: 0;
+    color: var(--color-jt-error);
+    font-size: 0.8125rem;
+  }
+
+  /* Messages above JtSmartTable: a failed save or delete, and lines an import skipped. */
+  .jt-table__notice {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt-sm);
+    font-size: 0.875rem;
+  }
+
+  .jt-table__notice--error {
+    border-color: color-mix(in srgb, var(--color-jt-error) 40%, transparent);
+    background-color: color-mix(in srgb, var(--color-jt-error) 6%, transparent);
+    color: var(--color-jt-error);
+  }
+
+  .jt-table__notice-close {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .jt-table__issues {
+    margin: 0.375rem 0 0;
+    padding-inline-start: 1.25rem;
+    max-height: 10rem;
+    overflow-y: auto;
   }
 
   .jt-table__expand {

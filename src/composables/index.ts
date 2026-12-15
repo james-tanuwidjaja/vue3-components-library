@@ -8,3 +8,4 @@ export * from './dialog.composable';
 export * from './layout.composable';
 export * from './toast.composable';
 export * from './confirm.composable';
+export * from './table-view.composable';

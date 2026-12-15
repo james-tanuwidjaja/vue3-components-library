@@ -4,6 +4,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import JtDataTable from '@/components/JtDataTable/JtDataTable.vue';
 import JtDatePicker from '@/components/JtDatePicker/JtDatePicker.vue';
 import JtDateRangePicker from '@/components/JtDateRangePicker/JtDateRangePicker.vue';
+import { createJt } from '@/plugin';
 import type { JtTableColumn } from '@/types';
 
 const columns: JtTableColumn[] = [
@@ -494,5 +495,21 @@ describe('JtDataTable CSV export', () => {
     expect(click).toHaveBeenCalledTimes(1);
     expect((click.mock.contexts[0] as HTMLAnchorElement).download).toBe('people.csv');
     vi.unstubAllGlobals();
+  });
+
+  it('formats money columns with the createJt() locale, right-aligned, and exports them', () => {
+    const wrapper = mount(JtDataTable, {
+      props: {
+        columns: [{ key: 'total', label: 'Total', type: 'money' }],
+        items: [{ total: 2500 }],
+      },
+      global: {
+        plugins: [createJt({ locale: { money: { symbol: '$', thousands: ',', decimal: '.' } } })],
+      },
+    });
+    const cell = wrapper.find('tbody td');
+    expect(cell.text()).toBe('$2,500.00');
+    expect(cell.classes()).toContain('jt-table__cell--money');
+    expect((wrapper.vm as any).exportCsv({ download: false })).toBe('Total\r\n"$2,500.00"');
   });
 });
