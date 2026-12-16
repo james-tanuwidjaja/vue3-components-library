@@ -12,3 +12,5 @@ When something ships it moves to the [changelog](CHANGELOG.md).
 - **`JtStatCard`**: a number with a label and trend, for dashboards.
 - **`JtFilterBar`**: a row of filters above a list, with saved filters.
 - **`JtTransferList`**: move items between two lists, such as assigning permissions.
+- **`JtScanField`**: a field for barcode scanners that type like a keyboard: submits on Enter, clears and keeps focus for the next scan, and ignores a repeated scan.
+- **`JtChart`**: a thin, themed wrapper around a charting library for dashboards, following the light and dark tokens.

@@ -1,0 +1,303 @@
+// Mock data for the warehouse example. Everything is fictional and deterministic: dates are
+// fixed offsets from TODAY, and "random" spreads come from index arithmetic, not Math.random().
+import { min } from '@james-tanuwidjaja/vue3-components';
+import type { ValidationRule } from '@james-tanuwidjaja/vue3-components';
+
+export const TODAY = '2026-12-16';
+
+const DAY_MS = 86_400_000;
+const BASE = Date.parse(`${TODAY}T00:00:00Z`);
+
+/** ISO date `offset` days from TODAY (negative is the past). */
+export function day(offset: number): string {
+  return new Date(BASE + offset * DAY_MS).toISOString().slice(0, 10);
+}
+
+/**
+ * `min()` for JtNumberField and JtMoneyField, whose rules take `number | null`: an empty field
+ * passes (add `required()` for that), a number must be at least `minValue`.
+ */
+export const atLeast =
+  (minValue: number, message?: string): ValidationRule<number | null> =>
+  (value) =>
+    value === null || min(minValue, message)(value);
+
+/** Stands in for network latency, so loading states show. */
+export function delay(ms = 400): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// ---- Catalog ----------------------------------------------------------------------------------
+
+export interface CatalogItem {
+  sku: string;
+  name: string;
+  unit: string;
+  perishable: boolean;
+}
+
+export const catalog: CatalogItem[] = [
+  { sku: 'WH-1001', name: 'Rice, 5 kg bag', unit: 'bag', perishable: true },
+  { sku: 'WH-1002', name: 'Olive oil, 1 l', unit: 'bottle', perishable: true },
+  { sku: 'WH-1003', name: 'Paper towels, 6 rolls', unit: 'pack', perishable: false },
+  { sku: 'WH-1004', name: 'Dish soap, 750 ml', unit: 'bottle', perishable: false },
+  { sku: 'WH-1005', name: 'Canned tomatoes, 400 g', unit: 'can', perishable: true },
+  { sku: 'WH-1006', name: 'Coffee beans, 1 kg', unit: 'bag', perishable: true },
+  { sku: 'WH-1007', name: 'Trash bags, 30 pcs', unit: 'roll', perishable: false },
+  { sku: 'WH-1008', name: 'Oat flakes, 500 g', unit: 'box', perishable: true },
+  { sku: 'WH-1009', name: 'Light bulbs, 4 pcs', unit: 'pack', perishable: false },
+  { sku: 'WH-1010', name: 'Sparkling water, 6 x 1 l', unit: 'crate', perishable: true },
+];
+
+export const catalogItem = (sku: string): CatalogItem | undefined =>
+  catalog.find((item) => item.sku === sku.trim().toUpperCase());
+
+/** Stands in for a barcode lookup: a scanner sends the SKU (or EAN) as typed keys plus Enter. */
+export async function lookupSku(code: string): Promise<CatalogItem | null> {
+  await delay(350);
+  return catalogItem(code) ?? null;
+}
+
+// ---- Suppliers --------------------------------------------------------------------------------
+
+export interface Supplier {
+  id: number;
+  name: string;
+  city: string;
+}
+
+export const suppliers: Supplier[] = [
+  { id: 1, name: 'Greenfield Foods', city: 'Riverside' },
+  { id: 2, name: 'Harbor Wholesale', city: 'Easton' },
+  { id: 3, name: 'Summit Household Supply', city: 'Hillcrest' },
+  { id: 4, name: 'Meadow Grocers Co-op', city: 'Lakeview' },
+  { id: 5, name: 'Brightline Trading', city: 'Westbrook' },
+];
+
+export async function searchSuppliers(
+  query: string,
+  { signal }: { signal: AbortSignal },
+): Promise<Supplier[]> {
+  await delay(250);
+  signal.throwIfAborted();
+  const text = query.toLowerCase();
+  return suppliers.filter((s) => s.name.toLowerCase().includes(text));
+}
+
+// ---- Locations --------------------------------------------------------------------------------
+
+export const WAREHOUSES = [
+  { value: 'main', label: 'Main warehouse' },
+  { value: 'north', label: 'North depot' },
+  { value: 'store', label: 'Shop back room' },
+];
+
+export const ZONES = ['A', 'B', 'C'];
+
+// ---- Stock levels -----------------------------------------------------------------------------
+
+export interface BinStock {
+  bin: string;
+  qty: number;
+}
+
+export interface StockRow {
+  id: string;
+  sku: string;
+  name: string;
+  zone: string;
+  qty: number;
+  reorderAt: number;
+  bins: BinStock[];
+}
+
+export type StockStatus = 'ok' | 'low' | 'out';
+
+export function stockStatus(row: { qty: number; reorderAt: number }): StockStatus {
+  if (row.qty <= 0) return 'out';
+  return row.qty <= row.reorderAt ? 'low' : 'ok';
+}
+
+export const STOCK_META: Record<StockStatus, { label: string; color: string }> = {
+  ok: { label: 'In stock', color: 'success' },
+  low: { label: 'Low', color: 'warning' },
+  out: { label: 'Out of stock', color: 'danger' },
+};
+
+const QUANTITIES = [240, 18, 96, 0, 410, 12, 75, 160, 0, 54];
+
+export function createStock(): StockRow[] {
+  return catalog.map((item, i) => {
+    const zone = ZONES[i % ZONES.length];
+    const qty = QUANTITIES[i];
+    // Split the quantity over one to three bins in the item's zone.
+    const binCount = qty === 0 ? 1 : 1 + (i % 3);
+    const bins = Array.from({ length: binCount }, (_, b) => ({
+      bin: `${zone}-${String(1 + ((i + b) % 6)).padStart(2, '0')}-${String(1 + b * 2).padStart(2, '0')}`,
+      qty: b === binCount - 1 ? qty - Math.floor(qty / binCount) * b : Math.floor(qty / binCount),
+    }));
+    return { id: item.sku, sku: item.sku, name: item.name, zone, qty, reorderAt: 20, bins };
+  });
+}
+
+// ---- Stock count ------------------------------------------------------------------------------
+
+export interface CountRow {
+  id: string;
+  sku: string;
+  name: string;
+  bin: string;
+  expected: number;
+  counted: number | null;
+}
+
+export function createCount(): CountRow[] {
+  return createStock()
+    .filter((row) => row.zone !== 'C')
+    .flatMap((row) => row.bins.map((b) => ({ sku: row.sku, name: row.name, ...b })))
+    .map((row) => ({
+      id: `${row.sku}@${row.bin}`,
+      sku: row.sku,
+      name: row.name,
+      bin: row.bin,
+      expected: row.qty,
+      counted: null,
+    }));
+}
+
+// ---- Pick and pack ----------------------------------------------------------------------------
+
+export type PickStatus = 'open' | 'picking' | 'packed' | 'shipped';
+
+export const PICK_META: Record<PickStatus, { label: string; color: string }> = {
+  open: { label: 'Open', color: 'neutral' },
+  picking: { label: 'Picking', color: 'info' },
+  packed: { label: 'Packed', color: 'success' },
+  shipped: { label: 'Shipped', color: 'primary' },
+};
+
+export interface PickOrder {
+  id: string;
+  destination: string;
+  lines: number;
+  picked: number;
+  due: string;
+  status: PickStatus;
+}
+
+const DESTINATIONS = ['Riverside store', 'Hillcrest store', 'Online orders', 'Lakeview store'];
+
+export function createPickOrders(): PickOrder[] {
+  return Array.from({ length: 14 }, (_, i) => {
+    const lines = 3 + ((i * 5) % 9);
+    const status: PickStatus = i < 3 ? 'packed' : i < 6 ? 'picking' : 'open';
+    return {
+      id: `PO-${5210 + i}`,
+      destination: DESTINATIONS[i % DESTINATIONS.length],
+      lines,
+      picked: status === 'packed' ? lines : status === 'picking' ? Math.floor(lines / 2) : 0,
+      due: day(i % 3),
+      status,
+    };
+  });
+}
+
+// ---- Transfers --------------------------------------------------------------------------------
+
+export interface Transfer {
+  id: string;
+  from: string;
+  to: string;
+  sku: string;
+  qty: number;
+  at: Date;
+}
+
+export function createTransfers(): Transfer[] {
+  return [
+    {
+      id: 'TR-301',
+      from: 'main',
+      to: 'store',
+      sku: 'WH-1003',
+      qty: 24,
+      at: new Date(`${day(1)}T08:00:00`),
+    },
+    {
+      id: 'TR-302',
+      from: 'north',
+      to: 'main',
+      sku: 'WH-1006',
+      qty: 40,
+      at: new Date(`${day(2)}T13:30:00`),
+    },
+  ];
+}
+
+// ---- Movement log -----------------------------------------------------------------------------
+
+export type MovementType = 'receipt' | 'pick' | 'transfer' | 'adjustment';
+
+export const MOVEMENT_TYPES = [
+  { value: 'receipt', label: 'Receipts' },
+  { value: 'pick', label: 'Picks' },
+  { value: 'transfer', label: 'Transfers' },
+  { value: 'adjustment', label: 'Adjustments' },
+];
+
+export const MOVEMENT_META: Record<MovementType, { icon: string; color: string; sign: string }> = {
+  receipt: { icon: 'mdi mdi-truck-delivery-outline', color: 'success', sign: '+' },
+  pick: { icon: 'mdi mdi-cart-arrow-right', color: 'info', sign: '\u2212' },
+  transfer: { icon: 'mdi mdi-swap-horizontal', color: 'secondary', sign: '' },
+  adjustment: { icon: 'mdi mdi-scale-balance', color: 'warning', sign: '\u00b1' },
+};
+
+export interface Movement {
+  id: number;
+  type: MovementType;
+  sku: string;
+  name: string;
+  qty: number;
+  bin: string;
+  at: string;
+  by: string;
+}
+
+const TYPE_CYCLE: MovementType[] = ['pick', 'pick', 'receipt', 'pick', 'transfer', 'pick'];
+const STAFF = ['K. Ruel', 'M. Dace', 'S. Orrin', 'L. Veit'];
+const TOTAL_MOVEMENTS = 60;
+
+function movement(n: number): Movement {
+  const item = catalog[(n * 3) % catalog.length];
+  const type = n % 17 === 9 ? 'adjustment' : TYPE_CYCLE[n % TYPE_CYCLE.length];
+  const minutes = n * 47;
+  const date = day(-Math.floor(minutes / 600));
+  const time = 17 * 60 - (minutes % 600);
+  const hh = String(Math.floor(time / 60)).padStart(2, '0');
+  const mm = String(time % 60).padStart(2, '0');
+  return {
+    id: n + 1,
+    type,
+    sku: item.sku,
+    name: item.name,
+    qty: type === 'receipt' ? 48 : 1 + ((n * 7) % 12),
+    bin: `${ZONES[n % 3]}-${String(1 + (n % 6)).padStart(2, '0')}-0${1 + (n % 4)}`,
+    at: `${date} ${hh}:${mm}`,
+    by: STAFF[n % STAFF.length],
+  };
+}
+
+/** Stands in for `GET /api/movements?type=...&offset=...`: newest first, `limit` at a time. */
+export async function fetchMovements(
+  type: MovementType | null,
+  sku: string,
+  offset: number,
+  limit = 12,
+): Promise<Movement[]> {
+  await delay(600);
+  const text = sku.trim().toUpperCase();
+  const all = Array.from({ length: TOTAL_MOVEMENTS }, (_, n) => movement(n)).filter(
+    (m) => (!type || m.type === type) && (!text || m.sku.includes(text)),
+  );
+  return all.slice(offset, offset + limit);
+}

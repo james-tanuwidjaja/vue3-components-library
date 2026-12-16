@@ -11,6 +11,8 @@ import type { Router } from 'vue-router';
  * - Back and Forward return to where you were on that page.
  */
 export function installMainScroll(router: Router): void {
+  // The site's own layout: the first one. The example apps (docs/examples/<app>/) nest a
+  // JtLayout of their own, whose main area must not count as the page's scroll position.
   const main = () => document.querySelector<HTMLElement>('.jt-layout__main');
   // vue-router numbers each history entry in `history.state.position`.
   const entry = (): number | undefined => window.history.state?.position;
@@ -35,7 +37,7 @@ export function installMainScroll(router: Router): void {
       const key = entry();
       const el = event.target;
       if (navigating || key === undefined || !(el instanceof HTMLElement)) return;
-      if (el.classList.contains('jt-layout__main')) saved.set(key, el.scrollTop);
+      if (el === main()) saved.set(key, el.scrollTop);
     },
     { capture: true, passive: true },
   );
