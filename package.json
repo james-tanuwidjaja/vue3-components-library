@@ -46,7 +46,7 @@
   "scripts": {
     "dev": "vite --config vite.docs.config.ts",
     "build": "vue-tsc --noEmit && vite build",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "vue-tsc --noEmit && vue-tsc --noEmit -p tests/tsconfig.json",
     "typecheck:docs": "vue-tsc --noEmit -p docs/tsconfig.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

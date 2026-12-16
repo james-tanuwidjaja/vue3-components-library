@@ -14,6 +14,8 @@
           :placeholder="placeholder"
           :disabled="disabled"
           :aria-label="ariaLabel"
+          :aria-labelledby="ariaLabelledby"
+          :aria-describedby="ariaDescribedby"
           :aria-expanded="open"
           :aria-invalid="error || undefined"
           aria-haspopup="dialog"
@@ -100,6 +102,8 @@ const props = withDefaults(
     name?: string;
     placeholder?: string;
     ariaLabel?: string;
+    ariaLabelledby?: string;
+    ariaDescribedby?: string;
   }>(),
   { modelValue: null, density: 'comfortable' },
 );
@@ -165,6 +169,9 @@ async function onInputKeydown(event: KeyboardEvent): Promise<void> {
     void commitText();
     open.value = false;
   } else if (event.key === 'Escape' && open.value) {
+    // preventDefault() marks the key as used, so an enclosing dialog or drawer stays open;
+    // stopPropagation() keeps a range picker's panel, which holds this field, open too.
+    event.preventDefault();
     event.stopPropagation();
     open.value = false;
   } else if (event.key === 'ArrowDown') {

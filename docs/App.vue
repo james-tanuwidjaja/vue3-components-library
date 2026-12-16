@@ -54,7 +54,10 @@
           <i v-else :class="item.icon"></i>
         </template>
         <template #top>
-          <RouterLink to="/" class="doc-brand">{{ collapsed ? 'Jt' : 'Jt Components' }}</RouterLink>
+          <RouterLink to="/" class="doc-brand" aria-label="Jt Components home">
+            <img class="doc-brand__logo" :src="logoUrl" alt="" width="28" height="28" />
+            <span v-if="!collapsed">Jt Components</span>
+          </RouterLink>
         </template>
         <template #bottom>
           <a :href="repoUrl" target="_blank" rel="noopener">GitHub &#x2197;</a>
@@ -101,6 +104,8 @@ import { nav } from './router';
 import { DOCS_VERSION, releaseStatus } from './release.util';
 
 const repoUrl = 'https://github.com/james-tanuwidjaja/vue3-components-library';
+// In docs/public, so it keeps its name; BASE_URL adds the GitHub Pages path.
+const logoUrl = `${import.meta.env.BASE_URL}logo.png`;
 const year = new Date().getFullYear();
 
 const route = useRoute();

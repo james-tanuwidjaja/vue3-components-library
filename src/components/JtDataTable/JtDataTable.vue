@@ -32,7 +32,7 @@
               {{ columnsLabel }}
             </JtButton>
           </template>
-          <div class="jt-table__columns" @keydown.esc="columnsOpen = false">
+          <div class="jt-table__columns" @keydown.esc.prevent="columnsOpen = false">
             <label v-for="column in columns" :key="column.key" class="jt-table__column-option">
               <input
                 type="checkbox"

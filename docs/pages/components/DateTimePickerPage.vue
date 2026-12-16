@@ -10,6 +10,15 @@
       title="Basic usage"
       description="Pick a day and time, then press OK to commit. Today moves the day to today and keeps the time, also waiting for OK. As in the date picker, the month and the year in the heading open a month grid and a year list."
     />
+    <p>
+      Without a visible
+      <code>label</code>
+      , name the field with
+      <code>aria-label</code>
+      : it goes to the field's control, not its wrapper (see
+      <router-link to="/components/select">Select</router-link>
+      ).
+    </p>
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>
 </template>

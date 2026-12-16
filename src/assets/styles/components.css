@@ -353,12 +353,21 @@
   /* ---------------------------------------------------------------- */
   /* Popover / dropdown panel                                         */
   /* ---------------------------------------------------------------- */
+  /* Stacking order (z-index), bottom to top:
+       layout: rail sidebar 40, mobile sidebar backdrop 45, mobile sidebar 50
+       drawer 46 (each drawer opened from another +2: 48, 50...)
+       popover panel 50, tooltip 60 (outside any dialog or drawer)
+       dialog overlay 70 (each stacked dialog +1)
+       popover panel and tooltip in a dialog or drawer: its z-index +1 and +2, set inline from
+         the layer JtDialogProvider or JtDrawer provides, so they open above it
+       toast region 100 */
   /* Must have a layout box so Floating UI can measure it (not display:contents). */
   .jt-popover__reference {
     display: block;
     width: 100%;
   }
 
+  /* Outside a dialog or drawer; inside one, JtPopover sets the layer's z-index + 1 inline. */
   .jt-popover__panel {
     z-index: 50;
     overflow: auto;
@@ -1631,6 +1640,7 @@
   /* Tooltip                                                          */
   /* ---------------------------------------------------------------- */
   /* A single line reads as a pill; longer text wraps into a rounded box. */
+  /* z-index 60 outside a dialog or drawer; inside one, JtTooltip sets the layer's + 2 inline. */
   .jt-tooltip__content {
     z-index: 60;
     max-width: 16rem;
@@ -1653,6 +1663,7 @@
   /* ---------------------------------------------------------------- */
   /* Dialog                                                           */
   /* ---------------------------------------------------------------- */
+  /* JtDialogProvider sets 70 + the stack index inline; popovers in a dialog open above it. */
   .jt-dialog__overlay {
     position: fixed;
     inset: 0;
@@ -3461,6 +3472,17 @@
     padding-top: 0;
   }
 
+  /* An action bar in a padding-none card's body (e.g. under a table) gets the card's edge padding
+     on the sides, like the header and footer, instead of touching the card's borders. */
+  .jt-card--padding-none > .jt-card__body > .jt-action-bar {
+    padding-inline: 1rem;
+  }
+
+  /* At the card's bottom it follows the card's rounded corners. */
+  .jt-card--padding-none > .jt-card__body:last-child > .jt-action-bar:last-child {
+    border-radius: 0 0 var(--radius-jt-lg) var(--radius-jt-lg);
+  }
+
   .jt-card__footer {
     display: flex;
     flex-wrap: wrap;
@@ -3593,8 +3615,8 @@
   /* ---------------------------------------------------------------- */
   /* Drawer                                                           */
   /* ---------------------------------------------------------------- */
-  /* Above the app layout (header 40, mobile sidebar backdrop 45) and below popovers (50), so a
-     select or date picker inside the drawer opens over it; dialogs (70) open over both. */
+  /* Above the app layout (rail sidebar 40, mobile sidebar backdrop 45) and below dialogs (70).
+     Popovers and tooltips inside a drawer open one and two steps above the drawer's z-index. */
   .jt-drawer-root {
     position: fixed;
     inset: 0;

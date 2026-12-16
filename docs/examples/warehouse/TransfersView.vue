@@ -62,7 +62,7 @@
             label="Quantity"
             :min="1"
             required
-            :rules="[required(), atLeast(1)]"
+            :rules="[required(), min(1)]"
           />
           <JtDateTimePicker
             v-model="draft.at"
@@ -96,6 +96,7 @@ import {
   JtSelect,
   JtSmartTable,
   confirm,
+  min,
   notify,
   required,
 } from '@james-tanuwidjaja/vue3-components';
@@ -104,13 +105,16 @@ import type { JtTableColumn } from '@james-tanuwidjaja/vue3-components';
 import {
   TODAY,
   WAREHOUSES,
-  atLeast,
   catalog,
   createTransfers,
   delay,
   type CatalogItem,
+  type LocationId,
   type Transfer,
 } from './data';
+import { useLocation } from './location';
+
+const location = useLocation();
 
 const transfers = ref(createTransfers());
 
@@ -134,15 +138,16 @@ const formOpen = ref(false);
 const dirty = ref(false);
 const saving = ref(false);
 const draft = reactive({
-  from: 'main' as string | null,
-  to: null as string | null,
+  from: location.value as LocationId | null,
+  to: null as LocationId | null,
   sku: null as string | null,
   qty: 1 as number | null,
   at: null as Date | null,
 });
 
 function openForm(): void {
-  Object.assign(draft, { from: 'main', to: null, sku: null, qty: 1, at: null });
+  // Transfers usually leave the location you're signed in at.
+  Object.assign(draft, { from: location.value, to: null, sku: null, qty: 1, at: null });
   formOpen.value = true;
 }
 

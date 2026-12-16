@@ -1,8 +1,10 @@
 <template>
   <JtFieldShell
+    v-bind="rootAttrs()"
     :label="label"
     :required="required"
     :for-id="inputId"
+    :label-id="labelId"
     :error="errorMessage"
     :hint="hint"
     :loading="loading"
@@ -10,11 +12,20 @@
     <JtPopover v-model:open="open" placement="bottom-start" :match-width="false">
       <template #reference>
         <div
+          :id="inputId"
           class="jt-field__control jt-field__control--clickable"
           :class="controlClasses"
+          role="combobox"
+          aria-haspopup="dialog"
+          v-bind="controlAria(label ? labelId : undefined)"
+          :aria-expanded="open"
+          :aria-invalid="hasError || undefined"
+          :aria-required="required || undefined"
+          :aria-disabled="disabled || undefined"
           :tabindex="disabled ? -1 : 0"
           @click="toggle"
           @keydown.enter.prevent="toggle"
+          @keydown.esc="onEscape"
         >
           <span class="jt-field__trigger-value" :class="{ 'jt-field__placeholder': !displayText }">
             {{ displayText || placeholder }}
@@ -65,9 +76,12 @@ import { computed, ref, useId, watch } from 'vue';
 import JtFieldShell from '../internal/JtFieldShell.vue';
 import JtPopover from '../internal/JtPopover.vue';
 import JtCalendar from '../internal/JtCalendar.vue';
-import { useDefaults, useField, useJtConfig } from '@/composables';
+import { useControlAria, useDefaults, useField, useJtConfig } from '@/composables';
 import { formatDate, formatISODate, parseISODate } from '@/utils';
 import type { JtDensity, JtDisabledDate, ValidationRule } from '@/types';
+
+// aria-label and friends go to the control, not the wrapper (see useControlAria).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<{
@@ -110,6 +124,8 @@ const emit = defineEmits<{
 }>();
 
 const inputId = useId();
+const labelId = `${inputId}-label`;
+const { rootAttrs, controlAria } = useControlAria();
 const config = useJtConfig();
 const pick = useDefaults('JtDatePicker');
 const density = computed(() => pick<JtDensity>('density', props.density, 'comfortable'));
@@ -139,6 +155,14 @@ const { errorMessage, hasError, onBlur } = useField<string | null>({
   name: () => props.name,
   errorMessage: () => props.errorMessages,
 });
+
+// Esc on the field closes an open calendar and marks the key as used, so an enclosing dialog or
+// drawer stays open. Esc inside the calendar is handled by the popover.
+function onEscape(event: KeyboardEvent): void {
+  if (!open.value || event.defaultPrevented) return;
+  event.preventDefault();
+  open.value = false;
+}
 
 function toggle(): void {
   if (props.disabled) return;

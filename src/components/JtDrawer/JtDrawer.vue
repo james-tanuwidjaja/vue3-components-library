@@ -55,8 +55,9 @@ const BASE_Z_INDEX = 46;
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, provide, ref, useId, watch } from 'vue';
 
+import { JT_LAYER_KEY } from '@/constants';
 import { dialogStack, useDefaults } from '@/composables';
 import { getFocusableElements, lockScroll, trapTabKey } from '@/utils';
 import type { JtDrawerBeforeClose, JtDrawerCloseReason, JtDrawerSide } from '@/types';
@@ -118,6 +119,8 @@ const width = computed(() => pick<string | undefined>('width', props.width, unde
 const titleId = `${useId()}-title`;
 const panelRef = ref<HTMLElement | null>(null);
 const zIndex = ref(BASE_Z_INDEX);
+// Popovers and tooltips inside the drawer open above it, even when drawers are stacked.
+provide(JT_LAYER_KEY, () => zIndex.value);
 
 // Functions, not computeds: slots aren't reactive, and the template re-runs these on render.
 function hasTitle(): boolean {

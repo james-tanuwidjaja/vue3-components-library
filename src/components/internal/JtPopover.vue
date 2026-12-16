@@ -4,14 +4,20 @@
   </div>
 
   <Teleport to="body">
-    <div v-if="open" ref="floatingRef" class="jt-popover__panel" :style="floatingStyles">
+    <div
+      v-if="open"
+      ref="floatingRef"
+      class="jt-popover__panel"
+      :style="panelStyles"
+      @keydown.esc="onEscape"
+    >
       <slot />
     </div>
   </Teleport>
 </template>
 
 <script setup lang="ts">
-import { inject, onBeforeUnmount, provide, ref, toRef } from 'vue';
+import { computed, inject, onBeforeUnmount, provide, ref, toRef } from 'vue';
 import {
   useFloating,
   autoUpdate,
@@ -23,7 +29,7 @@ import {
 } from '@floating-ui/vue';
 
 import { useClickOutside } from '@/composables';
-import { JT_POPOVER_KEY, type JtPopoverParent } from '@/constants';
+import { JT_LAYER_KEY, JT_POPOVER_KEY, type JtPopoverParent } from '@/constants';
 
 const props = withDefaults(
   defineProps<{
@@ -64,6 +70,25 @@ const { floatingStyles } = useFloating(referenceRef, floatingRef, {
     }),
   ],
 });
+
+// Inside a dialog or drawer, open one step above it; elsewhere the stylesheet's z-index applies.
+const layer = inject(JT_LAYER_KEY, null);
+const panelStyles = computed(() =>
+  layer ? { ...floatingStyles.value, zIndex: layer() + 1 } : floatingStyles.value,
+);
+
+// Esc inside the panel (a calendar day, a filter field) closes it and marks the key as used, so
+// an enclosing dialog or drawer stays open. Components that handle Esc themselves call
+// preventDefault() first, and this leaves those alone.
+function onEscape(event: KeyboardEvent): void {
+  if (event.defaultPrevented || !props.open) return;
+  event.preventDefault();
+  const focusWasInside = floatingRef.value?.contains(document.activeElement);
+  emit('update:open', false);
+  // Give focus back to the field (its focusable control or input) instead of dropping it.
+  if (focusWasInside)
+    referenceRef.value?.querySelector<HTMLElement>('[tabindex="0"], input')?.focus();
+}
 
 // A popover opened from inside this panel (a time field in a range picker) is teleported to the
 // body too, so clicks in it would look like clicks outside and close this one.

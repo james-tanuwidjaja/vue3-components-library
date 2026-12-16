@@ -2,6 +2,7 @@ export * from './config.composable';
 export * from './theme.composable';
 export * from './field.composable';
 export * from './range-field.composable';
+export * from './control-aria.composable';
 export * from './click-outside.composable';
 export * from './table.composable';
 export * from './dialog.composable';

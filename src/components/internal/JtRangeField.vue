@@ -1,5 +1,13 @@
 <template>
-  <JtFieldShell :label="label" :required="required" :error="error" :hint="hint" :loading="loading">
+  <JtFieldShell
+    v-bind="rootAttrs()"
+    :label="label"
+    :label-id="labelId"
+    :required="required"
+    :error="error"
+    :hint="hint"
+    :loading="loading"
+  >
     <JtPopover
       :open="open"
       placement="bottom-start"
@@ -14,7 +22,7 @@
           role="combobox"
           aria-haspopup="dialog"
           :aria-expanded="open"
-          :aria-label="label || placeholder || 'Date range'"
+          v-bind="triggerAria()"
           :aria-invalid="!!error || undefined"
           :aria-required="required || undefined"
           :aria-disabled="disabled || undefined"
@@ -23,6 +31,7 @@
           @keydown.enter.self.prevent="toggle"
           @keydown.space.self.prevent="toggle"
           @keydown.down.self.prevent="!open && toggle()"
+          @keydown.esc.self="onEscape"
         >
           <span class="jt-field__trigger-value" :class="{ 'jt-field__placeholder': !text }">
             {{ text || placeholder }}
@@ -67,11 +76,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useId, watch } from 'vue';
 
 import JtFieldShell from './JtFieldShell.vue';
 import JtPopover from './JtPopover.vue';
+import { useControlAria } from '@/composables';
 import type { JtDensity } from '@/types';
+
+// aria-label and friends go to the combobox, not the wrapper (see useControlAria).
+defineOptions({ inheritAttrs: false });
 
 /** The label, text box and panel shared by the range pickers; the calendar goes in the slot. */
 const props = defineProps<{
@@ -91,11 +104,31 @@ const props = defineProps<{
 
 const emit = defineEmits<{ 'update:open': [value: boolean]; clear: [] }>();
 
+const labelId = `${useId()}-label`;
+const { rootAttrs, controlAria } = useControlAria();
+
+/** Named by the visible label or a passed aria-label; else by the placeholder. */
+function triggerAria(): Record<string, string | undefined> {
+  const aria = controlAria(props.label ? labelId : undefined);
+  if (!aria['aria-label'] && !aria['aria-labelledby']) {
+    aria['aria-label'] = props.placeholder || 'Date range';
+  }
+  return { ...aria };
+}
+
 const triggerRef = ref<HTMLElement | null>(null);
 const panelRef = ref<HTMLElement | null>(null);
 
 function toggle(): void {
   if (!props.disabled) emit('update:open', !props.open);
+}
+
+// Esc on the field closes an open panel and marks the key as used, so an enclosing dialog or
+// drawer stays open.
+function onEscape(event: KeyboardEvent): void {
+  if (!props.open || event.defaultPrevented) return;
+  event.preventDefault();
+  emit('update:open', false);
 }
 
 watch(

@@ -8,7 +8,7 @@
       :style="{ zIndex: baseZIndex + index }"
       @click.self="onBackdrop(entry)"
     >
-      <JtDialogHost :entry="entry" />
+      <JtDialogHost :entry="entry" :z-index="baseZIndex + index" />
     </div>
   </Teleport>
 </template>
@@ -29,6 +29,8 @@ function onBackdrop(entry: JtDialogEntry): void {
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key !== 'Escape' || dialogStack.length === 0) return;
+  // Another component (an open select or date picker in the dialog) already used this Esc.
+  if (event.defaultPrevented) return;
   const top = dialogStack[dialogStack.length - 1];
   if (!top.options.persistent) closeDialog(top.id);
 }

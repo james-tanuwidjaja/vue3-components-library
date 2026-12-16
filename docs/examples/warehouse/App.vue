@@ -7,16 +7,21 @@
         <template #brand>
           <span class="ex-brand">
             <i class="mdi mdi-warehouse" aria-hidden="true"></i>
-            Warehouse
+            <span class="ex-brand__name">Warehouse</span>
           </span>
         </template>
         <template #submark>
           <span class="ex-brand"><i class="mdi mdi-warehouse" aria-hidden="true"></i></span>
         </template>
         <template #actions>
-          <JtTooltip text="Signed in at the main warehouse, dock 2">
-            <span class="ex-muted" tabindex="0">Main &middot; Dock 2</span>
-          </JtTooltip>
+          <!-- No visible label in the header: aria-label names it for screen readers. -->
+          <JtSelect
+            v-model="location"
+            :items="WAREHOUSES"
+            aria-label="Warehouse location"
+            density="compact"
+            class="ex-location"
+          />
         </template>
       </JtHeader>
     </template>
@@ -25,11 +30,12 @@
       <JtSidebar :items="menu" @select="view = $event.key as View" />
     </template>
 
-    <ReceivingView v-if="view === 'receiving'" />
-    <StockView v-else-if="view === 'stock'" v-model:rows="stock" />
-    <StockCountView v-else-if="view === 'count'" />
-    <PickPackView v-else-if="view === 'pick'" />
-    <TransfersView v-else-if="view === 'transfers'" />
+    <!-- Keyed by location: switching it starts the view again with that location's data. -->
+    <ReceivingView v-if="view === 'receiving'" :key="`receiving-${location}`" />
+    <StockView v-else-if="view === 'stock'" :key="`stock-${location}`" v-model:rows="stock" />
+    <StockCountView v-else-if="view === 'count'" :key="`count-${location}`" />
+    <PickPackView v-else-if="view === 'pick'" :key="`pick-${location}`" />
+    <TransfersView v-else-if="view === 'transfers'" :key="`transfers-${location}`" />
     <MovementsView v-else />
 
     <template #footer>
@@ -44,14 +50,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, provide, ref } from 'vue';
 
 import {
   JtFooter,
   JtHeader,
   JtLayout,
+  JtSelect,
   JtSidebar,
-  JtTooltip,
 } from '@james-tanuwidjaja/vue3-components';
 import type { JtMenuItem } from '@james-tanuwidjaja/vue3-components';
 
@@ -61,7 +67,8 @@ import ReceivingView from './ReceivingView.vue';
 import StockCountView from './StockCountView.vue';
 import StockView from './StockView.vue';
 import TransfersView from './TransfersView.vue';
-import { TODAY, createStock } from './data';
+import { TODAY, WAREHOUSES, createStock, type LocationId, type StockRow } from './data';
+import { LOCATION_KEY } from './location';
 
 type View = 'receiving' | 'stock' | 'count' | 'pick' | 'transfers' | 'movements';
 
@@ -70,7 +77,21 @@ const collapsed = ref(false);
 // app, give each view a route and pass RouterLink and the current path to JtSidebar instead.
 const view = ref<View>('receiving');
 
-const stock = ref(createStock());
+// The location picked in the header. Every view reads it; a real app would keep it in the
+// signed-in user's session or a store.
+const location = ref<LocationId>('main');
+provide(LOCATION_KEY, location);
+
+// Each location's stock, kept while you switch, so edits made at one location stay there.
+const stockByLocation = ref<Record<LocationId, StockRow[]>>({
+  main: createStock('main'),
+  north: createStock('north'),
+  store: createStock('store'),
+});
+const stock = computed<StockRow[]>({
+  get: () => stockByLocation.value[location.value],
+  set: (rows) => (stockByLocation.value[location.value] = rows),
+});
 
 const menu = computed<JtMenuItem[]>(() =>
   (

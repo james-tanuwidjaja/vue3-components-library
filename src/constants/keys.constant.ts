@@ -35,3 +35,10 @@ export interface JtPopoverParent {
 
 /** Injection key for the enclosing popover, so nested panels don't close it. */
 export const JT_POPOVER_KEY: InjectionKey<JtPopoverParent> = Symbol('jt-popover');
+
+/**
+ * Injection key for the overlay layer a component renders in: each dialog and drawer provides a
+ * getter for its z-index. Popovers and tooltips teleport to the body, so they read it to open
+ * above that layer instead of under it.
+ */
+export const JT_LAYER_KEY: InjectionKey<() => number> = Symbol('jt-layer');

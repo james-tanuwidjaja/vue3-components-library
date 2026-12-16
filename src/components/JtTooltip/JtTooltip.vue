@@ -15,7 +15,7 @@
       v-if="open && hasContent"
       ref="floatingRef"
       class="jt-tooltip__content"
-      :style="floatingStyles"
+      :style="contentStyles"
       role="tooltip"
     >
       <slot name="content">{{ text }}</slot>
@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, toRef, useSlots } from 'vue';
+import { computed, inject, ref, toRef, useSlots } from 'vue';
 import {
   useFloating,
   autoUpdate,
@@ -33,6 +33,8 @@ import {
   shift,
   type Placement,
 } from '@floating-ui/vue';
+
+import { JT_LAYER_KEY } from '@/constants';
 
 const props = withDefaults(
   defineProps<{
@@ -61,6 +63,13 @@ const { floatingStyles } = useFloating(referenceRef, floatingRef, {
   whileElementsMounted: autoUpdate,
   middleware: [offsetMiddleware(() => props.offset), flip({ padding: 8 }), shift({ padding: 8 })],
 });
+
+// Inside a dialog or drawer, show above it and above its popovers (one step up); elsewhere the
+// stylesheet's z-index applies.
+const layer = inject(JT_LAYER_KEY, null);
+const contentStyles = computed(() =>
+  layer ? { ...floatingStyles.value, zIndex: layer() + 2 } : floatingStyles.value,
+);
 
 function show(): void {
   open.value = true;

@@ -1,7 +1,11 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 
+import { defineComponent, h, nextTick } from 'vue';
+
+import JtDialogProvider from '@/components/JtDialogProvider/JtDialogProvider.vue';
 import JtTooltip from '@/components/JtTooltip/JtTooltip.vue';
+import { dialogStack, openDialog } from '@/composables';
 
 describe('JtTooltip', () => {
   let wrapper: VueWrapper | undefined;
@@ -47,5 +51,29 @@ describe('JtTooltip', () => {
 
     await reference.trigger('focusout');
     expect(content()).toBeNull();
+  });
+
+  it('shows above the dialog it is in, and outside one keeps the stylesheet z-index', async () => {
+    const provider = mount(JtDialogProvider, { attachTo: document.body });
+    const InDialog = defineComponent({
+      render: () =>
+        h(JtTooltip, { text: 'In a dialog' }, () => h('button', { class: 'in-dialog' }, 'Go')),
+    });
+    void openDialog(InDialog);
+    await nextTick();
+    document
+      .querySelector('.in-dialog')!
+      .dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    await nextTick();
+    const overlay = document.querySelector<HTMLElement>('.jt-dialog__overlay')!;
+    const tip = document.querySelector<HTMLElement>('.jt-tooltip__content')!;
+    expect(Number(tip.style.zIndex)).toBe(Number(overlay.style.zIndex) + 2);
+
+    dialogStack.splice(0, dialogStack.length);
+    provider.unmount();
+
+    await mountTooltip().find('.jt-tooltip__reference').trigger('focusin');
+    expect(content()).not.toBeNull();
+    expect((content() as HTMLElement).style.zIndex).toBe('');
   });
 });

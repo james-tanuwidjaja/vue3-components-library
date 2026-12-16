@@ -114,6 +114,8 @@ watch(mobile, () => setDrawerOpen(false));
 watch(() => props.mobileBreakpoint, watchViewport);
 
 function onKeydown(event: KeyboardEvent): void {
+  // Skip an Esc another component already used, such as an open select in the sidebar.
+  if (event.defaultPrevented) return;
   if (event.key === 'Escape' && mobile.value && drawerOpen.value) setDrawerOpen(false);
 }
 

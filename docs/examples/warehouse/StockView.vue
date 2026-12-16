@@ -1,6 +1,9 @@
 <template>
   <div class="ex-view">
-    <JtPageHeader title="Stock levels" :subtitle="`${lowCount} items need reordering`" />
+    <JtPageHeader
+      title="Stock levels"
+      :subtitle="`${locationLabel(location)}: ${lowCount} items need reordering`"
+    />
 
     <p class="ex-note">
       <i class="mdi mdi-information-outline" aria-hidden="true"></i>
@@ -48,7 +51,10 @@ import {
 } from '@james-tanuwidjaja/vue3-components';
 import type { JtTableColumn } from '@james-tanuwidjaja/vue3-components';
 
-import { STOCK_META, ZONES, delay, stockStatus, type StockRow } from './data';
+import { STOCK_META, ZONES, delay, locationLabel, stockStatus, type StockRow } from './data';
+import { useLocation } from './location';
+
+const location = useLocation();
 
 const rows = defineModel<StockRow[]>('rows', { required: true });
 

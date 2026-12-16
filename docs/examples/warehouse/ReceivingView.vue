@@ -2,7 +2,7 @@
   <div class="ex-view">
     <JtPageHeader
       title="Receive a delivery"
-      subtitle="Check the goods in against the delivery note"
+      :subtitle="`Check the goods in at ${locationLabel(location)} against the delivery note`"
     />
 
     <JtForm ref="formRef" :initial-values="initial" @submit="submit">
@@ -90,7 +90,7 @@
                   label="Quantity"
                   :min="1"
                   required
-                  :rules="[required(), atLeast(1)]"
+                  :rules="[required(), min(1)]"
                   density="compact"
                 />
                 <JtDatePicker
@@ -180,6 +180,7 @@ import {
   JtTabPanel,
   JtTabs,
   JtTextField,
+  min,
   notify,
   required,
 } from '@james-tanuwidjaja/vue3-components';
@@ -190,7 +191,10 @@ import type {
   JtTabsStepChange,
 } from '@james-tanuwidjaja/vue3-components';
 
-import { atLeast, TODAY, delay, lookupSku, searchSuppliers, suppliers } from './data';
+import { TODAY, delay, locationLabel, lookupSku, searchSuppliers, suppliers } from './data';
+import { useLocation } from './location';
+
+const location = useLocation();
 
 interface Line {
   sku: string;
@@ -286,9 +290,13 @@ async function submit({ valid }: { valid: boolean }): Promise<void> {
   saving.value = true;
   await delay(800);
   saving.value = false;
-  notify.success(`${summary.value.units} units from ${summary.value.supplier} are in stock.`, {
-    title: `Delivery ${model.reference} received`,
-  });
+  const where = locationLabel(location.value);
+  notify.success(
+    `${summary.value.units} units from ${summary.value.supplier} are in stock at ${where}.`,
+    {
+      title: `Delivery ${model.reference} received`,
+    },
+  );
   formRef.value?.reset();
   model.lines = [];
   step.value = 'supplier';

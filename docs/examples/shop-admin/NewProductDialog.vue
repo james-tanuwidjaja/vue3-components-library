@@ -28,14 +28,14 @@
           thousands=","
           decimal="."
           required
-          :rules="[required(), atLeast(0.01, 'Must be more than 0')]"
+          :rules="[required(), min(0.01, 'Must be more than 0')]"
         />
         <JtNumberField
           v-model="model.stock"
           name="stock"
           label="Opening stock"
           :min="0"
-          :rules="[atLeast(0, `Stock can't be negative`)]"
+          :rules="[min(0, `Stock can't be negative`)]"
         />
         <JtCheckboxGroup
           v-model="model.tags"
@@ -111,13 +111,14 @@ import {
   JtSwitch,
   JtTextField,
   JtTextarea,
+  min,
   pattern,
   required,
   useDialog,
 } from '@james-tanuwidjaja/vue3-components';
 import type { JtFileItem, JtFileUploadOptions } from '@james-tanuwidjaja/vue3-components';
 
-import { atLeast, PRODUCT_TAGS, SHIPPING_OPTIONS, TODAY, delay, type Product } from './data';
+import { PRODUCT_TAGS, SHIPPING_OPTIONS, TODAY, delay, type Product } from './data';
 
 // Resolves the openDialog() promise: the new product, or undefined on Cancel.
 const { close } = useDialog<Omit<Product, 'id'>>();

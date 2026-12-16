@@ -16,7 +16,7 @@ afterEach(() => {
 
 /** Mounts a drawer bound with v-model:open, as an app would. */
 function mountDrawer(props: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
-  const open = ref(props.open ?? true);
+  const open = ref(props.open !== false);
   // A plain component object: the host only renders the drawer.
   const Host = {
     render: () =>

@@ -1,6 +1,9 @@
 <template>
   <div class="ex-view">
-    <JtPageHeader title="Pick and pack" :subtitle="`${orders.length} outbound orders`" />
+    <JtPageHeader
+      title="Pick and pack"
+      :subtitle="`${orders.length} outbound orders from ${locationLabel(location)}`"
+    />
 
     <JtCard>
       <div class="ex-row" style="justify-content: space-between">
@@ -93,9 +96,18 @@ import {
 } from '@james-tanuwidjaja/vue3-components';
 import type { JtRowKey, JtTableColumn } from '@james-tanuwidjaja/vue3-components';
 
-import { PICK_META, createPickOrders, delay, type PickOrder, type PickStatus } from './data';
+import {
+  PICK_META,
+  createPickOrders,
+  delay,
+  locationLabel,
+  type PickOrder,
+  type PickStatus,
+} from './data';
+import { useLocation } from './location';
 
-const orders = ref(createPickOrders());
+const location = useLocation();
+const orders = ref(createPickOrders(location.value));
 const selected = ref<JtRowKey[]>([]);
 
 const statusItems = Object.entries(PICK_META).map(([value, meta]) => ({
