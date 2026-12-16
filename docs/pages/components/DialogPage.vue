@@ -38,7 +38,7 @@
       :component="FieldsInDialog"
       :source="ScheduleDialogSrc"
       title="Form fields in a dialog"
-      since="0.16.1"
+      since="0.17.0"
       description="The dialog component (ScheduleDialog.vue), opened with openDialog(ScheduleDialog). Open the select or the calendar, then press Esc."
     />
 
