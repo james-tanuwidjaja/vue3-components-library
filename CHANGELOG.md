@@ -4,7 +4,7 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
-## Unreleased
+## [0.17.0] - 2026-12-17
 
 ### Added
 - `aria-label`, `aria-labelledby` and `aria-describedby` set on `JtSelect`, `JtAutocomplete`, `JtDatePicker`, `JtDateTimePicker`, `JtDateRangePicker`, `JtDateTimeRangePicker` or `JtTimePicker` now reach the control you type in or open, not the field's wrapper, so a field without a visible label (in a header or a toolbar) still has a name for screen readers: `<JtSelect :items="sites" aria-label="Location" />`. Other attributes, such as `class` and `style`, stay on the wrapper.

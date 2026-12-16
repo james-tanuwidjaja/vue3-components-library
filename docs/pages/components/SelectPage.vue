@@ -41,7 +41,7 @@
       :source="NoLabelSrc"
       title="Named by aria-label"
       description="A compact select in a sentence, with no visible label."
-      since="0.16.1"
+      since="0.17.0"
     />
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>

@@ -40,7 +40,7 @@
       :component="TableCard"
       :source="TableCardSrc"
       title="Under a table"
-      since="0.16.1"
+      since="0.17.0"
       description="A padding-none card with a table and an action bar."
     />
 
