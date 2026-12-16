@@ -16,6 +16,33 @@
       title="Multiple"
       description="Set `multiple` for an array model with removable chips."
     />
+
+    <h2>Without a visible label</h2>
+    <p>
+      With
+      <code>label</code>
+      the field is named by its label for screen readers. Without one, in a header or a toolbar,
+      pass
+      <code>aria-label</code>
+      (or
+      <code>aria-labelledby</code>
+      ): it goes to the field's combobox, not to its wrapper, and so do
+      <code>aria-describedby</code>
+      and the same attributes on
+      <code>JtAutocomplete</code>
+      and the date and time pickers. Other attributes, such as
+      <code>class</code>
+      and
+      <code>style</code>
+      , stay on the wrapper.
+    </p>
+    <DocExample
+      :component="NoLabel"
+      :source="NoLabelSrc"
+      title="Named by aria-label"
+      description="A compact select in a sentence, with no visible label."
+      since="0.16.1"
+    />
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>
 </template>
@@ -28,6 +55,8 @@ import type { ApiRow } from '../../types';
 
 import Basic from '../../examples/select/Basic.vue';
 import BasicSrc from '../../examples/select/Basic.vue?raw';
+import NoLabel from '../../examples/select/NoLabel.vue';
+import NoLabelSrc from '../../examples/select/NoLabel.vue?raw';
 import Multiple from '../../examples/select/Multiple.vue';
 import MultipleSrc from '../../examples/select/Multiple.vue?raw';
 

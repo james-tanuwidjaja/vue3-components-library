@@ -1,5 +1,10 @@
 import type { ValidationRule } from '@/types';
 
+// Each helper takes its value type plus `null` and `undefined`, so it fits a field whose value
+// can be empty (JtNumberField's `number | null`, JtDatePicker's `string | null`). A rule that
+// accepts a wider value can be used wherever a narrower one is expected, and every helper lets
+// an empty value pass (only `required()` rejects it).
+
 const isEmpty = (value: unknown): boolean =>
   value === null ||
   value === undefined ||
@@ -14,7 +19,7 @@ export const required =
 
 /** String/array length must be at least `min`. */
 export const minLength =
-  (min: number, message?: string): ValidationRule<string | unknown[]> =>
+  (min: number, message?: string): ValidationRule<string | unknown[] | null | undefined> =>
   (value) =>
     isEmpty(value) ||
     (value?.length ?? 0) >= min ||
@@ -22,7 +27,7 @@ export const minLength =
 
 /** String/array length must be at most `max`. */
 export const maxLength =
-  (max: number, message?: string): ValidationRule<string | unknown[]> =>
+  (max: number, message?: string): ValidationRule<string | unknown[] | null | undefined> =>
   (value) =>
     isEmpty(value) ||
     (value?.length ?? 0) <= max ||
@@ -30,13 +35,13 @@ export const maxLength =
 
 /** Numeric value must be >= `min`. */
 export const min =
-  (minValue: number, message?: string): ValidationRule<number> =>
+  (minValue: number, message?: string): ValidationRule<number | null | undefined> =>
   (value) =>
     isEmpty(value) || Number(value) >= minValue || (message ?? `Must be at least ${minValue}`);
 
 /** Numeric value must be <= `max`. */
 export const max =
-  (maxValue: number, message?: string): ValidationRule<number> =>
+  (maxValue: number, message?: string): ValidationRule<number | null | undefined> =>
   (value) =>
     isEmpty(value) || Number(value) <= maxValue || (message ?? `Must be at most ${maxValue}`);
 
@@ -44,7 +49,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Value must look like an email address. */
 export const email =
-  (message = 'Must be a valid email address'): ValidationRule<string> =>
+  (message = 'Must be a valid email address'): ValidationRule<string | null | undefined> =>
   (value) =>
     isEmpty(value) || EMAIL_RE.test(String(value)) || message;
 
@@ -56,7 +61,7 @@ export const numeric =
 
 /** Value must match the given regular expression. */
 export const pattern =
-  (re: RegExp, message = 'Invalid format'): ValidationRule<string> =>
+  (re: RegExp, message = 'Invalid format'): ValidationRule<string | null | undefined> =>
   (value) =>
     isEmpty(value) || re.test(String(value)) || message;
 

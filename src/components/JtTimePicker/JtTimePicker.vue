@@ -1,14 +1,17 @@
 <template>
   <JtFieldShell
+    v-bind="rootAttrs()"
     :label="label"
     :required="required"
     :for-id="inputId"
+    :label-id="labelId"
     :error="errorMessage"
     :hint="hint"
     :loading="loading"
   >
     <JtTimeInput
       :id="inputId"
+      v-bind="controlAria()"
       :model-value="modelValue"
       :format="displayFormat"
       :min="min"
@@ -31,8 +34,11 @@ import { computed, useId } from 'vue';
 
 import JtFieldShell from '../internal/JtFieldShell.vue';
 import JtTimeInput from '../internal/JtTimeInput.vue';
-import { useDefaults, useField, useJtConfig } from '@/composables';
+import { useControlAria, useDefaults, useField, useJtConfig } from '@/composables';
 import type { JtDensity, ValidationRule } from '@/types';
+
+// aria-label and friends go to the control, not the wrapper (see useControlAria).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<{
@@ -70,6 +76,8 @@ const props = withDefaults(
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>();
 
 const inputId = useId();
+const labelId = `${inputId}-label`;
+const { rootAttrs, controlAria } = useControlAria();
 const config = useJtConfig();
 const pick = useDefaults('JtTimePicker');
 const density = computed(() => pick<JtDensity>('density', props.density, 'comfortable'));

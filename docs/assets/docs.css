@@ -44,9 +44,18 @@ a.jt-menu__link:hover {
 /* Header / sidebar chrome                                            */
 /* ------------------------------------------------------------------ */
 .doc-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
   font-size: 1rem;
   color: var(--color-jt-on-surface);
+  white-space: nowrap;
+}
+.doc-brand__logo {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 .doc-brand:hover {
   text-decoration: none;
@@ -471,6 +480,18 @@ a.jt-menu__link:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* The Warehouse header's location switcher: room for the longest name. On a phone the brand
+   keeps only its icon, so the header still fits. */
+.ex-location {
+  width: 11rem;
+}
+
+@media (max-width: 480px) {
+  .ex-brand__name {
+    display: none;
+  }
 }
 
 .ex-muted {

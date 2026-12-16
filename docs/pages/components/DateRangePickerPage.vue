@@ -63,6 +63,15 @@
       keys move, Enter picks and Esc goes back to the days.
     </p>
 
+    <p>
+      Without a visible
+      <code>label</code>
+      , name the field with
+      <code>aria-label</code>
+      : it goes to the field's control, not its wrapper (see
+      <router-link to="/components/select">Select</router-link>
+      ).
+    </p>
     <h2>API</h2>
     <DocApiTable title="Props" :rows="apiProps" />
     <DocApiTable title="Shortcut (JtRangePreset)" :rows="apiPreset" />

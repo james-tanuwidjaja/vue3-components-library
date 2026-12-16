@@ -1,7 +1,7 @@
 // Mock data for the shop admin example. Everything is fictional and deterministic: dates are
 // fixed offsets from TODAY, and "random" spreads come from index arithmetic, not Math.random().
-import { formatMoney, min } from '@james-tanuwidjaja/vue3-components';
-import type { JtDateRange, ValidationRule } from '@james-tanuwidjaja/vue3-components';
+import { formatMoney } from '@james-tanuwidjaja/vue3-components';
+import type { JtDateRange } from '@james-tanuwidjaja/vue3-components';
 
 export const TODAY = '2026-12-16';
 
@@ -12,15 +12,6 @@ const BASE = Date.parse(`${TODAY}T00:00:00Z`);
 export function day(offset: number): string {
   return new Date(BASE + offset * DAY_MS).toISOString().slice(0, 10);
 }
-
-/**
- * `min()` for JtNumberField and JtMoneyField, whose rules take `number | null`: an empty field
- * passes (add `required()` for that), a number must be at least `minValue`.
- */
-export const atLeast =
-  (minValue: number, message?: string): ValidationRule<number | null> =>
-  (value) =>
-    value === null || min(minValue, message)(value);
 
 /** Stands in for network latency, so loading states show. */
 export function delay(ms = 400): Promise<void> {

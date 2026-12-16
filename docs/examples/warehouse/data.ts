@@ -1,7 +1,5 @@
 // Mock data for the warehouse example. Everything is fictional and deterministic: dates are
 // fixed offsets from TODAY, and "random" spreads come from index arithmetic, not Math.random().
-import { min } from '@james-tanuwidjaja/vue3-components';
-import type { ValidationRule } from '@james-tanuwidjaja/vue3-components';
 
 export const TODAY = '2026-12-16';
 
@@ -12,15 +10,6 @@ const BASE = Date.parse(`${TODAY}T00:00:00Z`);
 export function day(offset: number): string {
   return new Date(BASE + offset * DAY_MS).toISOString().slice(0, 10);
 }
-
-/**
- * `min()` for JtNumberField and JtMoneyField, whose rules take `number | null`: an empty field
- * passes (add `required()` for that), a number must be at least `minValue`.
- */
-export const atLeast =
-  (minValue: number, message?: string): ValidationRule<number | null> =>
-  (value) =>
-    value === null || min(minValue, message)(value);
 
 /** Stands in for network latency, so loading states show. */
 export function delay(ms = 400): Promise<void> {
@@ -86,11 +75,59 @@ export async function searchSuppliers(
 
 // ---- Locations --------------------------------------------------------------------------------
 
-export const WAREHOUSES = [
+export type LocationId = 'main' | 'north' | 'store';
+
+export const WAREHOUSES: { value: LocationId; label: string }[] = [
   { value: 'main', label: 'Main warehouse' },
   { value: 'north', label: 'North depot' },
   { value: 'store', label: 'Shop back room' },
 ];
+
+export const locationLabel = (id: LocationId): string =>
+  WAREHOUSES.find((w) => w.value === id)?.label ?? id;
+
+/**
+ * What makes each location's mock data differ: which catalog items it stocks, how its
+ * quantities compare with the main warehouse's, and who it ships to.
+ */
+interface Site {
+  /** Catalog indexes the location stocks. */
+  items: number[];
+  /** Multiplies the main warehouse's quantities. */
+  scale: number;
+  /** Shifts which item gets which quantity, so each site runs low on different things. */
+  shift: number;
+  orders: number;
+  firstOrder: number;
+  destinations: string[];
+}
+
+const SITES: Record<LocationId, Site> = {
+  main: {
+    items: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    scale: 1,
+    shift: 0,
+    orders: 14,
+    firstOrder: 5210,
+    destinations: ['Riverside store', 'Hillcrest store', 'Online orders', 'Lakeview store'],
+  },
+  north: {
+    items: [0, 1, 2, 4, 5, 7, 9],
+    scale: 0.5,
+    shift: 3,
+    orders: 8,
+    firstOrder: 7310,
+    destinations: ['Hillcrest store', 'Westbrook store', 'Online orders'],
+  },
+  store: {
+    items: [1, 3, 5, 6, 8],
+    scale: 0.1,
+    shift: 5,
+    orders: 4,
+    firstOrder: 9120,
+    destinations: ['Shop floor', 'Click and collect'],
+  },
+};
 
 export const ZONES = ['A', 'B', 'C'];
 
@@ -126,17 +163,20 @@ export const STOCK_META: Record<StockStatus, { label: string; color: string }> =
 
 const QUANTITIES = [240, 18, 96, 0, 410, 12, 75, 160, 0, 54];
 
-export function createStock(): StockRow[] {
-  return catalog.map((item, i) => {
+export function createStock(location: LocationId = 'main'): StockRow[] {
+  const site = SITES[location];
+  return site.items.map((index, i) => {
+    const item = catalog[index];
     const zone = ZONES[i % ZONES.length];
-    const qty = QUANTITIES[i];
+    const qty = Math.round(QUANTITIES[(index + site.shift) % QUANTITIES.length] * site.scale);
     // Split the quantity over one to three bins in the item's zone.
     const binCount = qty === 0 ? 1 : 1 + (i % 3);
     const bins = Array.from({ length: binCount }, (_, b) => ({
       bin: `${zone}-${String(1 + ((i + b) % 6)).padStart(2, '0')}-${String(1 + b * 2).padStart(2, '0')}`,
       qty: b === binCount - 1 ? qty - Math.floor(qty / binCount) * b : Math.floor(qty / binCount),
     }));
-    return { id: item.sku, sku: item.sku, name: item.name, zone, qty, reorderAt: 20, bins };
+    const reorderAt = Math.max(2, Math.round(20 * site.scale));
+    return { id: item.sku, sku: item.sku, name: item.name, zone, qty, reorderAt, bins };
   });
 }
 
@@ -151,8 +191,8 @@ export interface CountRow {
   counted: number | null;
 }
 
-export function createCount(): CountRow[] {
-  return createStock()
+export function createCount(location: LocationId = 'main'): CountRow[] {
+  return createStock(location)
     .filter((row) => row.zone !== 'C')
     .flatMap((row) => row.bins.map((b) => ({ sku: row.sku, name: row.name, ...b })))
     .map((row) => ({
@@ -185,15 +225,20 @@ export interface PickOrder {
   status: PickStatus;
 }
 
-const DESTINATIONS = ['Riverside store', 'Hillcrest store', 'Online orders', 'Lakeview store'];
-
-export function createPickOrders(): PickOrder[] {
-  return Array.from({ length: 14 }, (_, i) => {
+export function createPickOrders(location: LocationId = 'main'): PickOrder[] {
+  const site = SITES[location];
+  return Array.from({ length: site.orders }, (_, i) => {
     const lines = 3 + ((i * 5) % 9);
-    const status: PickStatus = i < 3 ? 'packed' : i < 6 ? 'picking' : 'open';
+    // About a fifth packed and a quarter being picked; the rest are open.
+    const status: PickStatus =
+      i < Math.round(site.orders * 0.2)
+        ? 'packed'
+        : i < Math.round(site.orders * 0.43)
+          ? 'picking'
+          : 'open';
     return {
-      id: `PO-${5210 + i}`,
-      destination: DESTINATIONS[i % DESTINATIONS.length],
+      id: `PO-${site.firstOrder + i}`,
+      destination: site.destinations[i % site.destinations.length],
       lines,
       picked: status === 'packed' ? lines : status === 'picking' ? Math.floor(lines / 2) : 0,
       due: day(i % 3),
@@ -206,8 +251,8 @@ export function createPickOrders(): PickOrder[] {
 
 export interface Transfer {
   id: string;
-  from: string;
-  to: string;
+  from: LocationId;
+  to: LocationId;
   sku: string;
   qty: number;
   at: Date;

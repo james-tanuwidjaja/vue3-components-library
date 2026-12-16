@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/james-tanuwidjaja/vue3-components-library/main/docs/public/logo.png" alt="Jt Components logo" width="120" height="120" />
+</p>
+
 # Jt Components for Vue 3
 
 [![npm](https://img.shields.io/npm/v/@james-tanuwidjaja/vue3-components.svg)](https://www.npmjs.com/package/@james-tanuwidjaja/vue3-components)

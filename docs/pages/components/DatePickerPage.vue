@@ -31,6 +31,15 @@
       since="0.16.0"
       description="The calendar has a Today button under the days: it picks today and closes, even after you paged or jumped to a far-off month or year. It's disabled when min, max or disabled-date rule out today. Setting today-button to false hides it, today-label changes its text, and createJt({ defaults: { JtDatePicker: { todayButton: false } } }) hides it everywhere."
     />
+    <p>
+      Without a visible
+      <code>label</code>
+      , name the field with
+      <code>aria-label</code>
+      : it goes to the field's control, not its wrapper (see
+      <router-link to="/components/select">Select</router-link>
+      ).
+    </p>
     <DocApiTable title="Props" :rows="apiProps" />
   </DocPage>
 </template>

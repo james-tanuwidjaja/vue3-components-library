@@ -26,6 +26,24 @@
       description="Scroll the box: Save and Cancel stay in view until the form ends. align between puts a status on the left."
     />
 
+    <h2>In a card without padding</h2>
+    <p>
+      In a
+      <RouterLink to="/components/card">JtCard</RouterLink>
+      with
+      <code>padding="none"</code>
+      , such as a card holding a table, the bar takes the card's edge padding on the sides, like the
+      card's header and footer, instead of touching its borders. Put it directly in the card.
+    </p>
+
+    <DocExample
+      :component="TableCard"
+      :source="TableCardSrc"
+      title="Under a table"
+      since="0.16.1"
+      description="A padding-none card with a table and an action bar."
+    />
+
     <h2>API</h2>
     <DocApiTable title="Props" :rows="apiProps" />
     <DocApiTable title="Slots" :rows="apiSlots" />
@@ -43,6 +61,8 @@ import type { ApiRow } from '../../types';
 
 import StickyForm from '../../examples/action-bar/StickyForm.vue';
 import StickyFormSrc from '../../examples/action-bar/StickyForm.vue?raw';
+import TableCard from '../../examples/action-bar/TableCard.vue';
+import TableCardSrc from '../../examples/action-bar/TableCard.vue?raw';
 
 const apiProps: ApiRow[] = [
   {

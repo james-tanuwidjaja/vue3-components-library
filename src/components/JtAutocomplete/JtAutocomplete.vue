@@ -1,8 +1,10 @@
 <template>
   <JtFieldShell
+    v-bind="rootAttrs()"
     :label="label"
     :required="required"
     :for-id="inputId"
+    :label-id="labelId"
     :error="errorMessage"
     :hint="hint"
     :loading="loading"
@@ -23,9 +25,9 @@
                 &times;
               </button>
             </span>
-            <input ref="input" v-bind="inputAttrs" v-model="query" />
+            <input ref="input" v-bind="{ ...inputAttrs, ...controlAria() }" v-model="query" />
           </div>
-          <input v-else v-bind="inputAttrs" v-model="query" />
+          <input v-else v-bind="{ ...inputAttrs, ...controlAria() }" v-model="query" />
 
           <JtSpinner v-if="busy" size="sm" label="" />
           <button
@@ -81,9 +83,12 @@ import { computed, onBeforeUnmount, ref, shallowRef, useId, useTemplateRef, watc
 import JtFieldShell from '../internal/JtFieldShell.vue';
 import JtPopover from '../internal/JtPopover.vue';
 import JtSpinner from '../JtSpinner/JtSpinner.vue';
-import { useDefaults, useField } from '@/composables';
+import { useControlAria, useDefaults, useField } from '@/composables';
 import { deepEqual } from '@/utils';
 import type { JtAutocompleteSearch, JtDensity, ValidationRule } from '@/types';
+
+// aria-label and friends go to the control, not the wrapper (see useControlAria).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<{
@@ -160,6 +165,8 @@ const emit = defineEmits<{
 }>();
 
 const inputId = useId();
+const labelId = `${inputId}-label`;
+const { rootAttrs, controlAria } = useControlAria();
 const listId = useId();
 const pick = useDefaults('JtAutocomplete');
 const density = computed(() => pick<JtDensity>('density', props.density, 'comfortable'));

@@ -4,6 +4,19 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Added
+- `aria-label`, `aria-labelledby` and `aria-describedby` set on `JtSelect`, `JtAutocomplete`, `JtDatePicker`, `JtDateTimePicker`, `JtDateRangePicker`, `JtDateTimeRangePicker` or `JtTimePicker` now reach the control you type in or open, not the field's wrapper, so a field without a visible label (in a header or a toolbar) still has a name for screen readers: `<JtSelect :items="sites" aria-label="Location" />`. Other attributes, such as `class` and `style`, stay on the wrapper.
+
+### Fixed
+- Selects, autocompletes, date and time pickers, action menus, table filters and column menus, and tooltips open above the dialog or drawer they are in instead of behind it, also in stacked dialogs and drawers.
+- Esc in an open select, autocomplete, date or time picker, or action menu inside a dialog closes only that list or calendar; the next Esc closes the dialog. An open list in the mobile sidebar no longer closes the sidebar with it.
+- `JtDatePicker` and `JtDateTimePicker` close their calendar on Esc.
+- `JtSelect`, `JtDatePicker` and `JtDateTimePicker` are named by their label for screen readers (they had no accessible name), and the date pickers' field is announced as a combobox.
+- `JtActionBar` in a `padding="none"` `JtCard`, such as under a table, gets side padding like the card's header and footer instead of touching the card's borders.
+- `min()` and `max()` work in the `rules` of `JtNumberField` and `JtMoneyField` in TypeScript without a cast, and `pattern()` and `email()` in those of `JtDatePicker` and `JtTimePicker`: the rule helpers now accept `null` and `undefined` in their types. Empty values pass as before.
+
 ## [0.16.0] - 2026-12-15
 
 ### Added

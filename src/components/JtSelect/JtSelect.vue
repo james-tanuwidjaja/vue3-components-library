@@ -1,8 +1,10 @@
 <template>
   <JtFieldShell
+    v-bind="rootAttrs()"
     :label="label"
     :required="required"
     :for-id="inputId"
+    :label-id="labelId"
     :error="errorMessage"
     :hint="hint"
     :loading="loading"
@@ -10,9 +12,11 @@
     <JtPopover v-model:open="open" placement="bottom-start">
       <template #reference>
         <div
+          :id="inputId"
           class="jt-field__control jt-field__control--clickable"
           :class="controlClasses"
           role="combobox"
+          v-bind="controlAria(label ? labelId : undefined)"
           :aria-expanded="open"
           :tabindex="disabled ? -1 : 0"
           @click="toggle"
@@ -113,9 +117,12 @@ import { computed, nextTick, ref, useId, watch } from 'vue';
 
 import JtFieldShell from '../internal/JtFieldShell.vue';
 import JtPopover from '../internal/JtPopover.vue';
-import { useDefaults, useField } from '@/composables';
+import { useControlAria, useDefaults, useField } from '@/composables';
 import { deepEqual } from '@/utils';
 import type { JtDensity, ValidationRule } from '@/types';
+
+// aria-label and friends go to the control, not the wrapper (see useControlAria).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<{
@@ -157,6 +164,8 @@ const props = withDefaults(
 const emit = defineEmits<{ 'update:modelValue': [value: unknown] }>();
 
 const inputId = useId();
+const labelId = `${inputId}-label`;
+const { rootAttrs, controlAria } = useControlAria();
 const pick = useDefaults('JtSelect');
 const density = computed(() => pick<JtDensity>('density', props.density, 'comfortable'));
 

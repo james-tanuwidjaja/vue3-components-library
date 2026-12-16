@@ -71,7 +71,7 @@
               thousands=","
               decimal="."
               required
-              :rules="[required(), atLeast(1, 'Must be more than 0')]"
+              :rules="[required(), min(1, 'Must be more than 0')]"
             />
           </div>
         </JtTabPanel>
@@ -144,6 +144,7 @@ import {
   JtTabs,
   JtTextField,
   email,
+  min,
   notify,
   required,
 } from '@james-tanuwidjaja/vue3-components';
@@ -154,7 +155,7 @@ import type {
   JtTabsStepChange,
 } from '@james-tanuwidjaja/vue3-components';
 
-import { atLeast, DEPARTMENTS, EQUIPMENT, MONEY, TODAY, delay, type Employee } from './data';
+import { DEPARTMENTS, EQUIPMENT, MONEY, TODAY, delay, type Employee } from './data';
 
 const emit = defineEmits<{ hired: [employee: Omit<Employee, 'id'>] }>();
 

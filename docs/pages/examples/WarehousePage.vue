@@ -1,7 +1,7 @@
 <template>
   <ExampleApp
     title="Warehouse"
-    lead="Warehouse management for one site: receive deliveries by scanning items, watch stock levels per bin, run a stock count from a CSV, pick and ship orders, plan transfers and browse the movement log. Mock data; nothing leaves your browser."
+    lead="Warehouse management for three sites, switched from the header: receive deliveries by scanning items, watch stock levels per bin, run a stock count from a CSV, pick and ship orders, plan transfers and browse the movement log. Mock data; nothing leaves your browser."
     :app="App"
     folder="warehouse"
     :sources="sources"

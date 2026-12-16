@@ -57,9 +57,9 @@ describe('JtAutocomplete', () => {
 
   it('calls search after the debounce and shows its results', async () => {
     vi.useFakeTimers();
-    const search = vi.fn(async (query: string) =>
-      people.filter((p) => p.name.toLowerCase().includes(query)),
-    );
+    const search = vi.fn<
+      (query: string, context: { signal: AbortSignal }) => Promise<typeof people>
+    >(async (query) => people.filter((p) => p.name.toLowerCase().includes(query)));
     const wrapper = mount(JtAutocomplete, {
       props: { ...base, search, debounce: 200 },
       attachTo: document.body,

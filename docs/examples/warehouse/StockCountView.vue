@@ -1,6 +1,9 @@
 <template>
   <div class="ex-view">
-    <JtPageHeader title="Stock count" subtitle="Zones A and B, cycle count for December" />
+    <JtPageHeader
+      title="Stock count"
+      :subtitle="`${locationLabel(location)}, zones A and B, cycle count for December`"
+    />
 
     <JtCard>
       <div class="ex-row" style="justify-content: space-between">
@@ -76,9 +79,11 @@ import {
 } from '@james-tanuwidjaja/vue3-components';
 import type { JtSmartTableChanges, JtTableColumn } from '@james-tanuwidjaja/vue3-components';
 
-import { createCount, delay, type CountRow } from './data';
+import { createCount, delay, locationLabel, type CountRow } from './data';
+import { useLocation } from './location';
 
-const rows = ref(createCount());
+const location = useLocation();
+const rows = ref(createCount(location.value));
 const table = useTemplateRef<InstanceType<typeof JtSmartTable>>('table');
 const posted = ref(false);
 
