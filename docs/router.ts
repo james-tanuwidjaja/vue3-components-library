@@ -33,6 +33,14 @@ export const nav: DocNavSection[] = [
     ],
   },
   {
+    title: 'Examples',
+    items: [
+      { label: 'Shop admin', to: '/examples/shop-admin', icon: 'mdi mdi-storefront-outline' },
+      { label: 'HR portal', to: '/examples/hr-portal', icon: 'mdi mdi-account-group-outline' },
+      { label: 'Warehouse', to: '/examples/warehouse', icon: 'mdi mdi-warehouse' },
+    ],
+  },
+  {
     title: 'Form inputs',
     items: [
       { label: 'Button', to: '/components/button', icon: 'mdi mdi-gesture-tap-button' },
@@ -212,6 +220,12 @@ export const routes: RouteRecordRaw[] = [
   { path: '/roadmap', component: () => import('./pages/RoadmapPage.vue') },
   { path: '/guides/form', component: () => import('./pages/guides/FormPage.vue') },
   { path: '/guides/layout', component: () => import('./pages/guides/LayoutPage.vue') },
+  {
+    path: '/examples/shop-admin',
+    component: () => import('./pages/examples/ShopAdminPage.vue'),
+  },
+  { path: '/examples/hr-portal', component: () => import('./pages/examples/HrPortalPage.vue') },
+  { path: '/examples/warehouse', component: () => import('./pages/examples/WarehousePage.vue') },
   { path: '/components/button', component: () => import('./pages/components/ButtonPage.vue') },
   {
     path: '/components/text-field',

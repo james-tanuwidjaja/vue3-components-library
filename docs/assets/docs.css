@@ -384,3 +384,175 @@ a.jt-menu__link:hover {
 .doc-page__unreleased {
   margin-top: 0.75rem;
 }
+
+/* ------------------------------------------------------------------ */
+/* Real-world examples (docs/examples/<app>/, docs/pages/examples/)   */
+/* ------------------------------------------------------------------ */
+/* Example pages get more width: each one shows a whole app. */
+.doc-main:has(.ex-page) {
+  max-width: 80rem;
+}
+
+/* The app runs in a bordered frame with its own JtLayout, scrolling inside. */
+.ex-frame {
+  height: min(42.5rem, calc(100dvh - 7rem));
+  min-height: 28rem;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--color-jt-border);
+  border-radius: var(--radius-jt-lg);
+  overflow: hidden;
+  line-height: 1.5;
+  /* Makes the frame the containing block for position: fixed children, so the inner sidebar
+     drawer (narrow screens) opens inside the frame instead of over the docs page. */
+  transform: translateZ(0);
+}
+
+/* JtLayout fills the viewport by default; here it fills the frame. */
+.ex-frame .jt-layout {
+  height: 100%;
+}
+
+.ex-frame .jt-layout--mobile .jt-layout__sidebar {
+  max-width: calc(100% - 3.5rem);
+}
+
+/* The docs prose styles (margins, list padding) stop at the frame: the app gets what it would
+   get on its own, the library's and the browser's defaults. Helpers below that set margins or
+   padding on these elements repeat their class to come out on top (and still work in drawers,
+   which are teleported out of the frame). */
+.doc-prose .ex-frame :is(p, ul, ol, li, h2, h3) {
+  margin: revert-layer;
+  padding: revert-layer;
+}
+
+/* Layout helpers shared by the example apps. */
+.ex-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ex-brand i {
+  font-size: 1.25rem;
+  color: var(--color-jt-primary);
+}
+
+.ex-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 2rem;
+}
+
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+}
+
+.ex-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.ex-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.ex-span {
+  grid-column: 1 / -1;
+}
+
+.ex-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ex-muted {
+  font-size: 0.8125rem;
+  color: var(--color-jt-muted);
+}
+
+.ex-stat__label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-jt-muted);
+}
+
+.ex-stat__value {
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-hint-icon {
+  cursor: help;
+}
+
+/* A one-line note where the view works around a missing component. */
+.ex-note {
+  display: flex;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--color-jt-muted);
+}
+
+.ex-person {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.ex-link-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-jt-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ex-link-btn:hover {
+  text-decoration: underline;
+}
+
+.ex-list.ex-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-list.ex-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--color-jt-border);
+}
+.ex-list.ex-list > li:last-child {
+  border-bottom: none;
+}
+
+/* Coverage and component lists on the example pages. */
+.ex-components {
+  columns: 3 12rem;
+  column-gap: 2rem;
+}
+
+.ex-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
