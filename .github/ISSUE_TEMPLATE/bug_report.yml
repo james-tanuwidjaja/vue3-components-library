@@ -83,6 +83,9 @@ body:
         - JtPageHeader
         - JtCard
         - JtActionBar
+        - JtKanban or JtSortableList
+        - JtChart or JtStatCard
+        - JtScanField
         - The createJt() plugin or its options
         - Theming, tokens or the stylesheet
         - Types or composables

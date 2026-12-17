@@ -34,15 +34,17 @@ createApp(App).use(createJt()).mount('#app');
 
 Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()` and `notify()`, mount `<JtDialogProvider />` and `<JtToastProvider />` once in your root component. Pass `createJt({ theme: { colors, radius } })` to set your brand; see [Theming](https://james-tanuwidjaja.github.io/vue3-components-library/theming).
 
+`JtChart` draws with [Chart.js](https://www.chartjs.org/), an optional peer dependency: if you use it, `npm install chart.js`, register it and pass `createJt({ chart: Chart })`; see [Chart](https://james-tanuwidjaja.github.io/vue3-components-library/components/chart).
+
 ## Components
 
 | Group | Components |
 | --- | --- |
-| Form inputs | `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect` · `JtAutocomplete` · `JtFileUpload` |
+| Form inputs | `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect` · `JtAutocomplete` · `JtFileUpload` · `JtScanField` |
 | Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` · `JtCheckboxGroup` |
 | Pickers | `JtDatePicker` · `JtDateTimePicker` · `JtTimePicker` · `JtDateRangePicker` · `JtDateTimeRangePicker` |
 | Forms | `JtForm` |
-| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` · `JtInfiniteScroll` |
+| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` · `JtInfiniteScroll` · `JtKanban` · `JtSortableList` · `JtChart` · `JtStatCard` |
 | Navigation | `JtTabs` · `JtTabPanel` · `JtPagination` |
 | Feedback | `JtAlert` · `JtEmptyState` · `JtDialog` · `JtDialogProvider` · `JtDrawer` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` · `JtProgress` · `JtSpinner` |
 | Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` · `JtPageHeader` · `JtCard` · `JtActionBar` |

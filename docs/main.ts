@@ -18,4 +18,12 @@ const router = createRouter({
 // The layout scrolls its main area, not the window; see scroll.util.ts.
 installMainScroll(router);
 
-createApp(App).use(createJt()).use(router).mount('#app');
+const jt = createJt();
+createApp(App).use(jt).use(router).mount('#app');
+
+// JtChart draws with Chart.js, which apps install and hand to createJt({ chart }). The docs load
+// it after the app, so pages without charts don't wait for it; charts draw once it's there.
+void import('chart.js').then(({ Chart, registerables }) => {
+  Chart.register(...registerables);
+  jt.config.chart = Chart;
+});
