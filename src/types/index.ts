@@ -18,3 +18,6 @@ export * from './progress.type';
 export * from './infinite-scroll.type';
 export * from './autocomplete.type';
 export * from './file-upload.type';
+export * from './board.type';
+export * from './chart.type';
+export * from './stat-card.type';

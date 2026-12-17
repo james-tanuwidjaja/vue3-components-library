@@ -61,6 +61,12 @@ export const nav: DocNavSection[] = [
         icon: 'mdi mdi-paperclip',
         since: '0.14.0',
       },
+      {
+        label: 'Scan Field',
+        to: '/components/scan-field',
+        icon: 'mdi mdi-barcode-scan',
+        since: '0.18.0',
+      },
     ],
   },
   {
@@ -136,6 +142,30 @@ export const nav: DocNavSection[] = [
         to: '/components/infinite-scroll',
         icon: 'mdi mdi-arrow-down-bold-box-outline',
         since: '0.14.0',
+      },
+      {
+        label: 'Kanban',
+        to: '/components/kanban',
+        icon: 'mdi mdi-view-column-outline',
+        since: '0.18.0',
+      },
+      {
+        label: 'Sortable List',
+        to: '/components/sortable-list',
+        icon: 'mdi mdi-drag-vertical',
+        since: '0.18.0',
+      },
+      {
+        label: 'Chart',
+        to: '/components/chart',
+        icon: 'mdi mdi-chart-line',
+        since: '0.18.0',
+      },
+      {
+        label: 'Stat Card',
+        to: '/components/stat-card',
+        icon: 'mdi mdi-chart-box-outline',
+        since: '0.18.0',
       },
     ],
   },
@@ -325,6 +355,17 @@ export const routes: RouteRecordRaw[] = [
   { path: '/components/skeleton', component: () => import('./pages/components/SkeletonPage.vue') },
   { path: '/components/progress', component: () => import('./pages/components/ProgressPage.vue') },
   { path: '/components/spinner', component: () => import('./pages/components/SpinnerPage.vue') },
+  {
+    path: '/components/scan-field',
+    component: () => import('./pages/components/ScanFieldPage.vue'),
+  },
+  { path: '/components/kanban', component: () => import('./pages/components/KanbanPage.vue') },
+  {
+    path: '/components/sortable-list',
+    component: () => import('./pages/components/SortableListPage.vue'),
+  },
+  { path: '/components/chart', component: () => import('./pages/components/ChartPage.vue') },
+  { path: '/components/stat-card', component: () => import('./pages/components/StatCardPage.vue') },
   {
     path: '/components/pagination',
     component: () => import('./pages/components/PaginationPage.vue'),

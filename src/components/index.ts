@@ -47,3 +47,8 @@ export { default as JtPagination } from './JtPagination/JtPagination.vue';
 export { default as JtInfiniteScroll } from './JtInfiniteScroll/JtInfiniteScroll.vue';
 export { default as JtAutocomplete } from './JtAutocomplete/JtAutocomplete.vue';
 export { default as JtFileUpload } from './JtFileUpload/JtFileUpload.vue';
+export { default as JtKanban } from './JtKanban/JtKanban.vue';
+export { default as JtSortableList } from './JtSortableList/JtSortableList.vue';
+export { default as JtChart } from './JtChart/JtChart.vue';
+export { default as JtScanField } from './JtScanField/JtScanField.vue';
+export { default as JtStatCard } from './JtStatCard/JtStatCard.vue';

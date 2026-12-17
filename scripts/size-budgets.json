@@ -1,7 +1,7 @@
 {
-  "(everything)": 70.5,
-  "(styles.css)": 15,
-  "createJt": 69.5,
+  "(everything)": 78,
+  "(styles.css)": 16,
+  "createJt": 77,
   "JtButton": 5.5,
   "JtDataTable": 36.5,
   "JtSmartTable": 41.5,
@@ -17,5 +17,10 @@
   "JtCheckboxGroup": 6,
   "JtInfiniteScroll": 6.5,
   "JtAutocomplete": 16,
-  "JtFileUpload": 8.5
+  "JtFileUpload": 8.5,
+  "JtKanban": 8,
+  "JtSortableList": 7,
+  "JtChart": 7,
+  "JtStatCard": 6.5,
+  "JtScanField": 6
 }

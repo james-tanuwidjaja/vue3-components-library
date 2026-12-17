@@ -1,6 +1,6 @@
 {
   "name": "@james-tanuwidjaja/vue3-components",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "Vue 3 components for forms, tabs, data tables and app layouts, with built-in validation, a createJt() plugin and precompiled, themeable CSS.",
   "type": "module",
   "license": "MIT",
@@ -62,7 +62,13 @@
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
+    "chart.js": "^4.0.0",
     "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "chart.js": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@floating-ui/vue": "^2.0.1",
@@ -78,6 +84,7 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/language-core": "^3.3.14",
     "@vue/test-utils": "^2.6.0",
+    "chart.js": "^4.6.3",
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.12.1",
     "highlight.js": "^11.12.0",

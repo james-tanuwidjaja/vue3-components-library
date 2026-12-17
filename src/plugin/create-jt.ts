@@ -26,6 +26,7 @@ function resolveConfig(options: JtOptions): JtResolvedConfig {
       money: { ...DEFAULT_CONFIG.locale.money, ...(options.locale?.money ?? {}) },
     },
     defaults: options.defaults ?? {},
+    chart: options.chart,
   };
 }
 

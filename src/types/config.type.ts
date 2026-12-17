@@ -1,3 +1,4 @@
+import type { JtChartLibrary } from './chart.type';
 import type { JtDensity, JtTheme } from './common.type';
 
 /** Configurable color palette. Any omitted color falls back to the built-in default. */
@@ -84,6 +85,12 @@ export interface JtOptions {
   theme?: JtThemeOptions;
   locale?: JtLocaleOptions;
   defaults?: JtDefaults;
+  /**
+   * The Chart.js `Chart` class that `JtChart` draws with (since 0.18.0). Chart.js is an optional
+   * peer dependency: install it and register what you use, e.g.
+   * `import { Chart, registerables } from 'chart.js'; Chart.register(...registerables);`.
+   */
+  chart?: JtChartLibrary;
 }
 
 /** Fully-resolved, reactive configuration provided to every component. */
@@ -100,4 +107,6 @@ export interface JtResolvedConfig {
     money: Required<JtMoneyOptions>;
   };
   defaults: JtDefaults;
+  /** The Chart.js `Chart` class for `JtChart`, when the app passed one. */
+  chart?: JtChartLibrary;
 }

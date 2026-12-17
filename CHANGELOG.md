@@ -4,6 +4,16 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## [0.18.0] - 2026-12-17
+
+### Added
+- **`JtKanban`**: a board of columns with cards you drag from one column to another, such as tasks by status or orders by stage. Pass all cards as one flat array with `v-model` (rows from your API) and the `columns`; each card goes in the column its `status` field names (`item-column` changes the field). Dropping a card emits the updated array once and a `move` event with `{ item, from, to, index }` for saving that row. Cards drag with a mouse, pen or finger, with a line where they will land, and move with the keyboard (Space, then the arrow keys). A column's `limit` shows `count/limit` and turns red when over, `can-move` decides which columns accept a card, and the `#card`, `#column-header`, `#column-footer` and `#empty` slots draw your own content.
+- **`JtSortableList`**: a list of cards you put in order by dragging a grip (or the whole card with `:handle="false"`), with a mouse, pen, finger or the keyboard. `v-model` is the ordered array, emitted once on drop with a `move` event (`{ item, from, to }`); the `#item` slot draws each card.
+- **`JtChart`**: line, area, bar, pie and doughnut charts drawn by Chart.js in the theme's colors, light and dark. Chart.js is an optional peer dependency: install it, register what you use and pass `createJt({ chart: Chart })`. Pass `labels` and `datasets`; `stacked`, `horizontal`, `legend` and `height` cover the usual needs, `options` is merged into the Chart.js options for the rest, and `point-click` reports the clicked point. The values are also in a table for screen readers.
+- **`JtScanField`**: a field for barcode scanners that type like a keyboard. Each code ending in Enter emits `scan` (trimmed); the field clears and keeps focus for the next scan, and Enter never submits the form. The same code again within `repeat-delay` (1 second) emits `duplicate` instead; `min-length` ignores short reads, and `reset()` and `focus()` are exposed.
+- **`JtStatCard`**: a number with a label for dashboards, formatted as a number, money, a percentage or by your function with the `createJt()` separators, a `trend` in percent with an arrow (green for a rise, red for a fall, swapped by `invert-trend`), an optional `sparkline` of its history, an `#icon` slot and a `loading` state.
+- `createJt({ chart })` takes the Chart.js `Chart` class for `JtChart`.
+
 ## [0.17.0] - 2026-12-17
 
 ### Added
