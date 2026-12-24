@@ -33,7 +33,9 @@
               ></i>
             </JtTooltip>
             <div style="min-width: 0">
-              <div>{{ m.name }}</div>
+              <button type="button" class="ex-link-btn" @click="openHistory(m)">
+                {{ m.name }}
+              </button>
               <div class="ex-muted">{{ m.sku }} &middot; bin {{ m.bin }} &middot; {{ m.by }}</div>
             </div>
           </div>
@@ -77,6 +79,11 @@
         <span v-else class="ex-muted">That's the whole log.</span>
       </template>
     </JtInfiniteScroll>
+
+    <JtDrawer v-model:open="historyOpen" :title="historyOf ? `History of ${historyOf.name}` : ''">
+      <JtSpinner v-if="!history" label="Loading the history" />
+      <JtTimeline v-else :items="history" group-by-day density="compact" label="Item history" />
+    </JtDrawer>
   </div>
 </template>
 
@@ -85,6 +92,7 @@ import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 import {
   JtButton,
+  JtDrawer,
   JtEmptyState,
   JtInfiniteScroll,
   JtPageHeader,
@@ -93,9 +101,10 @@ import {
   JtSpinner,
   JtStatusChip,
   JtTextField,
+  JtTimeline,
   JtTooltip,
 } from '@james-tanuwidjaja/vue3-components';
-import type { JtInfiniteScrollLoad } from '@james-tanuwidjaja/vue3-components';
+import type { JtInfiniteScrollLoad, JtTimelineItem } from '@james-tanuwidjaja/vue3-components';
 
 import {
   MOVEMENT_META,
@@ -120,6 +129,29 @@ async function load({ done }: JtInfiniteScrollLoad): Promise<void> {
   if (mine !== generation) return;
   movements.value.push(...next);
   done(next.length < PAGE ? 'empty' : 'ok');
+}
+
+// ---- One item's history -----------------------------------------------------------------------
+
+const historyOpen = ref(false);
+const historyOf = ref<Movement | null>(null);
+const history = ref<JtTimelineItem[] | null>(null);
+
+async function openHistory(movement: Movement): Promise<void> {
+  historyOf.value = movement;
+  history.value = null;
+  historyOpen.value = true;
+  const list = await fetchMovements(null, movement.sku, 0, 20);
+  // Another item was opened while this one loaded.
+  if (historyOf.value !== movement) return;
+  history.value = list.map((m) => ({
+    id: m.id,
+    title: `${MOVEMENT_META[m.type].sign}${m.qty} ${m.type}`,
+    description: `Bin ${m.bin}, ${m.by}`,
+    date: m.at.replace(' ', 'T'),
+    icon: MOVEMENT_META[m.type].icon,
+    color: MOVEMENT_META[m.type].color,
+  }));
 }
 
 function clearFilters(): void {

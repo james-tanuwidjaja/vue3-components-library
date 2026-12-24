@@ -38,6 +38,11 @@ export const nav: DocNavSection[] = [
       { label: 'Shop admin', to: '/examples/shop-admin', icon: 'mdi mdi-storefront-outline' },
       { label: 'HR portal', to: '/examples/hr-portal', icon: 'mdi mdi-account-group-outline' },
       { label: 'Warehouse', to: '/examples/warehouse', icon: 'mdi mdi-warehouse' },
+      {
+        label: 'Project tracker',
+        to: '/examples/project-tracker',
+        icon: 'mdi mdi-clipboard-list-outline',
+      },
     ],
   },
   {
@@ -80,6 +85,12 @@ export const nav: DocNavSection[] = [
         to: '/components/checkbox-group',
         icon: 'mdi mdi-checkbox-multiple-marked-outline',
         since: '0.14.0',
+      },
+      {
+        label: 'Transfer List',
+        to: '/components/transfer-list',
+        icon: 'mdi mdi-swap-horizontal',
+        since: '0.19.0',
       },
     ],
   },
@@ -167,6 +178,30 @@ export const nav: DocNavSection[] = [
         icon: 'mdi mdi-chart-box-outline',
         since: '0.18.0',
       },
+      {
+        label: 'Tree View',
+        to: '/components/tree-view',
+        icon: 'mdi mdi-file-tree-outline',
+        since: '0.19.0',
+      },
+      {
+        label: 'Timeline',
+        to: '/components/timeline',
+        icon: 'mdi mdi-timeline-text-outline',
+        since: '0.19.0',
+      },
+      {
+        label: 'Calendar View',
+        to: '/components/calendar-view',
+        icon: 'mdi mdi-calendar-month-outline',
+        since: '0.19.0',
+      },
+      {
+        label: 'Filter Bar',
+        to: '/components/filter-bar',
+        icon: 'mdi mdi-filter-outline',
+        since: '0.19.0',
+      },
     ],
   },
   {
@@ -179,6 +214,12 @@ export const nav: DocNavSection[] = [
         to: '/components/pagination',
         icon: 'mdi mdi-page-next-outline',
         since: '0.14.0',
+      },
+      {
+        label: 'Table of Contents',
+        to: '/components/table-of-contents',
+        icon: 'mdi mdi-table-of-contents',
+        since: '0.19.0',
       },
     ],
   },
@@ -373,6 +414,34 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/components/infinite-scroll',
     component: () => import('./pages/components/InfiniteScrollPage.vue'),
+  },
+  {
+    path: '/components/tree-view',
+    component: () => import('./pages/components/TreeViewPage.vue'),
+  },
+  {
+    path: '/components/timeline',
+    component: () => import('./pages/components/TimelinePage.vue'),
+  },
+  {
+    path: '/components/calendar-view',
+    component: () => import('./pages/components/CalendarViewPage.vue'),
+  },
+  {
+    path: '/components/filter-bar',
+    component: () => import('./pages/components/FilterBarPage.vue'),
+  },
+  {
+    path: '/components/transfer-list',
+    component: () => import('./pages/components/TransferListPage.vue'),
+  },
+  {
+    path: '/components/table-of-contents',
+    component: () => import('./pages/components/TableOfContentsPage.vue'),
+  },
+  {
+    path: '/examples/project-tracker',
+    component: () => import('./pages/examples/ProjectTrackerPage.vue'),
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];

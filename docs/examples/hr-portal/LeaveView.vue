@@ -77,22 +77,47 @@
         <JtEmptyState v-else size="sm" title="All caught up" description="No requests waiting." />
       </JtCard>
     </div>
+
+    <JtCard title="Team calendar" subtitle="Click a leave to see who approved it">
+      <JtCalendarView
+        v-model:month="month"
+        :events="events"
+        :week-starts-on="1"
+        label="Team leave"
+        @event-click="open($event.request)"
+      />
+    </JtCard>
+
+    <JtDrawer v-model:open="drawerOpen" title="Leave request">
+      <template v-if="selected">
+        <JtDescriptionList :items="details" :data="selected" :columns="2" />
+        <h3 style="margin: 1.5rem 0 0.75rem; font-size: 0.9375rem">Approval</h3>
+        <JtTimeline
+          :items="leaveHistory(selected, approved.includes(selected))"
+          label="Approval history"
+        />
+      </template>
+    </JtDrawer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, useTemplateRef } from 'vue';
+import { computed, reactive, ref, useTemplateRef } from 'vue';
 
 import {
   JtAvatar,
   JtButton,
+  JtCalendarView,
   JtCard,
   JtDateRangePicker,
+  JtDescriptionList,
+  JtDrawer,
   JtEmptyState,
   JtForm,
   JtPageHeader,
   JtRadioGroup,
   JtTextarea,
+  JtTimeline,
   JtTooltip,
   confirm,
   formatDate,
@@ -100,20 +125,54 @@ import {
   parseISODate,
   required,
 } from '@james-tanuwidjaja/vue3-components';
-import type { JtDateRange } from '@james-tanuwidjaja/vue3-components';
+import type {
+  JtCalendarEvent,
+  JtDateRange,
+  JtDescriptionItem,
+} from '@james-tanuwidjaja/vue3-components';
 
 import {
+  LEAVE_COLORS,
   LEAVE_TYPES,
   TODAY,
+  createApprovedLeave,
   createLeaveRequests,
   daysIn,
   delay,
+  leaveHistory,
   leaveLabel,
   type LeaveRequest,
 } from './data';
 
 const balance = ref(18);
 const requests = ref(createLeaveRequests());
+const approved = ref(createApprovedLeave());
+
+// Approved leave and open requests share the calendar; the open ones say so.
+const month = ref(TODAY.slice(0, 7));
+const events = computed<JtCalendarEvent[]>(() => [
+  ...approved.value.map((request) => toEvent(request, request.name)),
+  ...requests.value.map((request) => toEvent(request, `${request.name} (requested)`)),
+]);
+
+function toEvent(request: LeaveRequest, title: string): JtCalendarEvent {
+  const { id, start, end, type } = request;
+  return { id, title, start, end, color: LEAVE_COLORS[type], request };
+}
+
+const drawerOpen = ref(false);
+const selected = ref<LeaveRequest | null>(null);
+const details: JtDescriptionItem<LeaveRequest>[] = [
+  { key: 'name', label: 'Employee' },
+  { key: 'type', label: 'Type', type: 'select', items: LEAVE_TYPES },
+  { key: 'start', label: 'First day', type: 'date' },
+  { key: 'end', label: 'Last day', type: 'date' },
+];
+
+function open(request: LeaveRequest): void {
+  selected.value = request;
+  drawerOpen.value = true;
+}
 
 const initial = { type: 'annual', range: null as JtDateRange | null, note: '' };
 const form = reactive({ ...initial });
@@ -143,7 +202,9 @@ async function decide(request: LeaveRequest, approve: boolean): Promise<void> {
       });
   if (!ok) return;
   requests.value = requests.value.filter((r) => r.id !== request.id);
-  if (approve) notify.success(`Leave approved for ${request.name}.`);
-  else notify(`Leave rejected for ${request.name}.`);
+  if (approve) {
+    approved.value = [...approved.value, request];
+    notify.success(`Leave approved for ${request.name}.`);
+  } else notify(`Leave rejected for ${request.name}.`);
 }
 </script>

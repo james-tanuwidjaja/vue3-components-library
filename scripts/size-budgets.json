@@ -1,7 +1,7 @@
 {
-  "(everything)": 78,
-  "(styles.css)": 16,
-  "createJt": 77,
+  "(everything)": 89,
+  "(styles.css)": 17.5,
+  "createJt": 88,
   "JtButton": 5.5,
   "JtDataTable": 36.5,
   "JtSmartTable": 41.5,
@@ -22,5 +22,8 @@
   "JtSortableList": 7,
   "JtChart": 7,
   "JtStatCard": 6.5,
-  "JtScanField": 6
+  "JtScanField": 6,
+  "JtCalendarView": 22.5,
+  "JtFilterBar": 32,
+  "JtTableOfContents": 7
 }

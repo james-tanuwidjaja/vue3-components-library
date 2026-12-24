@@ -41,11 +41,11 @@ Every `Jt*` component is now registered globally. For `openDialog()`, `confirm()
 | Group | Components |
 | --- | --- |
 | Form inputs | `JtButton` · `JtTextField` · `JtTextarea` · `JtNumberField` · `JtMoneyField` · `JtSelect` · `JtAutocomplete` · `JtFileUpload` · `JtScanField` |
-| Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` · `JtCheckboxGroup` |
+| Selection controls | `JtCheckbox` · `JtSwitch` · `JtRadioGroup` · `JtCheckboxGroup` · `JtTransferList` |
 | Pickers | `JtDatePicker` · `JtDateTimePicker` · `JtTimePicker` · `JtDateRangePicker` · `JtDateTimeRangePicker` |
 | Forms | `JtForm` |
-| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` · `JtInfiniteScroll` · `JtKanban` · `JtSortableList` · `JtChart` · `JtStatCard` |
-| Navigation | `JtTabs` · `JtTabPanel` · `JtPagination` |
+| Data | `JtDataTable` · `JtSmartTable` · `JtActionMenu` · `JtActionMenuItem` · `JtDescriptionList` · `JtBadge` · `JtStatusChip` · `JtAvatar` · `JtAvatarGroup` · `JtInfiniteScroll` · `JtKanban` · `JtSortableList` · `JtChart` · `JtStatCard` · `JtTreeView` · `JtTimeline` · `JtCalendarView` · `JtFilterBar` |
+| Navigation | `JtTabs` · `JtTabPanel` · `JtPagination` · `JtTableOfContents` |
 | Feedback | `JtAlert` · `JtEmptyState` · `JtDialog` · `JtDialogProvider` · `JtDrawer` · `JtToast` · `JtToastProvider` · `JtTooltip` · `JtSkeleton` · `JtProgress` · `JtSpinner` |
 | Layout | `JtLayout` · `JtHeader` · `JtSidebar` · `JtFooter` · `JtPageHeader` · `JtCard` · `JtActionBar` |
 

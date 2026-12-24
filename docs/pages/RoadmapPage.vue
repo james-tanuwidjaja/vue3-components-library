@@ -7,7 +7,7 @@
       <h2>{{ section.title }}</h2>
       <!-- eslint-disable-next-line vue/no-v-html -- inlineMarkdown escapes the text -->
       <p v-for="paragraph in section.intro" :key="paragraph" v-html="paragraph" />
-      <ul>
+      <ul v-if="section.items.length">
         <!-- eslint-disable-next-line vue/no-v-html -- inlineMarkdown escapes the text -->
         <li v-for="item in section.items" :key="item" v-html="item" />
       </ul>

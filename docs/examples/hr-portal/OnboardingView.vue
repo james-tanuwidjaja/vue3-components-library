@@ -2,7 +2,7 @@
   <div class="ex-view">
     <JtPageHeader
       title="Onboard a new hire"
-      subtitle="Four steps; each one is checked before you can go on"
+      subtitle="Five steps and a review; each one is checked before you can go on"
     />
 
     <JtForm ref="formRef" :initial-values="initial" @submit="submit">
@@ -95,6 +95,19 @@
           </div>
         </JtTabPanel>
 
+        <JtTabPanel value="access" title="Access">
+          <JtTransferList
+            v-model="model.access"
+            name="access"
+            label="Systems they can sign in to"
+            hint="Email is part of every account."
+            source-title="Not given"
+            target-title="Given"
+            :items="SYSTEMS"
+            searchable
+          />
+        </JtTabPanel>
+
         <JtTabPanel value="documents" title="Documents">
           <JtFileUpload
             v-model="model.documents"
@@ -143,6 +156,7 @@ import {
   JtTabPanel,
   JtTabs,
   JtTextField,
+  JtTransferList,
   email,
   min,
   notify,
@@ -155,7 +169,7 @@ import type {
   JtTabsStepChange,
 } from '@james-tanuwidjaja/vue3-components';
 
-import { DEPARTMENTS, EQUIPMENT, MONEY, TODAY, delay, type Employee } from './data';
+import { DEPARTMENTS, EQUIPMENT, MONEY, SYSTEMS, TODAY, delay, type Employee } from './data';
 
 const emit = defineEmits<{ hired: [employee: Omit<Employee, 'id'>] }>();
 
@@ -168,13 +182,18 @@ const initial = {
   startDate: null as string | null,
   salary: null as number | null,
   equipment: ['laptop', 'badge'] as string[],
+  access: ['email', 'chat', 'wiki'] as string[],
   remote: false,
   mentor: true,
   documents: [] as JtFileItem[],
 };
 
 // One model for every step: the review step reads what the earlier steps filled in.
-const model = reactive({ ...initial, equipment: [...initial.equipment] });
+const model = reactive({
+  ...initial,
+  equipment: [...initial.equipment],
+  access: [...initial.access],
+});
 const step = ref('person');
 const emailError = ref('');
 const saving = ref(false);
@@ -212,6 +231,9 @@ const summary = computed(() => ({
   equipment: EQUIPMENT.filter((e) => model.equipment.includes(e.value))
     .map((e) => e.label)
     .join(', '),
+  access: SYSTEMS.filter((s) => model.access.includes(s.value))
+    .map((s) => s.label)
+    .join(', '),
   remote: model.remote,
   documents: `${model.documents.length} files`,
 }));
@@ -224,6 +246,7 @@ const summaryItems: JtDescriptionItem[] = [
   { key: 'startDate', label: 'Start date', type: 'date' },
   { key: 'salary', label: 'Monthly salary', type: 'money', money: MONEY },
   { key: 'equipment', label: 'Equipment', span: 2 },
+  { key: 'access', label: 'Access', span: 2 },
   { key: 'remote', label: 'Remote', type: 'boolean' },
   { key: 'documents', label: 'Documents' },
 ];

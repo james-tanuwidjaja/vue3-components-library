@@ -1,6 +1,6 @@
 <template>
   <section class="doc-example">
-    <h3 v-if="title" :id="anchor" class="doc-example__title">
+    <h3 v-if="title" :id="anchor" :data-toc-label="title" class="doc-example__title">
       {{ title }}
       <DocReleaseTag :since="since" />
     </h3>

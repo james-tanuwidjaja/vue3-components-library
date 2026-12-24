@@ -21,26 +21,66 @@
       </template>
     </JtAlert>
 
-    <!-- Stat tiles. A dedicated JtStatCard with trends is on the roadmap. -->
-    <div class="ex-grid">
-      <JtCard v-for="stat in stats" :key="stat.label">
-        <template v-if="loading">
-          <JtSkeleton variant="text" width="60%" />
-          <JtSkeleton variant="text" height="2rem" width="80%" style="margin-top: 0.5rem" />
-        </template>
-        <template v-else>
-          <div class="ex-stat__label">
-            {{ stat.label }}
-            <JtTooltip :text="stat.hint">
-              <i
-                class="mdi mdi-information-outline ex-hint-icon"
-                tabindex="0"
-                :aria-label="stat.hint"
-              ></i>
-            </JtTooltip>
-          </div>
-          <div class="ex-stat__value">{{ stat.value }}</div>
-        </template>
+    <div class="ex-grid ex-grid--stats">
+      <JtStatCard
+        label="Revenue today"
+        :value="data?.revenueToday"
+        :format="usd"
+        :trend="12.4"
+        trend-label="vs last Wednesday"
+        :sparkline="data?.revenue.slice(-7)"
+        :loading="loading"
+      />
+      <JtStatCard
+        label="Orders today"
+        :value="data?.ordersToday"
+        :trend="4.5"
+        trend-label="vs last Wednesday"
+        :loading="loading"
+      />
+      <JtStatCard
+        label="Average order"
+        :value="data?.averageOrder"
+        :format="usd"
+        :trend="-1.8"
+        trend-label="vs last Wednesday"
+        :loading="loading"
+      />
+      <!-- Fewer returns is better, so invert-trend turns the fall green. -->
+      <JtStatCard
+        label="Return rate"
+        :value="data?.returnRate"
+        format="percent"
+        :trend="-0.6"
+        invert-trend
+        trend-label="vs last month"
+        :loading="loading"
+      />
+    </div>
+
+    <div class="ex-grid ex-grid--wide">
+      <JtCard title="Revenue" subtitle="Last 14 days">
+        <JtSkeleton v-if="loading" height="14rem" />
+        <JtChart
+          v-else-if="data"
+          type="area"
+          :labels="data.days"
+          :datasets="[{ label: 'Revenue', data: data.revenue }]"
+          :legend="false"
+          height="14rem"
+          label="Revenue per day, last 14 days"
+        />
+      </JtCard>
+      <JtCard title="Orders by channel" subtitle="This month">
+        <JtSkeleton v-if="loading" height="14rem" />
+        <JtChart
+          v-else-if="data"
+          type="doughnut"
+          :labels="CHANNELS.map((c) => c.label)"
+          :datasets="[{ label: 'Orders', data: data.byChannel }]"
+          height="14rem"
+          label="Orders by sales channel this month"
+        />
       </JtCard>
     </div>
 
@@ -84,13 +124,14 @@ import {
   JtAvatarGroup,
   JtButton,
   JtCard,
+  JtChart,
   JtPageHeader,
   JtProgress,
   JtSkeleton,
-  JtTooltip,
+  JtStatCard,
 } from '@james-tanuwidjaja/vue3-components';
 
-import { TODAY, fetchDashboard, team, usd, type Product } from './data';
+import { CHANNELS, TODAY, fetchDashboard, team, usd, type Product } from './data';
 
 const props = defineProps<{ products: Product[] }>();
 const emit = defineEmits<{ navigate: [view: 'orders' | 'products'] }>();
@@ -110,26 +151,4 @@ onMounted(async () => {
 });
 
 const lowStock = computed(() => props.products.filter((p) => p.active && p.stock < 10));
-
-const stats = computed(() => {
-  const d = data.value;
-  return [
-    {
-      label: 'Revenue today',
-      value: d ? usd(d.revenueToday) : '',
-      hint: 'Paid orders, before refunds',
-    },
-    { label: 'Orders today', value: d ? String(d.ordersToday) : '', hint: 'Every channel' },
-    {
-      label: 'Average order',
-      value: d ? usd(d.averageOrder) : '',
-      hint: 'Revenue / orders, today',
-    },
-    {
-      label: 'Returning customers',
-      value: d ? `${Math.round(d.returningShare * 100)}%` : '',
-      hint: 'Share of today\u2019s orders from people who ordered before',
-    },
-  ];
-});
 </script>

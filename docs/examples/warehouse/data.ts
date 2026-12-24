@@ -180,6 +180,38 @@ export function createStock(location: LocationId = 'main'): StockRow[] {
   });
 }
 
+/** The bins that hold stock as a tree: zones, their aisles (A-01) and their bins (A-01-03). */
+export function binTree(rows: StockRow[]) {
+  const bins = rows.flatMap((row) => row.bins);
+  const names = [...new Set(bins.map((b) => b.bin))].sort();
+  const node = (id: string, label: string) => ({
+    id,
+    label,
+    qty: bins.filter((b) => b.bin.startsWith(id)).reduce((sum, b) => sum + b.qty, 0),
+  });
+  const zones = [...new Set(names.map((name) => name[0]))].map((zone) => ({
+    ...node(zone, `Zone ${zone}`),
+    children: [...new Set(names.filter((n) => n[0] === zone).map((n) => n.slice(0, 4)))].map(
+      (aisle) => ({
+        ...node(aisle, `Aisle ${aisle}`),
+        children: names.filter((n) => n.startsWith(aisle)).map((bin) => node(bin, `Bin ${bin}`)),
+      }),
+    ),
+  }));
+  return [{ ...node('', 'All locations'), id: 'all', children: zones }];
+}
+
+export const WEEKS = Array.from({ length: 8 }, (_, i) => day((i - 7) * 7).slice(5));
+
+/** Stock at the end of each of WEEKS, ending at today's quantity. */
+export function stockHistory(row: StockRow): number[] {
+  const size = Math.max(row.qty, row.reorderAt * 2);
+  const seed = Number(row.sku.slice(-2));
+  return WEEKS.map((_, i) =>
+    i === WEEKS.length - 1 ? row.qty : Math.round(size * (0.55 + (((i + seed) * 3) % 7) / 8)),
+  );
+}
+
 // ---- Stock count ------------------------------------------------------------------------------
 
 export interface CountRow {

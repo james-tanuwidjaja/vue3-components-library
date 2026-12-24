@@ -19,7 +19,7 @@ import {
 } from 'date-fns';
 
 import { parseISODate } from './date.util';
-import type { JtDisabledDate } from '@/types';
+import type { JtDisabledDate, JtWeekDay } from '@/types';
 
 export interface CalendarDay {
   key: string;
@@ -54,11 +54,11 @@ export interface FittedPreset extends ResolvedPreset {
   disabled: boolean;
 }
 
-/** The whole weeks that cover a month, for a seven-column grid. */
-export function monthDays(month: Date): CalendarDay[] {
+/** The whole weeks that cover a month, for a seven-column grid. Weeks start on Sunday by default. */
+export function monthDays(month: Date, weekStartsOn: JtWeekDay = 0): CalendarDay[] {
   return eachDayOfInterval({
-    start: startOfWeek(startOfMonth(month)),
-    end: endOfWeek(endOfMonth(month)),
+    start: startOfWeek(startOfMonth(month), { weekStartsOn }),
+    end: endOfWeek(endOfMonth(month), { weekStartsOn }),
   }).map((date) => ({
     key: format(date, 'yyyy-MM-dd'),
     date,
