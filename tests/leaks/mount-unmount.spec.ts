@@ -10,6 +10,7 @@ import { defineComponent, h, onMounted, type Component } from 'vue';
 
 import JtActionMenu from '@/components/JtActionMenu/JtActionMenu.vue';
 import JtAutocomplete from '@/components/JtAutocomplete/JtAutocomplete.vue';
+import JtCalendarView from '@/components/JtCalendarView/JtCalendarView.vue';
 import JtDataTable from '@/components/JtDataTable/JtDataTable.vue';
 import JtDatePicker from '@/components/JtDatePicker/JtDatePicker.vue';
 import JtDateRangePicker from '@/components/JtDateRangePicker/JtDateRangePicker.vue';
@@ -17,10 +18,12 @@ import JtDateTimePicker from '@/components/JtDateTimePicker/JtDateTimePicker.vue
 import JtDateTimeRangePicker from '@/components/JtDateTimeRangePicker/JtDateTimeRangePicker.vue';
 import JtDialogProvider from '@/components/JtDialogProvider/JtDialogProvider.vue';
 import JtDrawer from '@/components/JtDrawer/JtDrawer.vue';
+import JtFilterBar from '@/components/JtFilterBar/JtFilterBar.vue';
 import JtInfiniteScroll from '@/components/JtInfiniteScroll/JtInfiniteScroll.vue';
 import JtLayout from '@/components/JtLayout/JtLayout.vue';
 import JtSelect from '@/components/JtSelect/JtSelect.vue';
 import JtSidebar from '@/components/JtSidebar/JtSidebar.vue';
+import JtTableOfContents from '@/components/JtTableOfContents/JtTableOfContents.vue';
 import JtTimePicker from '@/components/JtTimePicker/JtTimePicker.vue';
 import JtToast from '@/components/JtToast/JtToast.vue';
 import JtToastProvider from '@/components/JtToastProvider/JtToastProvider.vue';
@@ -264,6 +267,33 @@ const cases: Case[] = [
     name: 'JtToast (running timer)',
     component: JtToast,
     props: { message: 'Saved', duration: 5000 },
+  },
+  {
+    name: 'JtCalendarView (list of a full day open)',
+    component: JtCalendarView,
+    props: {
+      month: '2026-12',
+      maxEvents: 1,
+      events: [
+        { id: 1, title: 'Standup', start: '2026-12-14' },
+        { id: 2, title: 'Review', start: '2026-12-14' },
+      ],
+    },
+    open: click('.jt-month__more-button'),
+  },
+  {
+    name: 'JtFilterBar (menu open, typed text pending)',
+    component: JtFilterBar,
+    props: { filters: [{ key: 'q', label: 'Search' }], saved: [] },
+    open: async (wrapper) => {
+      await click('.jt-filter-bar__actions button')(wrapper);
+      await wrapper.find('input').setValue('ab');
+    },
+  },
+  {
+    name: 'JtTableOfContents (following a container)',
+    component: JtTableOfContents,
+    props: { container: 'body' },
   },
 ];
 

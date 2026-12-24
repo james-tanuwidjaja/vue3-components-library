@@ -28,7 +28,7 @@
         >
           <span
             class="jt-kanban__dot"
-            :style="column.def.color ? { background: colorOf(column.def.color) } : undefined"
+            :style="column.def.color ? { background: toCssColor(column.def.color) } : undefined"
             aria-hidden="true"
           />
           <span :id="`${id}-${column.value}`" class="jt-kanban__title">{{ column.def.title }}</span>
@@ -102,6 +102,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, type ComponentPublicInstance } from 'vue';
 
+import { toCssColor } from '@/utils/color.util';
 import type { JtKanbanCanMove, JtKanbanColumn, JtKanbanMoveEvent } from '@/types';
 
 type Key = string | number;
@@ -155,7 +156,6 @@ defineSlots<{
   empty?: (props: { column: JtKanbanColumn }) => unknown;
 }>();
 
-const THEME_COLORS = ['primary', 'secondary', 'success', 'danger', 'warning', 'info'];
 const DRAG_THRESHOLD = 4;
 
 const id = useId();
@@ -192,10 +192,6 @@ const board = computed(() =>
 const dragStyle = computed(() => ({
   transform: `translate(${offset.value.x}px, ${offset.value.y}px)`,
 }));
-
-function colorOf(color: string): string {
-  return THEME_COLORS.includes(color) ? `var(--color-jt-${color})` : color;
-}
 
 function keyOf(item: any): Key {
   if (typeof props.itemKey === 'function') return props.itemKey(item);

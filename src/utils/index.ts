@@ -9,3 +9,5 @@ export * from './focus.util';
 export * from './scroll-lock.util';
 export * from './avatar.util';
 export * from './file.util';
+export * from './color.util';
+export * from './calendar-events.util';

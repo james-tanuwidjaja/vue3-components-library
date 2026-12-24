@@ -5,53 +5,87 @@
       :subtitle="`${locationLabel(location)}: ${lowCount} items need reordering`"
     />
 
-    <p class="ex-note">
-      <i class="mdi mdi-information-outline" aria-hidden="true"></i>
-      Zones, aisles and bins are a hierarchy. Until a tree component lands (JtTreeView is on the
-      roadmap), each row opens to show its bins.
-    </p>
+    <div class="ex-split">
+      <JtCard title="Locations" padding="sm">
+        <JtTreeView
+          v-model="place"
+          v-model:expanded="expanded"
+          :items="places"
+          selection-mode="single"
+          label="Zones, aisles and bins"
+        >
+          <template #append="{ item }">
+            <span class="ex-muted">{{ item.qty }}</span>
+          </template>
+        </JtTreeView>
+      </JtCard>
 
-    <JtSmartTable
-      v-model:items="rows"
-      :columns="columns"
-      :save="save"
-      :addable="false"
-      :deletable="false"
-      :page-size="10"
-    >
-      <template #status="{ row }">
-        <JtStatusChip
-          :label="STOCK_META[stockStatus(row)].label"
-          :color="STOCK_META[stockStatus(row)].color"
-          size="sm"
-          dot
-        />
-      </template>
-      <template #expanded="{ row }">
-        <div class="ex-bins">
-          <div v-for="bin in row.bins" :key="bin.bin" class="ex-bin">
-            <span class="ex-muted">Bin {{ bin.bin }}</span>
-            <strong>{{ bin.qty }}</strong>
+      <JtSmartTable
+        :items="shown"
+        :columns="columns"
+        :save="save"
+        :addable="false"
+        :deletable="false"
+        :page-size="10"
+        @update:items="merge"
+      >
+        <template #status="{ row }">
+          <JtStatusChip
+            :label="STOCK_META[stockStatus(row)].label"
+            :color="STOCK_META[stockStatus(row)].color"
+            size="sm"
+            dot
+          />
+        </template>
+        <template #expanded="{ row }">
+          <div class="ex-bins">
+            <div v-for="bin in row.bins" :key="bin.bin" class="ex-bin">
+              <span class="ex-muted">Bin {{ bin.bin }}</span>
+              <strong>{{ bin.qty }}</strong>
+            </div>
           </div>
-        </div>
-      </template>
-    </JtSmartTable>
+          <JtChart
+            type="line"
+            :labels="WEEKS"
+            :datasets="[
+              { label: 'On hand', data: stockHistory(row) },
+              { label: 'Reorder at', data: WEEKS.map(() => row.reorderAt), color: 'warning' },
+            ]"
+            height="11rem"
+            :label="`${row.name}: stock per week`"
+            style="max-width: 30rem; margin-top: 0.75rem"
+          />
+        </template>
+      </JtSmartTable>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 import {
+  JtCard,
+  JtChart,
   JtPageHeader,
   JtSmartTable,
   JtStatusChip,
+  JtTreeView,
   min,
   notify,
 } from '@james-tanuwidjaja/vue3-components';
 import type { JtTableColumn } from '@james-tanuwidjaja/vue3-components';
 
-import { STOCK_META, ZONES, delay, locationLabel, stockStatus, type StockRow } from './data';
+import {
+  STOCK_META,
+  WEEKS,
+  binTree,
+  delay,
+  locationLabel,
+  stockHistory,
+  stockStatus,
+  type StockRow,
+} from './data';
 import { useLocation } from './location';
 
 const location = useLocation();
@@ -60,11 +94,25 @@ const rows = defineModel<StockRow[]>('rows', { required: true });
 
 const lowCount = computed(() => rows.value.filter((r) => stockStatus(r) !== 'ok').length);
 
+// A click in the tree shows what lies in that zone, aisle or bin.
+const places = computed(() => binTree(rows.value));
+const place = ref('all');
+const expanded = ref(['all', 'A']);
+const shown = computed(() =>
+  place.value === 'all'
+    ? rows.value
+    : rows.value.filter((row) => row.bins.some((b) => b.bin.startsWith(place.value))),
+);
+
+// The table holds only the rows shown: put the changed ones back among the others.
+function merge(changed: StockRow[]): void {
+  rows.value = rows.value.map((row) => changed.find((c) => c.id === row.id) ?? row);
+}
+
 // Row rules: a count can't go below zero, checked before the row saves.
 const columns: JtTableColumn<StockRow>[] = [
   { key: 'sku', label: 'SKU', width: '7rem', editable: false },
   { key: 'name', label: 'Item', editable: false },
-  { key: 'zone', label: 'Zone', type: 'select', items: ZONES, editable: false, width: '6rem' },
   {
     key: 'qty',
     label: 'On hand',

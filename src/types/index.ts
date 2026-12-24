@@ -21,3 +21,8 @@ export * from './file-upload.type';
 export * from './board.type';
 export * from './chart.type';
 export * from './stat-card.type';
+export * from './tree-view.type';
+export * from './timeline.type';
+export * from './calendar-view.type';
+export * from './filter-bar.type';
+export * from './table-of-contents.type';

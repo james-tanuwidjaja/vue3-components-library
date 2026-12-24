@@ -4713,4 +4713,687 @@
     font-size: 0.8125rem;
     text-align: center;
   }
+
+  /* ---------------------------------------------------------------- */
+  /* Tree view                                                        */
+  /* ---------------------------------------------------------------- */
+  .jt-tree__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jt-tree__node {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.5rem 0.25rem calc(0.25rem + var(--_level) * 1.25rem);
+    border-radius: var(--radius-jt-sm);
+    color: var(--color-jt-on-surface);
+    font-size: 0.875rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .jt-tree__node:hover {
+    background: var(--color-jt-surface-muted);
+  }
+
+  .jt-tree__node:focus-visible,
+  .jt-month__date:focus-visible,
+  .jt-month__event:focus-visible,
+  .jt-month__more-button:focus-visible,
+  .jt-filter-bar__apply:focus-visible,
+  .jt-transfer__panel:focus-visible,
+  .jt-toc__link:focus-visible {
+    outline: 2px solid var(--color-jt-primary);
+    outline-offset: -2px;
+  }
+
+  .jt-tree__node--selected[aria-selected] {
+    background: color-mix(in srgb, var(--color-jt-primary) 12%, transparent);
+    color: var(--color-jt-primary);
+    font-weight: 500;
+  }
+
+  .jt-tree__node--disabled {
+    cursor: not-allowed;
+  }
+
+  .jt-tree__node--disabled > :not(.jt-tree__toggle) {
+    opacity: 0.55;
+  }
+
+  .jt-tree__toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-jt-muted);
+    cursor: pointer;
+  }
+
+  .jt-tree__toggle svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-tree__toggle--open svg {
+    transform: rotate(90deg);
+  }
+
+  .jt-tree__box {
+    margin-right: 0.25rem;
+  }
+
+  .jt-tree__box--checked {
+    border-color: var(--color-jt-primary);
+    background: var(--color-jt-primary);
+  }
+
+  .jt-tree__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .jt-tree__append {
+    flex: none;
+    cursor: default;
+  }
+
+  .jt-tree__empty,
+  .jt-timeline__empty,
+  .jt-transfer__empty {
+    padding: 1.25rem 0.75rem;
+    color: var(--color-jt-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Timeline                                                         */
+  /* ---------------------------------------------------------------- */
+  .jt-timeline {
+    --_gap: 1.25rem;
+    --_size: 0.75rem;
+    color: var(--color-jt-on-surface);
+    font-size: 0.875rem;
+  }
+
+  .jt-timeline--compact {
+    --_gap: 0.625rem;
+  }
+
+  .jt-timeline__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jt-timeline__day {
+    margin: 0 0 0.75rem;
+    color: var(--color-jt-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .jt-timeline__list + .jt-timeline__day {
+    margin-top: 1.25rem;
+  }
+
+  .jt-timeline__item {
+    --_marker: var(--color-jt-primary);
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    padding-bottom: var(--_gap);
+  }
+
+  .jt-timeline__item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* The line to the next marker. */
+  .jt-timeline__item:not(:last-child)::before {
+    position: absolute;
+    top: 1.5rem;
+    bottom: -0.125rem;
+    left: calc(0.875rem - 1px);
+    width: 2px;
+    background: var(--color-jt-border);
+    content: '';
+  }
+
+  .jt-timeline__marker {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--_size);
+    height: var(--_size);
+    margin: 0.3125rem calc((1.75rem - var(--_size)) / 2);
+    border-radius: 50%;
+    background: var(--_marker);
+  }
+
+  .jt-timeline__marker--icon {
+    --_size: 1.75rem;
+    margin-block: -0.1875rem;
+    background: color-mix(in srgb, var(--_marker) 14%, var(--color-jt-surface));
+    color: var(--_marker);
+    font-size: 1rem;
+  }
+
+  .jt-timeline__item--pending {
+    color: var(--color-jt-muted);
+  }
+
+  .jt-timeline__item--pending .jt-timeline__marker {
+    border: 2px solid var(--color-jt-border);
+    background: var(--color-jt-surface);
+    color: var(--color-jt-muted);
+  }
+
+  .jt-timeline__content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .jt-timeline__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+  }
+
+  .jt-timeline__title {
+    font-weight: 500;
+  }
+
+  .jt-timeline__date,
+  .jt-timeline__description {
+    color: var(--color-jt-muted);
+    font-size: 0.8125rem;
+  }
+
+  .jt-timeline__description {
+    margin-top: 0.125rem;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Calendar view                                                    */
+  /* ---------------------------------------------------------------- */
+  .jt-month {
+    min-width: 0;
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-month__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .jt-month__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .jt-month__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .jt-month__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .jt-month__scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt);
+  }
+
+  .jt-month__grid {
+    min-width: 38rem;
+  }
+
+  .jt-month__weekdays,
+  .jt-month__week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .jt-month__weekdays {
+    background: var(--color-jt-surface-muted);
+    color: var(--color-jt-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .jt-month__weekdays > span {
+    padding: 0.375rem 0.5rem;
+  }
+
+  /* The date, a line per event, a line for "+2 more" and a little room. */
+  .jt-month__week {
+    grid-template-rows: 2rem repeat(var(--_lanes), 1.5rem) 0.25rem;
+    border-top: 1px solid var(--color-jt-border);
+  }
+
+  .jt-month__day {
+    grid-row: 1 / -1;
+    padding: 0.25rem;
+    border-left: 1px solid var(--color-jt-border);
+    cursor: pointer;
+    transition: background-color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-month__day:first-child {
+    border-left: none;
+  }
+
+  .jt-month__day:hover {
+    background: color-mix(in srgb, var(--color-jt-on-surface) 3%, transparent);
+  }
+
+  .jt-month__day--outside {
+    background: color-mix(in srgb, var(--color-jt-surface-muted) 55%, transparent);
+  }
+
+  .jt-month__date {
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.25rem;
+    border: none;
+    border-radius: var(--radius-jt-full);
+    background: transparent;
+    color: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .jt-month__day--outside .jt-month__date {
+    color: var(--color-jt-muted);
+  }
+
+  .jt-month__day--today .jt-month__date {
+    background: var(--color-jt-primary);
+    color: var(--color-jt-on-primary);
+    font-weight: 600;
+  }
+
+  .jt-month__event {
+    z-index: 1;
+    display: block;
+    height: 1.3125rem;
+    min-width: 0;
+    margin: 0 0.25rem;
+    padding: 0 0.375rem;
+    overflow: hidden;
+    border: none;
+    border-left: 3px solid var(--_event);
+    border-radius: var(--radius-jt-sm);
+    background: color-mix(in srgb, var(--_event) 16%, var(--color-jt-surface));
+    color: var(--color-jt-on-surface);
+    font-size: 0.75rem;
+    line-height: 1.3125rem;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .jt-month__event:hover {
+    background: color-mix(in srgb, var(--_event) 26%, var(--color-jt-surface));
+  }
+
+  .jt-month__event--continued {
+    margin-left: 0;
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .jt-month__event--continues {
+    margin-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .jt-month__time {
+    color: var(--color-jt-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jt-month__more {
+    z-index: 1;
+    min-width: 0;
+    padding: 0 0.25rem;
+  }
+
+  .jt-month__more-button {
+    width: 100%;
+    height: 1.3125rem;
+    padding: 0 0.375rem;
+    border: none;
+    border-radius: var(--radius-jt-sm);
+    background: transparent;
+    color: var(--color-jt-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .jt-month__more-button:hover {
+    background: var(--color-jt-surface-muted);
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-month__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 15rem;
+    padding: 0.75rem;
+    outline: none;
+  }
+
+  .jt-month__panel .jt-month__event {
+    flex: none;
+    height: 1.75rem;
+    margin: 0;
+    line-height: 1.75rem;
+  }
+
+  .jt-month__panel-title {
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Filter bar                                                       */
+  /* ---------------------------------------------------------------- */
+  .jt-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  .jt-filter-bar__fields {
+    display: flex;
+    flex: 1 1 20rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .jt-filter-bar__field {
+    flex: 0 1 13rem;
+    min-width: 9rem;
+  }
+
+  .jt-filter-bar__check {
+    justify-content: center;
+    min-height: 2.25rem;
+  }
+
+  .jt-filter-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+  }
+
+  .jt-filter-bar__actions:empty {
+    display: none;
+  }
+
+  .jt-filter-bar__actions .jt-popover__reference {
+    width: auto;
+  }
+
+  .jt-filter-bar__menu {
+    width: 17rem;
+    padding: 0.5rem;
+  }
+
+  .jt-filter-bar__saved {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jt-filter-bar__saved > li {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .jt-filter-bar__apply {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.4375rem 0.5rem;
+    border: none;
+    border-radius: var(--radius-jt-sm);
+    background: transparent;
+    color: var(--color-jt-on-surface);
+    font-size: 0.875rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .jt-filter-bar__apply:hover {
+    background: var(--color-jt-surface-muted);
+  }
+
+  .jt-filter-bar__apply[aria-pressed='true'] {
+    color: var(--color-jt-primary);
+    font-weight: 600;
+  }
+
+  .jt-filter-bar__none {
+    margin: 0;
+    padding: 0.5rem;
+    color: var(--color-jt-muted);
+    font-size: 0.8125rem;
+  }
+
+  .jt-filter-bar__save {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.625rem 0.5rem 0.25rem;
+    border-top: 1px solid var(--color-jt-border);
+  }
+
+  .jt-filter-bar__save > .jt-field {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Transfer list                                                    */
+  /* ---------------------------------------------------------------- */
+  .jt-transfer {
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .jt-transfer__panel {
+    display: flex;
+    flex: 1 1 13rem;
+    flex-direction: column;
+    min-width: 0;
+    height: var(--jt-transfer-height, 18rem);
+    overflow: hidden;
+    border: 1px solid var(--color-jt-border);
+    border-radius: var(--radius-jt);
+    background: var(--color-jt-surface);
+  }
+
+  .jt-transfer__panel--error {
+    border-color: var(--color-jt-error);
+  }
+
+  .jt-transfer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--color-jt-border);
+    background: var(--color-jt-surface-muted);
+  }
+
+  .jt-transfer__title {
+    font-weight: 600;
+  }
+
+  .jt-transfer__count {
+    color: var(--color-jt-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jt-transfer__search {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-jt-border);
+  }
+
+  .jt-transfer__search .jt-field__input {
+    width: 100%;
+    padding: 0;
+  }
+
+  .jt-transfer__search:focus-within {
+    border-bottom-color: var(--color-jt-primary);
+  }
+
+  .jt-transfer__list {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0.25rem;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  /* Relative, so the hidden checkbox scrolls with its row. */
+  .jt-transfer__item {
+    position: relative;
+    display: flex;
+    padding: 0.4375rem 0.5rem;
+    border-radius: var(--radius-jt-sm);
+  }
+
+  .jt-transfer__item:not(.jt-choice--disabled):hover {
+    background: var(--color-jt-surface-muted);
+  }
+
+  .jt-transfer__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .jt-transfer__buttons {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  /* Without room for two lists side by side they stack, with the buttons between them. */
+  @container (max-width: 32rem) {
+    .jt-transfer__panel {
+      flex-basis: 100%;
+    }
+
+    .jt-transfer__buttons {
+      flex: 1 0 100%;
+      flex-direction: row;
+    }
+
+    .jt-transfer__buttons svg {
+      transform: rotate(90deg);
+    }
+  }
+
+  .jt-transfer__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Table of contents                                                */
+  /* ---------------------------------------------------------------- */
+  .jt-toc {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .jt-toc__title {
+    margin-bottom: 0.5rem;
+    color: var(--color-jt-on-surface);
+    font-weight: 600;
+  }
+
+  .jt-toc__list {
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--color-jt-border);
+    list-style: none;
+  }
+
+  .jt-toc__link {
+    display: block;
+    margin-left: -1px;
+    padding: 0.25rem 0.5rem 0.25rem calc(0.75rem + var(--_level) * 0.75rem);
+    border-left: 2px solid transparent;
+    color: var(--color-jt-muted);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color var(--jt-duration) var(--jt-ease);
+  }
+
+  .jt-toc__link:hover {
+    color: var(--color-jt-on-surface);
+  }
+
+  .jt-toc__link--active {
+    border-left-color: var(--color-jt-primary);
+    color: var(--color-jt-on-surface);
+    font-weight: 500;
+  }
 }

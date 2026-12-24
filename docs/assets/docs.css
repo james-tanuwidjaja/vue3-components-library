@@ -28,15 +28,15 @@ body {
   height: 100%;
 }
 
-/* Menu links are left out so the sidebar keeps the library's own text colors. */
-a:not(.jt-menu__link) {
+/* Links of the sidebar and of "On this page" are left out: they keep the library's own colors. */
+a:not(.jt-menu__link, .jt-toc__link) {
   color: var(--color-jt-primary);
   text-decoration: none;
 }
 a:hover {
   text-decoration: underline;
 }
-a.jt-menu__link:hover {
+a:is(.jt-menu__link, .jt-toc__link):hover {
   text-decoration: none;
 }
 
@@ -124,6 +124,54 @@ a.jt-menu__link:hover {
   padding-top: 1rem;
   border-top: 1px solid var(--color-jt-border);
   font-size: 0.875rem;
+}
+
+/* "On this page" (DocPage): beside the page where there is room for it, hidden elsewhere. */
+.doc-page__toc {
+  display: none;
+}
+.doc-prose :is(h2, h3) {
+  scroll-margin-top: 1rem;
+}
+.doc-prose :is(h2, h3):focus {
+  outline: none;
+}
+
+@media (min-width: 1280px) {
+  .doc-main:has(.doc-page--toc) {
+    max-width: 72rem;
+  }
+
+  .doc-page--toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    column-gap: 3rem;
+  }
+
+  .doc-page--toc > * {
+    grid-column: 1;
+  }
+
+  .doc-page--toc > .doc-page__toc {
+    display: block;
+    position: sticky;
+    top: 2rem;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    max-height: calc(100dvh - var(--jt-header-height) - 7rem);
+    overflow-y: auto;
+  }
+}
+
+/* Example pages need the width for their app: the list only shows on very wide screens. */
+@media (min-width: 1280px) and (max-width: 1799.98px) {
+  .doc-main:has(.ex-page) .doc-page--toc {
+    display: block;
+  }
+  .doc-main:has(.ex-page) .doc-page--toc > .doc-page__toc {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -401,6 +449,11 @@ a.jt-menu__link:hover {
 .doc-main:has(.ex-page) {
   max-width: 80rem;
 }
+@media (min-width: 1800px) {
+  .doc-main:has(.ex-page) {
+    max-width: 96rem;
+  }
+}
 
 /* The app runs in a bordered frame with its own JtLayout, scrolling inside. */
 .ex-frame {
@@ -429,7 +482,9 @@ a.jt-menu__link:hover {
    get on its own, the library's and the browser's defaults. Helpers below that set margins or
    padding on these elements repeat their class to come out on top (and still work in drawers,
    which are teleported out of the frame). */
-.doc-prose .ex-frame :is(p, ul, ol, li, h2, h3) {
+.doc-prose .ex-frame :is(p, ul, ol, li, h2, h3),
+.doc-prose .doc-example__preview :is(p, ul, ol, li, h2, h3)[class^='jt-'],
+.doc-prose .doc-example__preview [class^='jt-'] > li {
   margin: revert-layer;
   padding: revert-layer;
 }
@@ -460,8 +515,26 @@ a.jt-menu__link:hover {
   gap: 1rem;
 }
 
+.ex-grid--stats {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
 .ex-grid--wide {
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+/* A narrow side column (a tree, a list of sections) beside the main content. */
+.ex-split {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .ex-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .ex-fields {
@@ -497,25 +570,6 @@ a.jt-menu__link:hover {
 .ex-muted {
   font-size: 0.8125rem;
   color: var(--color-jt-muted);
-}
-
-.ex-stat__label {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.8125rem;
-  color: var(--color-jt-muted);
-}
-
-.ex-stat__value {
-  margin-top: 0.25rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.ex-hint-icon {
-  cursor: help;
 }
 
 /* A one-line note where the view works around a missing component. */

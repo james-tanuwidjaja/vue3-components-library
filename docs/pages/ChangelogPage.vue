@@ -5,13 +5,13 @@
     lead="Release history for @james-tanuwidjaja/vue3-components."
   >
     <section v-for="release in releases" :key="release.version" class="changelog-release">
-      <h2>
+      <h2 :data-toc-label="versionLabel(release.version)">
         <span class="changelog-release__version">{{ versionLabel(release.version) }}</span>
         <span v-if="release.date" class="changelog-release__date">{{ release.date }}</span>
       </h2>
 
       <template v-for="group in release.groups" :key="group.label">
-        <h3>{{ group.label }}</h3>
+        <h3 data-toc-skip>{{ group.label }}</h3>
         <ul>
           <li v-for="item in group.items" :key="item" v-html="item" />
         </ul>

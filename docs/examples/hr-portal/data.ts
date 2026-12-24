@@ -1,6 +1,7 @@
 // Mock data for the HR portal example. Everything is fictional and deterministic: dates are
 // fixed offsets from TODAY, and "random" spreads come from index arithmetic, not Math.random().
 import { formatMoney } from '@james-tanuwidjaja/vue3-components';
+import type { JtTimelineItem } from '@james-tanuwidjaja/vue3-components';
 
 export const TODAY = '2026-12-16';
 
@@ -109,6 +110,31 @@ export function createEmployees(): Employee[] {
   });
 }
 
+/** The company as a tree: departments, and the job titles in each. */
+export function departmentTree(employees: Employee[]) {
+  const count = (list: Employee[]) => list.length;
+  return [
+    {
+      id: 'all',
+      label: 'Company',
+      count: count(employees),
+      children: DEPARTMENTS.map((department) => {
+        const people = employees.filter((e) => e.department === department);
+        return {
+          id: department,
+          label: department,
+          count: count(people),
+          children: [...new Set(people.map((e) => e.title))].sort().map((title) => ({
+            id: `${department}/${title}`,
+            label: title,
+            count: count(people.filter((e) => e.title === title)),
+          })),
+        };
+      }),
+    },
+  ];
+}
+
 // ---- Leave ------------------------------------------------------------------------------------
 
 export const LEAVE_TYPES = [
@@ -143,6 +169,50 @@ export function createLeaveRequests(): LeaveRequest[] {
   ];
 }
 
+/** Leave that is already approved, for the team calendar. */
+export function createApprovedLeave(): LeaveRequest[] {
+  return [
+    { id: 11, name: 'Sam Okafor', type: 'parental', start: day(-12), end: day(2), note: '' },
+    { id: 12, name: 'Clara Moss', type: 'annual', start: day(5), end: day(9), note: 'Skiing' },
+    { id: 13, name: 'Kofi Ames', type: 'annual', start: day(8), end: day(8), note: '' },
+    { id: 14, name: 'June Holloway', type: 'annual', start: day(7), end: day(12), note: '' },
+  ];
+}
+
+export const LEAVE_COLORS: Record<string, string> = {
+  annual: 'success',
+  sick: 'danger',
+  parental: 'info',
+  unpaid: 'secondary',
+};
+
+/** The steps of a request; the last one is still to come until someone decides. */
+export function leaveHistory(request: LeaveRequest, approved: boolean): JtTimelineItem[] {
+  const sent = day(Math.round((Date.parse(request.start) - BASE) / DAY_MS) - 21);
+  return [
+    {
+      title: `Requested by ${request.name}`,
+      description: request.note,
+      date: sent > TODAY ? TODAY : sent,
+      icon: 'mdi mdi-send-outline',
+    },
+    { title: 'Checked against the leave balance', date: 'Automatic', icon: 'mdi mdi-calculator' },
+    approved
+      ? {
+          title: `Approved by ${ME.name}`,
+          date: sent > TODAY ? TODAY : sent,
+          icon: 'mdi mdi-check',
+          color: 'success',
+        }
+      : {
+          title: 'Manager approval',
+          date: 'Waiting',
+          icon: 'mdi mdi-clock-outline',
+          pending: true,
+        },
+  ];
+}
+
 export const leaveLabel = (type: string): string =>
   LEAVE_TYPES.find((t) => t.value === type)?.label ?? type;
 
@@ -159,6 +229,18 @@ export const EQUIPMENT = [
   { value: 'headset', label: 'Headset' },
   { value: 'phone', label: 'Mobile phone' },
   { value: 'badge', label: 'Building badge' },
+];
+
+/** Systems a new hire can get access to. Email comes with every account. */
+export const SYSTEMS = [
+  { value: 'email', label: 'Email and calendar', disabled: true },
+  { value: 'chat', label: 'Team chat' },
+  { value: 'wiki', label: 'Company wiki' },
+  { value: 'crm', label: 'CRM' },
+  { value: 'helpdesk', label: 'Help desk' },
+  { value: 'code', label: 'Code repositories' },
+  { value: 'finance', label: 'Accounting' },
+  { value: 'payroll', label: 'Payroll' },
 ];
 
 // ---- Timesheets -------------------------------------------------------------------------------

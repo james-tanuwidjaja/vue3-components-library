@@ -4,6 +4,16 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## [0.19.0] - 2026-12-24
+
+### Added
+- **`JtTreeView`**: a tree of nested, expandable items such as departments, categories or warehouse locations. `v-model` holds the picked key with `selection-mode="single"`, or with `"multiple"` an array of the checked items that have no children: a parent's checkbox follows its children and checks or unchecks them all. `v-model:expanded` holds the open items, `search` shows only the matches with their parents, and the `#item` and `#append` slots draw your own content. Works with the arrow keys, Home, End, Enter, Space and typing a letter.
+- **`JtTimeline`**: a vertical history of events, such as an order's steps or the changes to a record, with a date, a color and an icon for each. `group-by-day` puts a heading above each day, `density="compact"` fits a drawer, and slots draw the title, the description or the whole item.
+- **`JtCalendarView`**: a month of events, such as a team's leave or a project's tasks, with multi-day events drawn as one bar across the days. `v-model:month` is the shown month (`YYYY-MM`), `event-click` and `day-click` report clicks, `week-starts-on` picks the first day of the week (Sunday by default), and days with more than `max-events` show a "+2 more" button with the rest.
+- **`JtFilterBar`**: a row of filters above a list. Describe the `filters` (text, select, date, date range or a checkbox) and `v-model` holds one object with only the filters in use, ready for your API; typing waits for a pause. With `v-model:saved` users can save a set of filters under a name and apply it later, and your app decides where to keep them. A `#filter-<key>` slot puts any field in the row.
+- **`JtTransferList`**: move items between two lists, such as assigning permissions to a role. `v-model` holds the values on the right, in the order they were moved. It's a form field like the others (`name`, `rules`, `required`, `disabled`), with `searchable` lists and an `#item` slot.
+- **`JtTableOfContents`**: an "On this page" list of the headings in a page, a dialog or a long form. It finds the headings in `container` by itself (or takes `items`), gives them ids, highlights the section you are reading and scrolls to the one you click. `offset` leaves room for a sticky header, and `:update-hash="false"` leaves the address bar alone.
+
 ## [0.18.0] - 2026-12-17
 
 ### Added

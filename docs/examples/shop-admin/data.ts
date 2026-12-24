@@ -1,7 +1,7 @@
 // Mock data for the shop admin example. Everything is fictional and deterministic: dates are
 // fixed offsets from TODAY, and "random" spreads come from index arithmetic, not Math.random().
 import { formatMoney } from '@james-tanuwidjaja/vue3-components';
-import type { JtDateRange } from '@james-tanuwidjaja/vue3-components';
+import type { JtDateRange, JtTimelineItem } from '@james-tanuwidjaja/vue3-components';
 
 export const TODAY = '2026-12-16';
 
@@ -172,6 +172,45 @@ export function createOrders(): Order[] {
   });
 }
 
+/** What happened to an order, newest first. A real API would return this with the order. */
+export function orderHistory(order: Order): JtTimelineItem[] {
+  const placed = Date.parse(`${order.placed}T00:00:00`);
+  const at = (days: number, hour: number) => new Date(placed + days * DAY_MS + hour * 3_600_000);
+  const steps: JtTimelineItem[] = [
+    { title: 'Order placed', date: at(0, 9.2), icon: 'mdi mdi-cart-outline' },
+    {
+      title: 'Payment received',
+      description: usd(order.total),
+      date: at(0, 9.25),
+      icon: 'mdi mdi-credit-card-check-outline',
+      color: 'success',
+    },
+  ];
+  const shipped = {
+    title: 'Shipped',
+    description: `To ${order.shipTo}`,
+    icon: 'mdi mdi-truck-outline',
+  };
+  const delivered = { title: 'Delivered', icon: 'mdi mdi-home-check-outline' };
+  if (order.status === 'pending') {
+    steps.push({ ...shipped, date: 'Waiting', pending: true });
+  } else {
+    steps.push({ ...shipped, date: at(1, 14), color: 'info' });
+    if (order.status === 'shipped') steps.push({ ...delivered, date: 'On its way', pending: true });
+    else steps.push({ ...delivered, date: at(3, 11.5), color: 'success' });
+    if (order.status === 'refunded') {
+      steps.push({
+        title: 'Refunded',
+        description: `${usd(order.total)} back to ${order.customer}`,
+        date: at(5, 10),
+        icon: 'mdi mdi-cash-refund',
+        color: 'danger',
+      });
+    }
+  }
+  return steps.reverse();
+}
+
 export interface OrderFilters {
   range: JtDateRange | null;
   channel: Channel | null;
@@ -242,7 +281,11 @@ export async function fetchDashboard() {
     revenueToday: 1842.5,
     ordersToday: 23,
     averageOrder: 80.11,
-    returningShare: 0.38,
+    returnRate: 2.4,
+    days: Array.from({ length: 14 }, (_, i) => day(i - 13).slice(5)),
+    revenue: [1210, 1480, 1390, 1120, 1650, 1980, 2110, 1430, 1520, 1710, 1360, 1590, 1640, 1842],
+    /** Orders this month, in the order of CHANNELS. */
+    byChannel: [312, 148, 96],
     monthRevenue: 41_260,
     monthTarget: 60_000,
   };

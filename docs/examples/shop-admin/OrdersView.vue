@@ -2,35 +2,24 @@
   <div class="ex-view">
     <JtPageHeader title="Orders" :subtitle="`${filtered.length} orders match the filters`" />
 
-    <!-- Filters built from fields in a grid. A JtFilterBar with saved filters is on the roadmap. -->
+    <!-- Saved filters stay in this view; in your app, keep them per user in your API. -->
     <JtCard padding="sm">
-      <div class="ex-fields">
-        <JtDateRangePicker
-          v-model="filters.range"
-          label="Placed"
-          presets
-          clearable
-          density="compact"
-        />
-        <JtSelect
-          v-model="filters.channel"
-          :items="CHANNELS"
-          label="Channel"
-          placeholder="All channels"
-          clearable
-          density="compact"
-        />
-        <JtAutocomplete
-          v-model="filters.customerId"
-          :search="searchCustomers"
-          item-value="id"
-          item-label="name"
-          label="Customer"
-          placeholder="Search customers&hellip;"
-          clearable
-          density="compact"
-        />
-      </div>
+      <JtFilterBar v-model="values" v-model:saved="saved" :filters="FILTERS" label="Order filters">
+        <template #filter-customerId="{ filter, value, update }">
+          <JtAutocomplete
+            :model-value="value"
+            :search="searchCustomers"
+            :initial-items="customers"
+            item-value="id"
+            item-label="name"
+            :label="filter.label"
+            placeholder="Search customers&hellip;"
+            clearable
+            density="compact"
+            @update:model-value="update"
+          />
+        </template>
+      </JtFilterBar>
     </JtCard>
 
     <JtTabs v-model="status" label="Order status">
@@ -136,6 +125,9 @@
             <span>{{ usd(line.qty * line.price) }}</span>
           </li>
         </ul>
+
+        <h3 style="margin: 1.5rem 0 0.75rem; font-size: 0.9375rem">History</h3>
+        <JtTimeline :items="orderHistory(selected)" density="compact" label="Order history" />
       </template>
 
       <template #footer="{ close }">
@@ -154,7 +146,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import {
   JtActionMenu,
@@ -164,21 +156,24 @@ import {
   JtButton,
   JtCard,
   JtDataTable,
-  JtDateRangePicker,
   JtDescriptionList,
   JtDrawer,
   JtEmptyState,
+  JtFilterBar,
   JtPageHeader,
   JtPagination,
-  JtSelect,
   JtStatusChip,
   JtTabPanel,
   JtTabs,
+  JtTimeline,
   confirm,
   notify,
 } from '@james-tanuwidjaja/vue3-components';
 import type {
   JtDescriptionItem,
+  JtFilterField,
+  JtFilterValues,
+  JtSavedFilter,
   JtTableColumn,
   JtTableOptions,
 } from '@james-tanuwidjaja/vue3-components';
@@ -187,9 +182,12 @@ import {
   CHANNELS,
   MONEY,
   STATUS_META,
+  day,
   delay,
   fetchOrders,
   filterOrders,
+  orderHistory,
+  customers,
   searchCustomers,
   usd,
   type Order,
@@ -231,14 +229,34 @@ const details: JtDescriptionItem<Order>[] = [
 
 // ---- Query state: filters, tab, sort and page ----------------------------------------------
 
-const filters = reactive<OrderFilters>({ range: null, channel: null, customerId: null });
+const FILTERS: JtFilterField[] = [
+  { key: 'range', label: 'Placed', type: 'date-range', width: '16rem' },
+  {
+    key: 'channel',
+    label: 'Channel',
+    type: 'select',
+    items: CHANNELS,
+    placeholder: 'All channels',
+  },
+  { key: 'customerId', label: 'Customer' },
+];
+const values = ref<JtFilterValues>({});
+const saved = ref<JtSavedFilter[]>([
+  { name: 'Marketplace', values: { channel: 'marketplace' } },
+  { name: 'Web, last 7 days', values: { channel: 'web', range: { start: day(-6), end: day(0) } } },
+]);
+const filters = computed<OrderFilters>(() => ({
+  range: values.value.range ?? null,
+  channel: values.value.channel ?? null,
+  customerId: values.value.customerId ?? null,
+}));
 const status = ref<Tab>('all');
 const sort = ref<JtTableOptions['sort']>({ key: null, direction: null });
 const page = ref(1);
 const pageSize = ref(10);
 
 // Badge counts follow the filters, so each tab says what you'll find in it.
-const filtered = computed(() => filterOrders(orders.value, filters));
+const filtered = computed(() => filterOrders(orders.value, filters.value));
 const counts = computed(() => {
   const result: Record<Tab, number> = {
     all: filtered.value.length,
@@ -258,7 +276,7 @@ function onSort(options: JtTableOptions): void {
 }
 
 function clearFilters(): void {
-  Object.assign(filters, { range: null, channel: null, customerId: null });
+  values.value = {};
 }
 
 watch([filters, status], () => (page.value = 1));
@@ -274,7 +292,7 @@ async function load(): Promise<void> {
   const id = ++request;
   loading.value = true;
   const result = await fetchOrders(orders.value, {
-    ...filters,
+    ...filters.value,
     status: status.value,
     sortKey: sort.value.key,
     sortDir: sort.value.direction,

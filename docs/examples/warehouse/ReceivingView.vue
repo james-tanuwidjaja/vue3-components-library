@@ -32,19 +32,16 @@
 
         <JtTabPanel value="lines" title="Lines">
           <div style="display: flex; flex-direction: column; gap: 1rem">
-            <!-- A USB scanner types the code and presses Enter, so a focused field is enough. -->
-            <JtTextField
-              ref="scanField"
-              v-model="scan"
+            <!-- Each scanned code ends in Enter: the field emits it, clears and keeps the focus. -->
+            <JtScanField
               label="Scan or type a SKU"
               placeholder="WH-1001"
               :hint="scanHint"
               :error-messages="scanError"
-              @keydown.enter.prevent="addScanned"
+              autofocus
+              @scan="addScanned"
+              @duplicate="notify.info(`${$event} was read twice; counted once.`)"
             >
-              <template #prepend>
-                <i class="mdi mdi-barcode-scan" style="margin-left: 0.75rem" aria-hidden="true"></i>
-              </template>
               <template #append>
                 <JtSpinner
                   v-if="looking"
@@ -53,7 +50,7 @@
                   style="margin-right: 0.75rem"
                 />
               </template>
-            </JtTextField>
+            </JtScanField>
             <div class="ex-row">
               <span class="ex-muted">No scanner? Simulate one:</span>
               <JtButton
@@ -62,7 +59,7 @@
                 size="sm"
                 variant="outlined"
                 color="secondary"
-                @click="simulateScan(code)"
+                @click="addScanned(code)"
               >
                 {{ code }}
               </JtButton>
@@ -162,7 +159,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, useTemplateRef } from 'vue';
+import { computed, reactive, ref, useTemplateRef } from 'vue';
 
 import {
   JtAutocomplete,
@@ -176,6 +173,7 @@ import {
   JtForm,
   JtNumberField,
   JtPageHeader,
+  JtScanField,
   JtSpinner,
   JtTabPanel,
   JtTabs,
@@ -220,35 +218,23 @@ const formRef = useTemplateRef<InstanceType<typeof JtForm>>('formRef');
 
 // ---- Scanning --------------------------------------------------------------------------------
 
-const scan = ref('');
 const scanError = ref('');
-const looking = ref(false);
-const scanField = useTemplateRef<InstanceType<typeof JtTextField>>('scanField');
+/** Lookups on their way: a fast scanner sends the next code before the last answer is back. */
+const looking = ref(0);
 const scanHint = 'Scanning the same SKU again adds one to its quantity.';
 
-async function addScanned(): Promise<void> {
-  const code = scan.value.trim();
-  if (!code || looking.value) return;
-  looking.value = true;
+async function addScanned(code: string): Promise<void> {
+  looking.value++;
   const item = await lookupSku(code);
-  looking.value = false;
+  looking.value--;
   if (!item) {
     scanError.value = `No item with the code ${code}.`;
     return;
   }
   scanError.value = '';
-  scan.value = '';
   const existing = model.lines.find((line) => line.sku === item.sku);
   if (existing) existing.qty = (existing.qty ?? 0) + 1;
   else model.lines.push({ ...item, qty: 1, expiry: null });
-  // Keep the focus in the field, ready for the next scan.
-  await nextTick();
-  (scanField.value?.$el as HTMLElement | undefined)?.querySelector('input')?.focus();
-}
-
-function simulateScan(code: string): void {
-  scan.value = code;
-  addScanned();
 }
 
 // ---- Steps and submit ------------------------------------------------------------------------
