@@ -73,6 +73,7 @@
 <script setup lang="ts">
 import { computed, getCurrentInstance, type Component } from 'vue';
 
+import { safeHref } from '@/utils';
 import type { JtBreadcrumb } from '@/types';
 
 const props = withDefaults(
@@ -127,9 +128,9 @@ function linkTag(to: string | object | undefined): string | Component {
 function linkProps(to: string | object | undefined, href?: string): Record<string, unknown> {
   if (to != null) {
     if (props.linkComponent !== 'a') return { to };
-    return { href: typeof to === 'string' ? to : undefined };
+    return { href: typeof to === 'string' ? safeHref(to) : undefined };
   }
-  return { href };
+  return { href: safeHref(href) };
 }
 
 function onBack(event: MouseEvent): void {

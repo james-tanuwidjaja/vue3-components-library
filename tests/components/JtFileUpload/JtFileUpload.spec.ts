@@ -193,4 +193,16 @@ describe('JtFileUpload', () => {
     wrapper.unmount();
     expect(signal?.aborted).toBe(true);
   });
+
+  it('shows the name as text when the url would run a script', () => {
+    const wrapper = mount(JtFileUpload, {
+      props: {
+        modelValue: [
+          { id: '1', name: 'bad.pdf', size: 1, status: 'done', url: 'javascript:alert(1)' },
+        ],
+      },
+    });
+    expect(wrapper.find('a').exists()).toBe(false);
+    expect(wrapper.find('.jt-file-upload__name').text()).toBe('bad.pdf');
+  });
 });

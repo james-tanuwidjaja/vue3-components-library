@@ -3,41 +3,42 @@
  *
  * Only the subset of Markdown the roadmap uses is supported: the `# Title` line (skipped, the
  * page has its own), paragraphs, `## Section` headings and `- ` list items, with the inline
- * formatting `inlineMarkdown()` handles. Relative links such as `CHANGELOG.md` go through
+ * formatting `parseInline()` handles. Relative links such as `CHANGELOG.md` go through
  * `resolveLink` first.
  */
 
-import { inlineMarkdown } from './changelog.util';
+import { parseInline, type InlineNode } from './changelog.util';
 
 export interface RoadmapSection {
   title: string;
-  /** Paragraphs under the heading, as HTML. */
-  intro: string[];
-  /** List items as HTML. */
-  items: string[];
+  /** Paragraphs under the heading. */
+  intro: InlineNode[][];
+  items: InlineNode[][];
 }
 
 export interface Roadmap {
-  /** Paragraphs before the first section, as HTML. */
-  intro: string[];
+  /** Paragraphs before the first section. */
+  intro: InlineNode[][];
   sections: RoadmapSection[];
 }
 
 /** Rewrites a relative link target; return it unchanged to keep it. */
 export type RoadmapLinkResolver = (href: string) => string;
 
-function render(text: string, resolveLink: RoadmapLinkResolver): string {
+function render(text: string, resolveLink: RoadmapLinkResolver): InlineNode[] {
   const resolved = text.replace(
     /\]\(((?!https?:\/\/|\/)[^)\s]+)\)/g,
     (_, href: string) => `](${resolveLink(href)})`,
   );
-  return inlineMarkdown(resolved);
+  return parseInline(resolved);
 }
 
 /** Parse the roadmap into its intro and sections, in the file's order. */
 export function parseRoadmap(markdown: string, resolveLink: RoadmapLinkResolver): Roadmap {
-  const roadmap: Roadmap = { intro: [], sections: [] };
-  let section: RoadmapSection | undefined;
+  // Collected as Markdown first: a wrapped line is added before the text is parsed.
+  const intro: string[] = [];
+  const sections: { title: string; intro: string[]; items: string[] }[] = [];
+  let section: (typeof sections)[number] | undefined;
   // The block the next indented or wrapped line continues.
   let open: string[] | undefined;
 
@@ -50,7 +51,7 @@ export function parseRoadmap(markdown: string, resolveLink: RoadmapLinkResolver)
     const heading = /^## (.+)$/.exec(line);
     if (heading) {
       section = { title: heading[1]!.trim(), intro: [], items: [] };
-      roadmap.sections.push(section);
+      sections.push(section);
       open = undefined;
       continue;
     }
@@ -73,18 +74,18 @@ export function parseRoadmap(markdown: string, resolveLink: RoadmapLinkResolver)
       continue;
     }
 
-    const paragraphs = section ? section.intro : roadmap.intro;
+    const paragraphs = section ? section.intro : intro;
     paragraphs.push(line.trim());
     open = paragraphs;
   }
 
-  const html = (lines: string[]) => lines.map((text) => render(text, resolveLink));
+  const parse = (lines: string[]) => lines.map((text) => render(text, resolveLink));
   return {
-    intro: html(roadmap.intro),
-    sections: roadmap.sections.map((entry) => ({
+    intro: parse(intro),
+    sections: sections.map((entry) => ({
       title: entry.title,
-      intro: html(entry.intro),
-      items: html(entry.items),
+      intro: parse(entry.intro),
+      items: parse(entry.items),
     })),
   };
 }

@@ -75,6 +75,7 @@ import { computed, ref, watch, type Component } from 'vue';
 
 import type { JtCanAccess, JtMenuItem } from '@/types';
 import { splitHighlight, type HighlightPart } from '@/utils/menu.util';
+import { safeHref } from '@/utils/url.util';
 
 defineOptions({ name: 'JtSidebarMenu' });
 
@@ -139,9 +140,9 @@ function resolveProps(item: JtMenuItem): Record<string, unknown> {
   if (item.children?.length) return { type: 'button' };
   if (item.to != null) {
     if (props.linkComponent && props.linkComponent !== 'a') return { to: item.to };
-    return { href: typeof item.to === 'string' ? item.to : undefined };
+    return { href: typeof item.to === 'string' ? safeHref(item.to) : undefined };
   }
-  if (item.href != null) return { href: item.href };
+  if (item.href != null) return { href: safeHref(item.href) };
   return { type: 'button' };
 }
 

@@ -1,15 +1,18 @@
 <template>
   <DocPage eyebrow="Getting Started" title="Roadmap" lead="What's planned next for the library.">
-    <!-- eslint-disable-next-line vue/no-v-html -- inlineMarkdown escapes the text -->
-    <p v-for="paragraph in roadmap.intro" :key="paragraph" v-html="paragraph" />
+    <p v-for="(paragraph, index) in roadmap.intro" :key="index">
+      <InlineMarkdown :nodes="paragraph" />
+    </p>
 
     <section v-for="section in roadmap.sections" :key="section.title" class="roadmap-section">
       <h2>{{ section.title }}</h2>
-      <!-- eslint-disable-next-line vue/no-v-html -- inlineMarkdown escapes the text -->
-      <p v-for="paragraph in section.intro" :key="paragraph" v-html="paragraph" />
+      <p v-for="(paragraph, index) in section.intro" :key="index">
+        <InlineMarkdown :nodes="paragraph" />
+      </p>
       <ul v-if="section.items.length">
-        <!-- eslint-disable-next-line vue/no-v-html -- inlineMarkdown escapes the text -->
-        <li v-for="item in section.items" :key="item" v-html="item" />
+        <li v-for="(item, index) in section.items" :key="index">
+          <InlineMarkdown :nodes="item" />
+        </li>
       </ul>
     </section>
   </DocPage>
@@ -17,6 +20,7 @@
 
 <script setup lang="ts">
 import DocPage from '../components/DocPage.vue';
+import InlineMarkdown from '../components/InlineMarkdown';
 import { parseRoadmap } from './roadmap.util';
 
 import roadmapMarkdown from '../../ROADMAP.md?raw';

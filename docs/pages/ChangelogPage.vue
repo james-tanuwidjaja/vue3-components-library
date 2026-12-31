@@ -13,7 +13,9 @@
       <template v-for="group in release.groups" :key="group.label">
         <h3 data-toc-skip>{{ group.label }}</h3>
         <ul>
-          <li v-for="item in group.items" :key="item" v-html="item" />
+          <li v-for="(item, index) in group.items" :key="index">
+            <InlineMarkdown :nodes="item" />
+          </li>
         </ul>
       </template>
     </section>
@@ -22,6 +24,7 @@
 
 <script setup lang="ts">
 import DocPage from '../components/DocPage.vue';
+import InlineMarkdown from '../components/InlineMarkdown';
 import { parseChangelog } from './changelog.util';
 
 import changelog from '../../CHANGELOG.md?raw';

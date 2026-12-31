@@ -11,3 +11,4 @@ export * from './avatar.util';
 export * from './file.util';
 export * from './color.util';
 export * from './calendar-events.util';
+export * from './url.util';
