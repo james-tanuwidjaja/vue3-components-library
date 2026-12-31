@@ -18,6 +18,21 @@ describe('JtSidebar', () => {
     expect(wrapper.text()).toContain('Home');
   });
 
+  it('gives links that would run a script no href', () => {
+    const url = 'javascript:alert(1)';
+    const wrapper = mount(JtSidebar, {
+      props: {
+        items: [
+          { label: 'A', href: url },
+          { label: 'B', to: url },
+          { label: 'C', href: '/c' },
+        ],
+      },
+    });
+    const hrefs = wrapper.findAll('.jt-menu__link').map((link) => link.attributes('href'));
+    expect(hrefs).toEqual([undefined, undefined, '/c']);
+  });
+
   it('filters items with canAccess (e.g. by role)', () => {
     const wrapper = mount(JtSidebar, {
       props: {

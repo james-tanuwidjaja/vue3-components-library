@@ -65,9 +65,9 @@
           >
             <div class="jt-file-upload__info">
               <a
-                v-if="item.url"
+                v-if="safeHref(item.url)"
                 class="jt-file-upload__name"
-                :href="item.url"
+                :href="safeHref(item.url)"
                 target="_blank"
                 rel="noopener"
               >
@@ -127,7 +127,7 @@ import {
 import JtFieldShell from '../internal/JtFieldShell.vue';
 import JtProgress from '../JtProgress/JtProgress.vue';
 import { useField } from '@/composables';
-import { formatFileSize, matchesAccept } from '@/utils';
+import { formatFileSize, matchesAccept, safeHref } from '@/utils';
 import type { JtFileItem, JtFileRejection, JtFileUploadFn, ValidationRule } from '@/types';
 
 const props = withDefaults(

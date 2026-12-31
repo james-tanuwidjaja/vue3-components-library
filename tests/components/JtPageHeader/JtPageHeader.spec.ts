@@ -102,4 +102,17 @@ describe('JtPageHeader', () => {
     expect(wrapper.find('.jt-page-header__subtitle').text()).toBe('Custom subtitle');
     expect(wrapper.find('.jt-page-header__actions button').text()).toBe('Save');
   });
+
+  it('gives links that would run a script no href', () => {
+    const url = 'javascript:alert(1)';
+    const wrapper = mount(JtPageHeader, {
+      props: {
+        breadcrumbs: [{ label: 'A', href: url }, { label: 'B', to: url }, { label: 'Here' }],
+        backTo: url,
+      },
+    });
+    const links = wrapper.findAll('a');
+    expect(links).toHaveLength(3);
+    for (const link of links) expect(link.attributes('href')).toBeUndefined();
+  });
 });

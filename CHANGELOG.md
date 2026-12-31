@@ -4,6 +4,12 @@ All notable changes to `@james-tanuwidjaja/vue3-components` are listed here, new
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is 0.x, a breaking change bumps the minor version.
 
+## Unreleased
+
+### Fixed
+- Links in `JtSidebar`, `JtPageHeader` (breadcrumbs and the back arrow) and `JtFileUpload` no longer run `javascript:` or `vbscript:` URLs, so a URL that comes from a user or an API can't start a script in your app. Such a link has no `href`, and `JtFileUpload` shows the file name as text; all other URLs work as before.
+- The `email()` rule no longer freezes the page on a very long text made to slow it down. It accepts the same addresses as before.
+
 ## [0.19.0] - 2026-12-24
 
 ### Added

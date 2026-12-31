@@ -49,6 +49,20 @@ describe('rule helpers at runtime', () => {
     expect(numeric()('abc')).toBe('Must be a number');
   });
 
+  it('email() needs a dot inside the domain', () => {
+    for (const ok of ['a@b.co', 'a@b.c.d', 'a@..b', 'a@b..']) expect(email()(ok)).toBe(true);
+    for (const bad of ['a@b', 'a@.b', 'a@b.', 'a@b@c.d', 'a b@c.d', '@b.co']) {
+      expect(email()(bad)).toBe('Must be a valid email address');
+    }
+  });
+
+  it('email() stays fast on a long text made to slow it down', () => {
+    const start = performance.now();
+    expect(email()(`a@${'.'.repeat(100_000)}@`)).not.toBe(true);
+    // Milliseconds now; more than ten seconds with a pattern that backtracks.
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it('required() rejects empty values only', () => {
     expect(required()(null)).toBe('This field is required');
     expect(required()([])).toBe('This field is required');

@@ -45,7 +45,9 @@ export const max =
   (value) =>
     isEmpty(value) || Number(value) <= maxValue || (message ?? `Must be at most ${maxValue}`);
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// The domain needs a dot that is neither its first nor its last character. `[^\s@.]*` stops at the
+// first such dot, so a long pasted text can't make the check slow.
+const EMAIL_RE = /^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/;
 
 /** Value must look like an email address. */
 export const email =
